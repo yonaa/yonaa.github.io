@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Demo">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@N@@ demo untuk masalah kerja sehari-hari</title>
+<meta name="description" content="Pilih masalah yang paling mirip dengan di tempat Anda, lalu coba demonya di browser. Demo konsep dengan data fiktif.">
+<meta property="og:title" content="@@N@@ demo untuk masalah kerja sehari-hari">
+<meta property="og:description" content="Pilih masalah yang paling mirip dengan di tempat Anda, lalu coba demonya di browser. Demo konsep dengan data fiktif.">
+<meta property="og:image" content="https://yonaa.github.io/img/armada-dark.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2353a6a2' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+/* @@FONTS@@ */
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--line:#292929;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--line:#e5e5e5;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--canvas);color:var(--text);font:400 17px/1.55 'Libre Franklin',sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--strong);text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.1;letter-spacing:-.02em;max-width:19ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.01em}
+.top{padding-top:clamp(48px,8vw,104px);padding-bottom:clamp(28px,4vw,44px)}
+.top p{font-size:clamp(18px,2vw,20px);max-width:56ch;margin-top:20px}
+nav{position:sticky;top:0;z-index:2;background:var(--canvas);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;color:var(--text);font-size:15px;font-weight:600;text-decoration:none}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+section{padding-top:clamp(44px,6vw,72px)!important;scroll-margin-top:44px}
+ul{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+li{display:flex}
+.card{display:flex;flex-direction:column;width:100%;background:var(--surface);border:1px solid var(--surface);border-radius:15px;padding:12px 12px 18px;color:var(--text);text-decoration:none}
+.card:hover{border-color:var(--accent)}
+.card>:not(picture){margin-left:8px;margin-right:8px}
+img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:8px;border:1px solid var(--line)}
+.n{margin-top:18px;color:var(--accent);font-weight:600;font-size:15px}
+h3{font-size:20px;line-height:1.3;font-weight:600;margin-top:4px}
+.card p{font-size:15px;margin-top:10px;margin-bottom:14px}
+.l{margin-top:auto;font-size:14px;color:var(--muted)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+footer{margin-top:clamp(56px,8vw,96px)!important;padding-top:28px!important;padding-bottom:56px!important;color:var(--muted);font-size:15px}
+footer p{max-width:70ch}
+@media(max-width:980px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){ul{grid-template-columns:1fr}.w{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header class="w top"><h1>Masalah mana yang mirip dengan di tempat Anda?</h1>
+<p>Ada @@N@@ demo yang bisa langsung dicoba di browser, tanpa mendaftar. Pilih satu untuk membaca ringkasannya dulu, lalu buka demonya.</p></header>
+<nav aria-label="Bidang"><div class="w">@@NAV@@</div></nav>
+<main>
+@@BODY@@
+</main>
+<footer class="w"><p>Semua ini demo konsep. Perusahaan, orang, dan angkanya fiktif. Kalau ada yang menarik, balas pesan orang yang mengirim tautan ini.</p></footer>
+</body>
+</html>
