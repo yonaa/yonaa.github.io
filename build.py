@@ -13,7 +13,7 @@ GROUPS = [
     ('operasi', 'Operasi dan lapangan', [('armada', ID), ('dapur-raya', ID), ('alur-kerja', ID), ('roll-plan', EN), ('pit-flow', EN), ('sld-review', EN)]),
     ('penjualan', 'Penjualan dan pengadaan', [('sales-crm', EN), ('order-portal', TWO), ('promo-lens', EN), ('gaid', ID), ('eproc-portal', EN), ('vendor-portal', TWO)]),
     ('karyawan', 'Karyawan dan pelatihan', [('hris-portal', EN), ('careers-portal', TWO), ('time-blocking', EN), ('kelana', ID), ('silabus', ID), ('lakon', ID)]),
-    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('nalar-studio', EN), ('simpul', EN), ('cakrawala', ID), ('selisik', ID), ('convex-ts', EN)]),
+    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('cakrawala', ID), ('simpul', EN), ('nalar-studio', EN), ('selisik', ID), ('convex-ts', EN)]),
 ]
 
 def get(url):
@@ -32,9 +32,12 @@ def read(repo):
         i.crop((0, 0, i.width, min(i.height, i.width * 10 // 16))).resize((800, 500), Image.LANCZOS).save(HERE / 'img' / f'{repo}-{t}.webp', quality=80)
     return {'name': one(r'<title>(.*?)</title>').split(' · ')[0], 'h': one(r'<h1[^>]*>(.*?)</h1>'), 'who': one(r'class="lead">(.*?)</p>').split('. ')[0].rstrip('.')}
 
-def card(repo, lang, d):
+# bento sizes by position, 4 columns: b = 2x2, d = 2x1, s = 1x1. Fills 3 full rows for 6 demos and 4 for 8.
+SIZES = {6: 'bssbss', 8: 'bssbssdd'}
+
+def card(repo, lang, d, size):
     e = html.escape
-    return f'''<li><a class="card" href="/{repo}/"><picture><source srcset="img/{repo}-light.webp" media="(prefers-color-scheme:light)"><img src="img/{repo}-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+    return f'''<li class="{size}"><a class="card" href="/{repo}/"><picture><source srcset="img/{repo}-light.webp" media="(prefers-color-scheme:light)"><img src="img/{repo}-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">{e(d['name'])}</span><h3>{e(d['h'])}</h3><p>{e(d['who'])}.</p><span class="l">{lang}</span></a></li>'''
 
 if __name__ == '__main__':
@@ -42,7 +45,7 @@ if __name__ == '__main__':
     with ThreadPoolExecutor(6) as ex:
         data = dict(zip(repos, ex.map(read, repos)))
     nav = ''.join(f'<a href="#{k}">{t}</a>' for k, t, _ in GROUPS)
-    body = '\n'.join(f'<section class="w" id="{k}"><h2>{t}</h2><ul>\n' + '\n'.join(card(r, l, data[r]) for r, l in L) + '\n</ul></section>' for k, t, L in GROUPS)
+    body = '\n'.join(f'<section class="w" id="{k}"><h2>{t}</h2><ul>\n' + '\n'.join(card(r, l, data[r], z) for (r, l), z in zip(L, SIZES.get(len(L), 's' * len(L)))) + '\n</ul></section>' for k, t, L in GROUPS)
     page = (HERE / 'page.html').read_text()
     for a, b in (('/* @@FONTS@@ */', (HERE / 'fonts.css').read_text()), ('@@NAV@@', nav), ('@@BODY@@', body), ('@@N@@', str(len(repos)))):
         page = page.replace(a, b)

@@ -10,7 +10,7 @@
 <meta property="og:title" content="26 demo untuk masalah kerja sehari-hari">
 <meta property="og:description" content="Pilih masalah yang paling mirip dengan di tempat Anda, lalu coba demonya di browser. Demo konsep dengan data fiktif.">
 <meta property="og:image" content="https://yonaa.github.io/img/armada-dark.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2353a6a2' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f58020' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 /* Libre Franklin (SIL OFL 1.1), Latin subset, embedded so exported HTML works offline */
 @font-face {
@@ -22,8 +22,8 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--line:#292929;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2)}
-@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--line:#e5e5e5;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18)}}
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--line:#292929;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#f58020;--asoft:rgba(245,128,32,.2);--glow:245,128,32;--spot:.1}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--line:#e5e5e5;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#a84b00;--asoft:rgba(245,128,32,.18);--glow:216,98,10;--spot:.09}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -39,21 +39,31 @@ nav .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px
 nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;color:var(--text);font-size:15px;font-weight:600;text-decoration:none}
 nav a:hover{border-color:var(--accent);color:var(--accent)}
 section{padding-top:clamp(44px,6vw,72px)!important;scroll-margin-top:44px}
-ul{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-li{display:flex}
-.card{display:flex;flex-direction:column;width:100%;background:var(--surface);border:1px solid var(--surface);border-radius:15px;padding:12px 12px 18px;color:var(--text);text-decoration:none}
+ul{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);grid-auto-flow:row dense;gap:12px}
+li{display:flex;min-width:0}
+.b{grid-column:span 2;grid-row:span 2}.d{grid-column:span 2}
+.card{display:flex;flex-direction:column;width:100%;background:var(--surface);border:1px solid var(--surface);border-radius:20px;padding:12px 12px 16px;color:var(--text);text-decoration:none;position:relative;isolation:isolate;overflow:hidden;transform:scale(var(--p,1))}
 .card:hover{border-color:var(--accent)}
+/* Glow, spotlight and click wave ported from MagicBento, React Bits. Copyright (c) 2026 David Haz, MIT + Commons Clause: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md */
+.mb .card:hover{border-color:transparent}
+.mb .card::before,.mb .card::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
+.mb .card::before{background:radial-gradient(300px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(var(--spot)*var(--hot,0))),rgba(var(--glow),calc(var(--spot)*var(--hot,0)*.59)) 45%,rgba(var(--glow),0))}
+.mb .card::after{z-index:1;padding:1.5px;background:radial-gradient(225px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(.85*var(--near,0))),rgba(var(--glow),calc(.5*var(--near,0))) 45%,rgba(var(--glow),0)),radial-gradient(circle at var(--wx,-999px) var(--wy,-999px),rgba(var(--glow),0) calc(var(--wr,0px) - 110px),rgba(var(--glow),calc(.85*var(--wa,0))) calc(var(--wr,0px) - 3px),rgba(var(--glow),0) var(--wr,0px));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .card>:not(picture){margin-left:8px;margin-right:8px}
 img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:8px;border:1px solid var(--line)}
 .n{margin-top:18px;color:var(--accent);font-weight:600;font-size:15px}
 h3{font-size:20px;line-height:1.3;font-weight:600;margin-top:4px}
 .card p{font-size:15px;margin-top:10px;margin-bottom:14px}
 .l{margin-top:auto;font-size:14px;color:var(--muted)}
+.b picture,.d picture{position:relative;flex:1;min-height:180px}.b img,.d img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top}
+.b h3{font-size:22px}.b .card p{margin-bottom:10px}
+@media(min-width:641px){.s picture{display:none}.s .n{margin-top:6px}.s h3,.d h3{font-size:17px}.s .card p,.d .card p{font-size:14px;line-height:1.45;margin-top:8px;margin-bottom:10px}
+.d .card{display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding-bottom:12px}.d picture{grid-row:1/5}.d .n{margin-top:6px}.d .l{align-self:end}}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 footer{margin-top:clamp(56px,8vw,96px)!important;padding-top:28px!important;padding-bottom:56px!important;color:var(--muted);font-size:15px}
 footer p{max-width:70ch}
 @media(max-width:980px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){ul{grid-template-columns:1fr}.w{padding-left:16px;padding-right:16px}}
+@media(max-width:640px){ul{grid-template-columns:1fr;grid-auto-rows:auto}.b,.d{grid-area:auto}.b picture,.d picture{flex:none;min-height:0;aspect-ratio:8/5}.w{padding-left:16px;padding-right:16px}}
 .top{position:relative}#th{position:absolute;top:18px;right:24px}
 #th{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}
 @media(max-width:640px){#th{right:16px}}
@@ -90,66 +100,104 @@ footer p{max-width:70ch}
 <nav aria-label="Bidang"><div class="w"><a href="#operasi">Operasi dan lapangan</a><a href="#penjualan">Penjualan dan pengadaan</a><a href="#karyawan">Karyawan dan pelatihan</a><a href="#keputusan">Analisis dan keputusan</a></div></nav>
 <main>
 <section class="w" id="operasi"><h2>Operasi dan lapangan</h2><ul>
-<li><a class="card" href="/armada/"><picture><source srcset="img/armada-light.webp" media="(prefers-color-scheme:light)"><img src="img/armada-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/armada/"><picture><source srcset="img/armada-light.webp" media="(prefers-color-scheme:light)"><img src="img/armada-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Armada</span><h3>Tahu kendaraan mana yang siap, sebelum jadwalnya tiba</h3><p>Untuk perusahaan transportasi dan logistik dengan banyak depo.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/dapur-raya/"><picture><source srcset="img/dapur-raya-light.webp" media="(prefers-color-scheme:light)"><img src="img/dapur-raya-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/dapur-raya/"><picture><source srcset="img/dapur-raya-light.webp" media="(prefers-color-scheme:light)"><img src="img/dapur-raya-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Dapur Raya</span><h3>Tahu dapur mana yang bermasalah sebelum pelanggan menelepon</h3><p>Untuk perusahaan katering dengan banyak dapur.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/alur-kerja/"><picture><source srcset="img/alur-kerja-light.webp" media="(prefers-color-scheme:light)"><img src="img/alur-kerja-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/alur-kerja/"><picture><source srcset="img/alur-kerja-light.webp" media="(prefers-color-scheme:light)"><img src="img/alur-kerja-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">AlurKerja</span><h3>Tahu di mana pekerjaan menunggu, sebelum menambah orang</h3><p>Untuk gudang, klinik, dan pabrik.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/roll-plan/"><picture><source srcset="img/roll-plan-light.webp" media="(prefers-color-scheme:light)"><img src="img/roll-plan-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/roll-plan/"><picture><source srcset="img/roll-plan-light.webp" media="(prefers-color-scheme:light)"><img src="img/roll-plan-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">RollPlan</span><h3>Tahu pesanan mana yang akan terlambat, selagi masih bisa digeser</h3><p>Untuk bengkel dan pabrik yang mengerjakan pesanan satu per satu.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/pit-flow/"><picture><source srcset="img/pit-flow-light.webp" media="(prefers-color-scheme:light)"><img src="img/pit-flow-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/pit-flow/"><picture><source srcset="img/pit-flow-light.webp" media="(prefers-color-scheme:light)"><img src="img/pit-flow-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">PitFlow</span><h3>Coba rencana shift di layar, sebelum mencobanya di tambang</h3><p>Untuk perencana dan manajer operasi tambang terbuka.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/sld-review/"><picture><source srcset="img/sld-review-light.webp" media="(prefers-color-scheme:light)"><img src="img/sld-review-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/sld-review/"><picture><source srcset="img/sld-review-light.webp" media="(prefers-color-scheme:light)"><img src="img/sld-review-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">SLD Review</span><h3>AI menandai simbol di gambar listrik, tim Anda yang memastikan</h3><p>Untuk perusahaan listrik dan tim teknik.</p><span class="l">Bahasa Inggris</span></a></li>
 </ul></section>
 <section class="w" id="penjualan"><h2>Penjualan dan pengadaan</h2><ul>
-<li><a class="card" href="/sales-crm/"><picture><source srcset="img/sales-crm-light.webp" media="(prefers-color-scheme:light)"><img src="img/sales-crm-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/sales-crm/"><picture><source srcset="img/sales-crm-light.webp" media="(prefers-color-scheme:light)"><img src="img/sales-crm-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">SalesCRM</span><h3>Tahu deal mana yang mulai dingin, selagi masih bisa diselamatkan</h3><p>Untuk tim sales B2B.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/order-portal/"><picture><source srcset="img/order-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/order-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/order-portal/"><picture><source srcset="img/order-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/order-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Order Portal</span><h3>Pelanggan memesan sendiri, tim Anda tidak lagi menyalin dari chat</h3><p>Untuk distributor dan grosir.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li><a class="card" href="/promo-lens/"><picture><source srcset="img/promo-lens-light.webp" media="(prefers-color-scheme:light)"><img src="img/promo-lens-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/promo-lens/"><picture><source srcset="img/promo-lens-light.webp" media="(prefers-color-scheme:light)"><img src="img/promo-lens-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Promo Lens</span><h3>Promo ramai belum tentu untung. Cek dulu sebelum mengulang</h3><p>Untuk tim dagang ritel.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/gaid/"><picture><source srcset="img/gaid-light.webp" media="(prefers-color-scheme:light)"><img src="img/gaid-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/gaid/"><picture><source srcset="img/gaid-light.webp" media="(prefers-color-scheme:light)"><img src="img/gaid-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Gaid</span><h3>Kirim rencana perjalanan yang benar-benar bisa dijalani</h3><p>Untuk travel agent dan operator tur.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/eproc-portal/"><picture><source srcset="img/eproc-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/eproc-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/eproc-portal/"><picture><source srcset="img/eproc-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/eproc-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">eProcurement</span><h3>Bandingkan semua penawaran di satu tabel, bukan di tumpukan file</h3><p>Untuk tim pengadaan.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/vendor-portal/"><picture><source srcset="img/vendor-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/vendor-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/vendor-portal/"><picture><source srcset="img/vendor-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/vendor-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Vendor Portal</span><h3>Dokumen vendor lengkap dan berlaku, tanpa menagih lewat email</h3><p>Untuk tim pengadaan.</p><span class="l">Indonesia dan Inggris</span></a></li>
 </ul></section>
 <section class="w" id="karyawan"><h2>Karyawan dan pelatihan</h2><ul>
-<li><a class="card" href="/hris-portal/"><picture><source srcset="img/hris-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/hris-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/hris-portal/"><picture><source srcset="img/hris-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/hris-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">HR Portal</span><h3>Karyawan mengurus cuti dan klaim sendiri, HR tidak jadi loket</h3><p>Untuk perusahaan dengan kantor dan gudang di beberapa kota.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/careers-portal/"><picture><source srcset="img/careers-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/careers-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/careers-portal/"><picture><source srcset="img/careers-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/careers-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Careers Portal</span><h3>Jangan kehilangan pelamar bagus karena terlalu lama menunggu</h3><p>Untuk tim rekrutmen.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li><a class="card" href="/time-blocking/"><picture><source srcset="img/time-blocking-light.webp" media="(prefers-color-scheme:light)"><img src="img/time-blocking-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/time-blocking/"><picture><source srcset="img/time-blocking-light.webp" media="(prefers-color-scheme:light)"><img src="img/time-blocking-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Time Blocking</span><h3>Sisakan waktu untuk pekerjaan penting, sebelum minggunya penuh</h3><p>Untuk tim yang kalendernya penuh rapat.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/kelana/"><picture><source srcset="img/kelana-light.webp" media="(prefers-color-scheme:light)"><img src="img/kelana-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/kelana/"><picture><source srcset="img/kelana-light.webp" media="(prefers-color-scheme:light)"><img src="img/kelana-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Kelana</span><h3>Ujian kompetensi tetap jalan, walau internet di lokasi putus</h3><p>Untuk perusahaan dengan banyak depot atau cabang.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/silabus/"><picture><source srcset="img/silabus-light.webp" media="(prefers-color-scheme:light)"><img src="img/silabus-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/silabus/"><picture><source srcset="img/silabus-light.webp" media="(prefers-color-scheme:light)"><img src="img/silabus-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Silabus</span><h3>Tahu kurikulum macet di meja siapa, sebelum kelasnya dibuka</h3><p>Untuk tim pelatihan perusahaan.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/lakon/"><picture><source srcset="img/lakon-light.webp" media="(prefers-color-scheme:light)"><img src="img/lakon-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/lakon/"><picture><source srcset="img/lakon-light.webp" media="(prefers-color-scheme:light)"><img src="img/lakon-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Lakon</span><h3>Terima semua audisi video di satu tempat, bukan di WhatsApp</h3><p>Untuk casting director dan rumah produksi.</p><span class="l">Bahasa Indonesia</span></a></li>
 </ul></section>
 <section class="w" id="keputusan"><h2>Analisis dan keputusan</h2><ul>
-<li><a class="card" href="/flowos-radial/"><picture><source srcset="img/flowos-radial-light.webp" media="(prefers-color-scheme:light)"><img src="img/flowos-radial-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/flowos-radial/"><picture><source srcset="img/flowos-radial-light.webp" media="(prefers-color-scheme:light)"><img src="img/flowos-radial-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">FlowOS</span><h3>Telusuri kenapa target meleset, sampai ke sumbernya</h3><p>Untuk manajemen holding dan anak perusahaan.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/risk-register/"><picture><source srcset="img/risk-register-light.webp" media="(prefers-color-scheme:light)"><img src="img/risk-register-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/risk-register/"><picture><source srcset="img/risk-register-light.webp" media="(prefers-color-scheme:light)"><img src="img/risk-register-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Risk Register</span><h3>Risiko dipantau setiap bulan, bukan hanya saat audit</h3><p>Untuk tim manajemen risiko dan direksi.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li><a class="card" href="/akar-map/"><picture><source srcset="img/akar-map-light.webp" media="(prefers-color-scheme:light)"><img src="img/akar-map-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/akar-map/"><picture><source srcset="img/akar-map-light.webp" media="(prefers-color-scheme:light)"><img src="img/akar-map-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Akar Map</span><h3>Dari file Excel ke peta penyebab, dalam hitungan menit</h3><p>Untuk manajer dan analis yang laporannya masih di Excel.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/nalar-studio/"><picture><source srcset="img/nalar-studio-light.webp" media="(prefers-color-scheme:light)"><img src="img/nalar-studio-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Nalar Studio</span><h3>Tahu seberapa yakin sebuah kesimpulan, sebelum dijalankan</h3><p>Untuk tim yang mengambil keputusan dari data.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/simpul/"><picture><source srcset="img/simpul-light.webp" media="(prefers-color-scheme:light)"><img src="img/simpul-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Simpul</span><h3>Semua perusahaan di grup, satu sumber jawaban</h3><p>Untuk holding dengan banyak perusahaan.</p><span class="l">Bahasa Inggris</span></a></li>
-<li><a class="card" href="/cakrawala/"><picture><source srcset="img/cakrawala-light.webp" media="(prefers-color-scheme:light)"><img src="img/cakrawala-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="b"><a class="card" href="/cakrawala/"><picture><source srcset="img/cakrawala-light.webp" media="(prefers-color-scheme:light)"><img src="img/cakrawala-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Cakrawala</span><h3>Tahu apa kata orang, dan apa yang sebenarnya terjadi</h3><p>Untuk holding yang ingin tahu apa kata orang tentang perusahaannya.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/selisik/"><picture><source srcset="img/selisik-light.webp" media="(prefers-color-scheme:light)"><img src="img/selisik-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="s"><a class="card" href="/simpul/"><picture><source srcset="img/simpul-light.webp" media="(prefers-color-scheme:light)"><img src="img/simpul-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Simpul</span><h3>Semua perusahaan di grup, satu sumber jawaban</h3><p>Untuk holding dengan banyak perusahaan.</p><span class="l">Bahasa Inggris</span></a></li>
+<li class="s"><a class="card" href="/nalar-studio/"><picture><source srcset="img/nalar-studio-light.webp" media="(prefers-color-scheme:light)"><img src="img/nalar-studio-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Nalar Studio</span><h3>Tahu seberapa yakin sebuah kesimpulan, sebelum dijalankan</h3><p>Untuk tim yang mengambil keputusan dari data.</p><span class="l">Bahasa Inggris</span></a></li>
+<li class="d"><a class="card" href="/selisik/"><picture><source srcset="img/selisik-light.webp" media="(prefers-color-scheme:light)"><img src="img/selisik-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Selisik</span><h3>Putuskan dengan bukti, bukan firasat</h3><p>Untuk perusahaan yang harus memilih pemasok, mitra, atau langkah berikutnya.</p><span class="l">Bahasa Indonesia</span></a></li>
-<li><a class="card" href="/convex-ts/"><picture><source srcset="img/convex-ts-light.webp" media="(prefers-color-scheme:light)"><img src="img/convex-ts-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<li class="d"><a class="card" href="/convex-ts/"><picture><source srcset="img/convex-ts-light.webp" media="(prefers-color-scheme:light)"><img src="img/convex-ts-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
 <span class="n">Convex</span><h3>Lihat kapan penonton pindah, dan siapa yang pindah</h3><p>Untuk stasiun TV, biro iklan, dan pengiklan.</p><span class="l">Bahasa Inggris</span></a></li>
 </ul></section>
 </main>
 <footer class="w"><p>Semua ini demo konsep. Perusahaan, orang, dan angkanya fiktif. Kalau ada yang menarik, balas pesan orang yang mengirim tautan ini.</p></footer>
+<script>
+// Pointer glow for the cards, after MagicBento (React Bits). Idle when nothing moves; without it the cards keep a plain hover outline.
+(() => {
+  const root = document.querySelector('main'), cards = [...root.querySelectorAll('.card')], still = matchMedia('(prefers-reduced-motion:reduce)');
+  const st = cards.map(() => ({ hot: 0, press: 1, v: 0 })), ptr = { x: -1e5, y: -1e5, on: false, down: -1 }, lit = { x: 0, y: 0, near: 0, ready: false }, wave = { x: 0, y: 0, t: -1, reach: 800 };
+  let rects = [], dirty = true, raf = 0, last = 0;
+  root.classList.add('mb');
+  const frame = now => {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; let busy = false;
+    if (dirty) { rects = cards.map(c => c.getBoundingClientRect()); dirty = false; }
+    if (ptr.on && !lit.ready) { lit.x = ptr.x; lit.y = ptr.y; lit.ready = true; }
+    const f = 1 - Math.exp(-dt / .05), on = +ptr.on; lit.x += (ptr.x - lit.x) * f; lit.y += (ptr.y - lit.y) * f;
+    lit.near += (on - lit.near) * (1 - Math.exp(-dt / (on ? .12 : .4))); if (Math.abs(on - lit.near) < .002) lit.near = on; else busy = true;
+    if (on && Math.abs(ptr.x - lit.x) + Math.abs(ptr.y - lit.y) > .3) busy = true;
+    let wr = 0, wa = 0;
+    if (wave.t >= 0) { wave.t += dt; const k = Math.min(1, wave.t / 1.1); wr = wave.reach * (1 - (1 - k) ** 2.2); wa = (1 - k) ** 1.3; if (k >= 1) wave.t = -1; else busy = true; }
+    cards.forEach((c, i) => {
+      const r = rects[i], s = st[i]; if (r.bottom < -300 || r.top > innerHeight + 300) return;
+      const hot = +(ptr.on && ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom), press = ptr.down === i && !still.matches ? .985 : 1;
+      s.hot += (hot - s.hot) * (1 - Math.exp(-dt / (hot > s.hot ? .14 : .32))); if (Math.abs(hot - s.hot) < .002) s.hot = hot; else busy = true;
+      const n = Math.max(1, Math.ceil(dt * 240)); for (let k = 0; k < n; k++) { s.v += (420 * (press - s.press) - 28 * s.v) * dt / n; s.press += s.v * dt / n; }
+      if (Math.abs(press - s.press) < .0002 && Math.abs(s.v) < .001) { s.press = press; s.v = 0; } else busy = true;
+      for (const [k, v] of [['--x', (lit.x - r.left).toFixed(1) + 'px'], ['--y', (lit.y - r.top).toFixed(1) + 'px'], ['--near', lit.near.toFixed(3)], ['--hot', s.hot.toFixed(3)], ['--p', s.press.toFixed(4)], ['--wx', (wave.x - r.left).toFixed(1) + 'px'], ['--wy', (wave.y - r.top).toFixed(1) + 'px'], ['--wr', wr.toFixed(1) + 'px'], ['--wa', wa.toFixed(3)]]) if (s[k] !== v) c.style.setProperty(k, s[k] = v);
+    });
+    if (busy) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, off = () => { ptr.on = false; ptr.down = -1; wake(); }, at = e => cards.indexOf(e.target.closest?.('.card'));
+  const move = e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; wake(); }, moved = () => { dirty = true; wake(); }, o = { passive: true };
+  addEventListener('pointermove', move, o); addEventListener('pointerdown', e => { ptr.down = at(e); move(e); }, o);
+  addEventListener('pointerup', e => { ptr.down = -1; e.pointerType === 'mouse' ? wake() : off(); }, o); addEventListener('pointercancel', off, o);
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) off(); }); addEventListener('scroll', moved, o); addEventListener('resize', moved, o);
+  addEventListener('pageshow', e => { if (e.persisted) { wave.t = -1; off(); } });
+  root.addEventListener('click', e => {
+    const c = cards[at(e)]; if (!c || still.matches) return; const r = c.getBoundingClientRect();
+    [wave.x, wave.y] = e.detail ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2]; wave.t = 0; wave.reach = Math.hypot(innerWidth, innerHeight); wake();
+  });
+})();
+</script>
 </body>
 </html>

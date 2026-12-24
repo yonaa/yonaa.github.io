@@ -10,11 +10,11 @@
 <meta property="og:title" content="@@N@@ demo untuk masalah kerja sehari-hari">
 <meta property="og:description" content="Pilih masalah yang paling mirip dengan di tempat Anda, lalu coba demonya di browser. Demo konsep dengan data fiktif.">
 <meta property="og:image" content="https://yonaa.github.io/img/armada-dark.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2353a6a2' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f58020' stroke-width='3'/%3E%3C/svg%3E">
 <style>
 /* @@FONTS@@ */
-:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--line:#292929;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#53a6a2;--asoft:rgba(83,166,162,.2)}
-@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--line:#e5e5e5;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#2b7b77;--asoft:rgba(83,166,162,.18)}}
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--line:#292929;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#f58020;--asoft:rgba(245,128,32,.2);--glow:245,128,32;--spot:.1}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--line:#e5e5e5;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#a84b00;--asoft:rgba(245,128,32,.18);--glow:216,98,10;--spot:.09}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -30,21 +30,31 @@ nav .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px
 nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;color:var(--text);font-size:15px;font-weight:600;text-decoration:none}
 nav a:hover{border-color:var(--accent);color:var(--accent)}
 section{padding-top:clamp(44px,6vw,72px)!important;scroll-margin-top:44px}
-ul{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-li{display:flex}
-.card{display:flex;flex-direction:column;width:100%;background:var(--surface);border:1px solid var(--surface);border-radius:15px;padding:12px 12px 18px;color:var(--text);text-decoration:none}
+ul{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);grid-auto-flow:row dense;gap:12px}
+li{display:flex;min-width:0}
+.b{grid-column:span 2;grid-row:span 2}.d{grid-column:span 2}
+.card{display:flex;flex-direction:column;width:100%;background:var(--surface);border:1px solid var(--surface);border-radius:20px;padding:12px 12px 16px;color:var(--text);text-decoration:none;position:relative;isolation:isolate;overflow:hidden;transform:scale(var(--p,1))}
 .card:hover{border-color:var(--accent)}
+/* Glow, spotlight and click wave ported from MagicBento, React Bits. Copyright (c) 2026 David Haz, MIT + Commons Clause: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md */
+.mb .card:hover{border-color:transparent}
+.mb .card::before,.mb .card::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none}
+.mb .card::before{background:radial-gradient(300px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(var(--spot)*var(--hot,0))),rgba(var(--glow),calc(var(--spot)*var(--hot,0)*.59)) 45%,rgba(var(--glow),0))}
+.mb .card::after{z-index:1;padding:1.5px;background:radial-gradient(225px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(.85*var(--near,0))),rgba(var(--glow),calc(.5*var(--near,0))) 45%,rgba(var(--glow),0)),radial-gradient(circle at var(--wx,-999px) var(--wy,-999px),rgba(var(--glow),0) calc(var(--wr,0px) - 110px),rgba(var(--glow),calc(.85*var(--wa,0))) calc(var(--wr,0px) - 3px),rgba(var(--glow),0) var(--wr,0px));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .card>:not(picture){margin-left:8px;margin-right:8px}
 img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:8px;border:1px solid var(--line)}
 .n{margin-top:18px;color:var(--accent);font-weight:600;font-size:15px}
 h3{font-size:20px;line-height:1.3;font-weight:600;margin-top:4px}
 .card p{font-size:15px;margin-top:10px;margin-bottom:14px}
 .l{margin-top:auto;font-size:14px;color:var(--muted)}
+.b picture,.d picture{position:relative;flex:1;min-height:180px}.b img,.d img{position:absolute;inset:0;height:100%;aspect-ratio:auto;object-fit:cover;object-position:top}
+.b h3{font-size:22px}.b .card p{margin-bottom:10px}
+@media(min-width:641px){.s picture{display:none}.s .n{margin-top:6px}.s h3,.d h3{font-size:17px}.s .card p,.d .card p{font-size:14px;line-height:1.45;margin-top:8px;margin-bottom:10px}
+.d .card{display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding-bottom:12px}.d picture{grid-row:1/5}.d .n{margin-top:6px}.d .l{align-self:end}}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 footer{margin-top:clamp(56px,8vw,96px)!important;padding-top:28px!important;padding-bottom:56px!important;color:var(--muted);font-size:15px}
 footer p{max-width:70ch}
 @media(max-width:980px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){ul{grid-template-columns:1fr}.w{padding-left:16px;padding-right:16px}}
+@media(max-width:640px){ul{grid-template-columns:1fr;grid-auto-rows:auto}.b,.d{grid-area:auto}.b picture,.d picture{flex:none;min-height:0;aspect-ratio:8/5}.w{padding-left:16px;padding-right:16px}}
 .top{position:relative}#th{position:absolute;top:18px;right:24px}
 #th{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}
 @media(max-width:640px){#th{right:16px}}
@@ -83,5 +93,43 @@ footer p{max-width:70ch}
 @@BODY@@
 </main>
 <footer class="w"><p>Semua ini demo konsep. Perusahaan, orang, dan angkanya fiktif. Kalau ada yang menarik, balas pesan orang yang mengirim tautan ini.</p></footer>
+<script>
+// Pointer glow for the cards, after MagicBento (React Bits). Idle when nothing moves; without it the cards keep a plain hover outline.
+(() => {
+  const root = document.querySelector('main'), cards = [...root.querySelectorAll('.card')], still = matchMedia('(prefers-reduced-motion:reduce)');
+  const st = cards.map(() => ({ hot: 0, press: 1, v: 0 })), ptr = { x: -1e5, y: -1e5, on: false, down: -1 }, lit = { x: 0, y: 0, near: 0, ready: false }, wave = { x: 0, y: 0, t: -1, reach: 800 };
+  let rects = [], dirty = true, raf = 0, last = 0;
+  root.classList.add('mb');
+  const frame = now => {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; let busy = false;
+    if (dirty) { rects = cards.map(c => c.getBoundingClientRect()); dirty = false; }
+    if (ptr.on && !lit.ready) { lit.x = ptr.x; lit.y = ptr.y; lit.ready = true; }
+    const f = 1 - Math.exp(-dt / .05), on = +ptr.on; lit.x += (ptr.x - lit.x) * f; lit.y += (ptr.y - lit.y) * f;
+    lit.near += (on - lit.near) * (1 - Math.exp(-dt / (on ? .12 : .4))); if (Math.abs(on - lit.near) < .002) lit.near = on; else busy = true;
+    if (on && Math.abs(ptr.x - lit.x) + Math.abs(ptr.y - lit.y) > .3) busy = true;
+    let wr = 0, wa = 0;
+    if (wave.t >= 0) { wave.t += dt; const k = Math.min(1, wave.t / 1.1); wr = wave.reach * (1 - (1 - k) ** 2.2); wa = (1 - k) ** 1.3; if (k >= 1) wave.t = -1; else busy = true; }
+    cards.forEach((c, i) => {
+      const r = rects[i], s = st[i]; if (r.bottom < -300 || r.top > innerHeight + 300) return;
+      const hot = +(ptr.on && ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom), press = ptr.down === i && !still.matches ? .985 : 1;
+      s.hot += (hot - s.hot) * (1 - Math.exp(-dt / (hot > s.hot ? .14 : .32))); if (Math.abs(hot - s.hot) < .002) s.hot = hot; else busy = true;
+      const n = Math.max(1, Math.ceil(dt * 240)); for (let k = 0; k < n; k++) { s.v += (420 * (press - s.press) - 28 * s.v) * dt / n; s.press += s.v * dt / n; }
+      if (Math.abs(press - s.press) < .0002 && Math.abs(s.v) < .001) { s.press = press; s.v = 0; } else busy = true;
+      for (const [k, v] of [['--x', (lit.x - r.left).toFixed(1) + 'px'], ['--y', (lit.y - r.top).toFixed(1) + 'px'], ['--near', lit.near.toFixed(3)], ['--hot', s.hot.toFixed(3)], ['--p', s.press.toFixed(4)], ['--wx', (wave.x - r.left).toFixed(1) + 'px'], ['--wy', (wave.y - r.top).toFixed(1) + 'px'], ['--wr', wr.toFixed(1) + 'px'], ['--wa', wa.toFixed(3)]]) if (s[k] !== v) c.style.setProperty(k, s[k] = v);
+    });
+    if (busy) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, off = () => { ptr.on = false; ptr.down = -1; wake(); }, at = e => cards.indexOf(e.target.closest?.('.card'));
+  const move = e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; wake(); }, moved = () => { dirty = true; wake(); }, o = { passive: true };
+  addEventListener('pointermove', move, o); addEventListener('pointerdown', e => { ptr.down = at(e); move(e); }, o);
+  addEventListener('pointerup', e => { ptr.down = -1; e.pointerType === 'mouse' ? wake() : off(); }, o); addEventListener('pointercancel', off, o);
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) off(); }); addEventListener('scroll', moved, o); addEventListener('resize', moved, o);
+  addEventListener('pageshow', e => { if (e.persisted) { wave.t = -1; off(); } });
+  root.addEventListener('click', e => {
+    const c = cards[at(e)]; if (!c || still.matches) return; const r = c.getBoundingClientRect();
+    [wave.x, wave.y] = e.detail ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2]; wave.t = 0; wave.reach = Math.hypot(innerWidth, innerHeight); wake();
+  });
+})();
+</script>
 </body>
 </html>
