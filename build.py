@@ -12,7 +12,7 @@ ID, EN, TWO = 'Bahasa Indonesia', 'Bahasa Inggris', 'Indonesia dan Inggris'
 GROUPS = [
     ('operasi', 'Operasi dan lapangan', [('armada', ID), ('dapur-raya', ID), ('alur-kerja', ID), ('roll-plan', EN), ('pit-flow', EN), ('sld-review', EN)]),
     ('penjualan', 'Penjualan dan pengadaan', [('sales-crm', EN), ('order-portal', TWO), ('promo-lens', EN), ('gaid', ID), ('eproc-portal', EN), ('vendor-portal', TWO)]),
-    ('karyawan', 'Karyawan dan pelatihan', [('hris-portal', EN), ('careers-portal', TWO), ('time-blocking', EN), ('kelana', ID), ('silabus', ID), ('lakon', ID)]),
+    ('karyawan', 'Karyawan dan pelatihan', [('hris-portal', EN), ('careers-portal', TWO), ('time-blocking', EN), ('kelana', ID), ('silabus', ID)]),
     ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('tuntas', ID), ('cakrawala', ID), ('usut', ID), ('selisik', ID), ('simpul', EN), ('nalar-studio', EN), ('convex-ts', EN)]),
 ]
 
@@ -32,8 +32,8 @@ def read(repo):
         i.crop((0, 0, i.width, min(i.height, i.width * 10 // 16))).resize((800, 500), Image.LANCZOS).save(HERE / 'img' / f'{repo}-{t}.webp', quality=80)
     return {'name': one(r'<title>(.*?)</title>').split(' · ')[0], 'h': one(r'<h1[^>]*>(.*?)</h1>'), 'who': one(r'class="lead">(.*?)</p>').split('. ')[0].rstrip('.')}
 
-# bento sizes by position, 4 columns: b = 2x2, d = 2x1, s = 1x1. Fills 3 full rows for 6 demos and 4 for 8 to 10.
-SIZES = {6: 'bssbss', 8: 'bssbssdd', 9: 'bssbssdss', 10: 'bssbssssss'}
+# bento sizes by position, 4 columns: b = 2x2, d = 2x1, s = 1x1. Fills 2 full rows for 5 demos, 3 for 6 and 4 for 8 to 10.
+SIZES = {5: 'bssss', 6: 'bssbss', 8: 'bssbssdd', 9: 'bssbssdss', 10: 'bssbssssss'}
 
 def card(repo, lang, d, size):
     e = html.escape
