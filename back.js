@@ -12,3 +12,31 @@
   document.head.append(css);
   bar ? bar.before(a) : document.body.append(a);
 })();
+// Content glides in, one block after the other. Idea: React Bits AnimatedContent (reactbits.dev), David Haz, MIT + Commons Clause; plain JS here.
+// Introduction pages: every group when it scrolls into view. Demos: only the blocks on screen when a page opens, short, so work is never held up.
+(() => {
+  if (window.top !== window || !Element.prototype.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const glide = (el, y, ms, wait) => el.animate([{ opacity: 0, translate: `0 ${y}px` }, { opacity: 1, translate: '0 0' }], { duration: ms, delay: wait, easing: 'cubic-bezier(.165,.84,.44,1)', fill: 'backwards' });
+  if (document.querySelector('header > .w > .logo')) {
+    const groups = new Map(), play = g => { (groups.get(g) || []).forEach(a => a.play()); groups.delete(g); see.unobserve(g); };
+    const see = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.tagName === 'FOOTER' ? [...groups.keys()].forEach(play) : play(e.target))), { rootMargin: '0px 0px -10% 0px' });
+    for (const box of document.querySelectorAll('main > *, main .f, main .g')) {
+      const kids = [...box.children].filter(k => !k.matches('.f, .g')); if (!kids.length) continue;
+      groups.set(box, kids.map((k, i) => { const a = glide(k, 100, 800, i * 80); a.pause(); return a; })); see.observe(box);
+    }
+    const foot = document.querySelector('footer'); if (foot) see.observe(foot); // end of the page: nothing may stay hidden
+    addEventListener('beforeprint', () => [...groups.keys()].forEach(play));
+    return;
+  }
+  const once = /\/(flowos-radial|akar-map)\//.test(location.pathname); // these maps already move on their own
+  const page = () => location.pathname + location.hash.split(/[/?]/).slice(0, location.hash.startsWith('#/') ? 2 : 1).join('/') + ([...document.querySelectorAll('[aria-current=page]')].find(e => e.offsetWidth)?.textContent || '').replace(/\d/g, ''); // address, or the current menu item when an app keeps one address
+  // the blocks a page is made of: open up wrappers that fill most of the screen
+  const blocks = (el, out = [], top = 1) => { for (const k of el.children) { const r = k.getBoundingClientRect(), p = getComputedStyle(k).position; if (top && r.width && !r.height && k.children.length) { out.push([k, 1]); continue; } if (!r.width || !r.height || r.top > innerHeight || r.bottom < 0 || p === 'fixed' || p === 'absolute' && !top) continue; const big = r.width * Math.min(r.height, innerHeight) > innerWidth * innerHeight * .45; if (big && k.children.length > 0 && !k.matches('svg, canvas, table, form')) { const n = out.length; blocks(k, out, 0); if (out.length === n) out.push([k, big]); } else out.push([k, big]); } return out; };
+  const enter = () => { const m = document.querySelector('main'), b = m ? blocks(m).slice(0, 14) : []; b.forEach(([el, big], i) => glide(el, big ? 0 : 20, 450, i * 40)); if (b.length) shown = performance.now(); return b.length > 0; };
+  // an app may draw the new page before or after the address changes: move at once, or at the first change inside <main>
+  let last = page(), drawn = 0, shown = -1e3, wait = !enter();
+  const inMain = l => l.some(m => m.target.closest?.('main') || [...m.addedNodes].some(n => n.matches?.('main') || n.querySelector?.('main'))), mo = new MutationObserver(l => { if (!inMain(l)) return; drawn = performance.now(); if (page() !== last) moved(); else if (wait) wait = !enter(); });
+  mo.observe(document.body, { childList: true, subtree: true });
+  const moved = () => { if (page() === last) return; last = page(); if (!once && performance.now() - shown > 300) wait = !((inMain(mo.takeRecords()) || performance.now() - drawn < 50) && enter()); };
+  addEventListener('hashchange', moved); addEventListener('popstate', moved); window.navigation?.addEventListener('currententrychange', moved);
+})();
