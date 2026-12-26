@@ -13,7 +13,7 @@ GROUPS = [
     ('operasi', 'Operasi dan lapangan', [('armada', ID), ('dapur-raya', ID), ('alur-kerja', ID), ('roll-plan', EN), ('pit-flow', EN), ('sld-review', EN)]),
     ('penjualan', 'Penjualan dan pengadaan', [('sales-crm', EN), ('order-portal', TWO), ('promo-lens', EN), ('gaid', ID), ('eproc-portal', EN), ('vendor-portal', TWO)]),
     ('karyawan', 'Karyawan dan pelatihan', [('hris-portal', EN), ('careers-portal', TWO), ('time-blocking', EN), ('kelana', ID), ('silabus', ID)]),
-    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('tuntas', ID), ('cakrawala', ID), ('usut', ID), ('selisik', ID), ('simpul', EN), ('nalar-studio', EN), ('convex-ts', EN)]),
+    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('tuntas', TWO), ('cakrawala', TWO), ('usut', TWO), ('selisik', TWO), ('simpul', EN), ('nalar-studio', EN), ('tayang', EN)]),
 ]
 
 def get(url):
