@@ -30,7 +30,8 @@
     return;
   }
   const once = /\/(flowos-radial|akar-map)\//.test(location.pathname); // these maps already move on their own
-  const page = () => location.pathname + location.hash.split(/[/?]/).slice(0, location.hash.startsWith('#/') ? 2 : 1).join('/') + ([...document.querySelectorAll('[aria-current=page]')].find(e => e.offsetWidth)?.textContent || '').replace(/\d/g, ''); // address, or the current menu item when an app keeps one address
+  // a section or tab, never one item: "#d-s5" and "#d-s6" are both "d", "#isu/7" is "isu", so opening the next file or record stays still
+  const page = () => { const h = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0].replace(/-[^-]*\d.*$/, ''); return location.pathname + '#' + (h || ([...document.querySelectorAll('[aria-current=page]')].find(e => e.offsetWidth)?.textContent || '').replace(/\d/g, '')); }; // or the current menu item when an app keeps one address
   // the blocks a page is made of: open up wrappers that fill most of the screen
   const blocks = (el, out = [], top = 1) => { for (const k of el.children) { const r = k.getBoundingClientRect(), p = getComputedStyle(k).position; if (top && r.width && !r.height && k.children.length) { out.push([k, 1]); continue; } if (!r.width || !r.height || r.top > innerHeight || r.bottom < 0 || p === 'fixed' || p === 'absolute' && !top) continue; const big = r.width * Math.min(r.height, innerHeight) > innerWidth * innerHeight * .45; if (big && k.children.length > 0 && !k.matches('svg, canvas, table, form')) { const n = out.length; blocks(k, out, 0); if (out.length === n) out.push([k, big]); } else out.push([k, big]); } return out; };
   const enter = () => { const m = document.querySelector('main'), b = m ? blocks(m).slice(0, 14) : []; b.forEach(([el, big], i) => glide(el, big ? 0 : 20, 450, i * 40)); if (b.length) shown = performance.now(); return b.length > 0; };
