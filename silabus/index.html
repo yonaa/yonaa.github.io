@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,8 +72,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const k = light() + document.documentElement.lang; if (b.dataset.l === k) return; b.dataset.l = k;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -80,17 +81,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M9 9h6M9 13h6M9 17h3"></path></svg>Silabus</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"></path><path d="M9 9h6M9 13h6M9 17h3"></path></svg>Silabus</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Tahu kurikulum macet di meja siapa, sebelum kelasnya dibuka</h1>
   <p class="lead">Untuk tim pelatihan perusahaan. Setiap kurikulum terlihat posisinya, dari usulan sampai terbit, beserta batas waktunya.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Daftar kurikulum dengan tahap persetujuan dan pratinjau di samping"></picture>
 </div>
 <section class="w">
@@ -119,5 +120,51 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Silabus · kurikulum yang tidak macet di persetujuan": "Silabus · know where a curriculum is stuck",
+ "Tahu kurikulum macet di meja siapa, sebelum kelasnya dibuka": "Know whose desk a curriculum is stuck on before the class opens",
+ "Untuk tim pelatihan perusahaan. Setiap kurikulum terlihat posisinya, dari usulan sampai terbit, beserta batas waktunya.": "For company training teams. See where every curriculum stands, from proposal to release, along with its deadline.",
+ "Daftar kurikulum dengan tahap persetujuan dan pratinjau di samping": "List of curricula with approval stages and a preview at the side",
+ "Tiga hal yang menunda pelatihan": "Three things that delay training",
+ "Persetujuan berhenti tanpa ada yang tahu": "Approval stops and nobody notices",
+ "Setiap tahap punya penanggung jawab dan batas waktu. Yang terlambat naik ke atas daftar.": "Every stage has a person in charge and a deadline. Late ones move to the top of the list.",
+ "Satu program kerja dengan tujuh tahap persetujuan": "One work plan item with seven approval stages",
+ "Kurikulum lama terus dipakai": "Old curricula stay in use",
+ "Tabel kurikulum menandai materi yang sudah waktunya ditinjau dan versi yang sedang disusun.": "The curriculum table marks material that is due for review and versions being written.",
+ "Tabel kurikulum per bagian dengan nomor, versi, dan keterangan": "Curriculum table by department with numbers, versions and notes",
+ "Kelas dibuka, materinya belum terbit": "The class opens, but the material is not published",
+ "Jadwal penyusunan dibandingkan dengan tanggal pelatihan. Yang terlalu mepet ditandai merah.": "The writing schedule is compared with the training date. Anything too close is marked in red.",
+ "Jadwal penyusunan kurikulum selama sebulan": "One month of the curriculum writing schedule",
+ "Setiap orang tahu gilirannya": "Everyone knows when it is their turn",
+ "Penyusun": "Author",
+ "Menulis, merevisi, dan melihat catatan peninjau.": "Writes, revises and reads the reviewers' notes.",
+ "Kepala bagian": "Department head",
+ "Menyetujui dari satu daftar.": "Approves from one list.",
+ "Kepala SDM": "Head of HR",
+ "Melihat semua yang tertunda dan penyebabnya.": "Sees everything that is delayed, and why.",
+ "Buka Menunggu saya": "Open Waiting for me",
+ "Setujui atau kembalikan satu dokumen.": "Approve a document or send it back.",
+ "Buka Jadwal": "Open Schedule",
+ "Cari kurikulum yang terlalu mepet.": "Find a curriculum that is cutting it too close.",
+ "Ganti pengguna di kanan atas": "Switch the user at the top right",
+ "Buka File saya, lalu Menunggu saya, untuk melihat tugas orang itu.": "Open My files, then Waiting for me, to see that person's tasks.",
+ "Cocok untuk tim pelatihan Anda?": "Right for your training team?",
+ "Ini demo konsep. Tahap persetujuan, batas waktu, dan format dokumennya bisa disesuaikan. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The approval stages, deadlines and document format can be adapted. If something looks interesting or not quite right, reply to the person who sent you this link."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

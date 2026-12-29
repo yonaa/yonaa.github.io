@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,8 +72,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const k = light() + document.documentElement.lang; if (b.dataset.l === k) return; b.dataset.l = k;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -80,17 +81,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v11H4z"></path><path d="M9 7V4h6v3M8.5 12.5 11 15l4.5-5"></path></svg>Kelana</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v11H4z"></path><path d="M9 7V4h6v3M8.5 12.5 11 15l4.5-5"></path></svg>Kelana</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Ujian kompetensi tetap jalan, walau internet di lokasi putus</h1>
   <p class="lead">Untuk perusahaan dengan banyak depot atau cabang. Peserta, soal, perangkat, dan hasil ujian keliling diatur dari satu tempat.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Beranda: peta depot, angka ringkas, dan daftar kegiatan ujian"></picture>
 </div>
 <section class="w">
@@ -119,5 +120,51 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Kelana · ujian kompetensi yang jalan tanpa internet": "Kelana · skills exams that work without internet",
+ "Ujian kompetensi tetap jalan, walau internet di lokasi putus": "Skills exams keep running, even when the site loses internet",
+ "Untuk perusahaan dengan banyak depot atau cabang. Peserta, soal, perangkat, dan hasil ujian keliling diatur dari satu tempat.": "For companies with many depots or branches. Manage participants, questions, equipment and results of travelling exams in one place.",
+ "Beranda: peta depot, angka ringkas, dan daftar kegiatan ujian": "Home: depot map, key numbers and the list of exam activities",
+ "Tiga hal yang sering mengacaukan ujian keliling": "Three things that often disrupt travelling exams",
+ "Internet putus di tengah ujian": "The internet drops in the middle of an exam",
+ "Jawaban disimpan dulu di komputer lokal, lalu dikirim saat tersambung lagi. Kalau ada data yang bertabrakan, admin memilih versi yang benar.": "Answers are saved on a local computer first, then sent once the connection is back. If data conflicts, an admin picks the right version.",
+ "Halaman sinkronisasi: data lokal di kiri dan server di kanan": "Sync page: local data on the left and the server on the right",
+ "Perangkat kurang saat hari ujian": "Not enough equipment on exam day",
+ "Permintaan dari tiap depot dibandingkan dengan jumlah yang tersedia sebelum barang dikirim.": "Each depot's request is checked against what is available before anything is shipped.",
+ "Halaman perangkat: permintaan depot dan stok barang": "Equipment page: depot requests and item stock",
+ "Hasilnya berhenti sebagai daftar nilai": "The results end up as just a list of scores",
+ "Laporan menunjukkan depot dan bagian soal yang paling lemah, jadi pelatihan berikutnya tepat sasaran.": "Reports show the weakest depot and topic, so the next training goes where it is needed.",
+ "Laporan tingkat lulus per depot dan per bagian soal": "Report on pass rates by depot and by topic",
+ "Setiap orang tahu tugasnya": "Everyone knows their job",
+ "Admin pusat": "Head office admin",
+ "Menyiapkan kegiatan, soal, dan perangkat.": "Prepares activities, questions and equipment.",
+ "Petugas lokasi": "Site staff",
+ "Menjalankan sesi dan mengirim hasil.": "Run the sessions and send the results.",
+ "Manajer pelatihan": "Training manager",
+ "Melihat siapa dan bagian mana yang perlu dilatih.": "Sees who needs training, and on which topics.",
+ "Buka Sinkronisasi, ikon dua panah melingkar": "Open Sync, the icon with two circling arrows",
+ "Pilih versi data yang benar, lalu sambungkan internet. Berkas yang menunggu langsung terkirim.": "Pick the right version of the data, then connect the internet. Waiting files are sent right away.",
+ "Buka Laporan, ikon grafik batang": "Open Reports, the bar chart icon",
+ "Lihat depot yang paling butuh pelatihan.": "See which depot needs training the most.",
+ "Buka sebagai peserta": "Open as a participant",
+ "Ketuk nama atau ikon orang di kanan atas, lalu masuk dengan token contoh.": "Tap the name or person icon at the top right, then sign in with the example token.",
+ "Cocok untuk ujian di perusahaan Anda?": "Right for exams at your company?",
+ "Ini demo konsep. Jenis soal, batas lulus, dan perangkatnya bisa disesuaikan. Di demo ini, internet putus hanya ditirukan. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The question types, pass mark and equipment can be adapted. In this demo, the lost internet is only imitated. If something looks interesting or not quite right, reply to the person who sent you this link."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
