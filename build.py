@@ -9,11 +9,10 @@ from PIL import Image
 HERE = Path(__file__).parent
 SITE = 'https://yonaa.github.io/'
 ID, EN, TWO = 'Bahasa Indonesia', 'Bahasa Inggris', 'Indonesia dan Inggris'
+# The one list for the main page and the offline package (paket-offline checks itself against it). Priorities: "Portfolio Assesment" sheet.
 GROUPS = [
-    ('operasi', 'Operasi dan lapangan', [('armada', ID), ('dapur-raya', TWO), ('alur-kerja', TWO), ('roll-plan', EN), ('pit-flow', TWO), ('sld-review', EN)]),
-    ('penjualan', 'Penjualan dan pengadaan', [('sales-crm', EN), ('order-portal', TWO), ('promo-lens', EN), ('gaid', ID), ('eproc-portal', EN), ('vendor-portal', TWO)]),
-    ('karyawan', 'Karyawan dan pelatihan', [('hris-portal', EN), ('careers-portal', TWO), ('time-blocking', EN), ('kelana', ID), ('silabus', ID)]),
-    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('tuntas', TWO), ('cakrawala', TWO), ('usut', TWO), ('selisik', TWO), ('simpul', TWO), ('nalar-studio', EN), ('tayang', EN)]),
+    ('utama', 'Utama', [('hris-portal', EN), ('eproc-portal', EN), ('naik-cetak', TWO), ('order-portal', TWO), ('armada', ID), ('flowos-radial', EN), ('vendor-portal', TWO), ('simpul', TWO), ('risk-register', TWO), ('sales-crm', EN), ('akar-map', EN)]),  # P1, then P2
+    ('lainnya', 'Lainnya', [('usut', TWO), ('alur-kerja', TWO), ('pit-flow', TWO), ('kelana', ID), ('careers-portal', TWO), ('nalar-studio', EN), ('promo-lens', EN), ('silabus', ID), ('selisik', TWO), ('dapur-raya', TWO), ('cakrawala', TWO), ('tuntas', TWO), ('time-blocking', EN), ('sld-review', EN), ('gaid', ID), ('tayang', EN)]),  # P3 and P4
 ]
 
 def get(url):
@@ -32,8 +31,8 @@ def read(repo):
         i.crop((0, 0, i.width, min(i.height, i.width * 10 // 16))).resize((800, 500), Image.LANCZOS).save(HERE / 'img' / f'{repo}-{t}.webp', quality=80)
     return {'name': one(r'<title>(.*?)</title>').split(' · ')[0], 'h': one(r'<h1[^>]*>(.*?)</h1>'), 'who': one(r'class="lead">(.*?)</p>').split('. ')[0].rstrip('.')}
 
-# bento sizes by position, 4 columns: b = 2x2, d = 2x1, s = 1x1. Fills 2 full rows for 5 demos, 3 for 6 and 4 for 8 to 10.
-SIZES = {5: 'bssss', 6: 'bssbss', 8: 'bssbssdd', 9: 'bssbssdss', 10: 'bssbssssss'}
+# bento sizes by position, 4 columns: b = 2x2, d = 2x1, s = 1x1. 11 cards fill 4 rows; other lengths are all small.
+SIZES = {11: 'bssssdssssd'}
 
 def card(repo, lang, d, size):
     e = html.escape
