@@ -481,6 +481,7 @@ const ID = {
   'Request a bank account change': 'Ajukan perubahan rekening bank', 'Send request': 'Kirim permintaan', 'Bank letter or account book cover': 'Surat bank atau cover buku tabungan',
   'Your registration was not approved': 'Registrasi Anda tidak disetujui', 'Your account is suspended': 'Akun Anda dibekukan', 'Fix these and procurement will reactivate you.': 'Perbaiki ini dan procurement akan mengaktifkan kembali.',
   'Registration': 'Registrasi', 'Expiring documents': 'Dokumen akan habis', 'New expiry date': 'Tanggal berlaku baru',
+  'Now also in eProcurement and Usut': 'Sekarang juga ada di eProcurement dan Usut', 'Also visible in': 'Terlihat juga di', 'and': 'dan',
   'Sample vendor': 'Vendor contoh', 'in review': 'direview', 'active': 'aktif', 'revision requested': 'perlu revisi',
   'months': 'bulan', 'Due diligence passed': 'Lolos due diligence', 'Approved': 'Disetujui',
   'Coffee & tea': 'Kopi & teh', 'Dairy & alternatives': 'Susu & alternatif', 'Syrups & sauces': 'Sirup & saus', 'Dry goods & bakery': 'Bahan kering & roti', 'Packaging': 'Kemasan', 'Kitchen equipment': 'Peralatan dapur', 'Cleaning & hygiene': 'Kebersihan & higiene', 'Logistics services': 'Jasa logistik', 'IT & office': 'TI & kantor',
@@ -488,7 +489,7 @@ const ID = {
   'Submitted registration': 'Mengirim registrasi', 'Started review': 'Memulai review', 'Requested revision': 'Meminta revisi', 'All documents verified': 'Semua dokumen terverifikasi', 'Requested bank account change': 'Mengajukan perubahan rekening', 'Resubmitted with corrections': 'Mengirim ulang dengan perbaikan',
   'Head of Procurement': 'Head of Procurement', 'Procurement Officer': 'Procurement Officer', 'Finance — Vendor Master': 'Finance — Vendor Master',
   'Nationwide': 'Nasional', 'Valid NPWP': 'NPWP valid',
-  'Will your registration be quicker?': 'Mau lebih cepat disetujui?', 'Upload clear scans, and make sure the bank account is in the company name.': 'Unggah scan yang jelas, dan pastikan rekening atas nama perusahaan.',
+  'Want approval sooner?': 'Mau lebih cepat disetujui?', 'Upload clear scans, and make sure the bank account is in the company name.': 'Unggah scan yang jelas, dan pastikan rekening atas nama perusahaan.',
   'documents need checking': 'dokumen perlu dicek', 'flag': 'tanda', 'See all': 'Lihat semua', 'Open': 'Buka',
   'Expiry dates must be in the future.': 'Tanggal berlaku harus di masa depan.', 'Reminder sent to': 'Pengingat dikirim ke', 'Demo': 'Demo',
   'Renewed': 'Diperbarui', 'Bank change approved': 'Perubahan rekening disetujui', 'Bank change rejected': 'Perubahan rekening ditolak', 'Change request sent': 'Permintaan perubahan terkirim',
@@ -530,7 +531,13 @@ const fresh = () => ({ v: 1, vendors: JSON.parse(JSON.stringify(VENDORS)), me: b
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
 if (!S || S.v !== 1) S = fresh();
 if (!S.me?.name && !S.vendors.some(v => v.id === 'me')) S.me = blankMe(); // demo: old empty drafts get the sample too
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } share(); };
+// One supplier list for the holding: registrations made or decided here also appear in eProcurement and Usut, which read this key. No tax numbers are shared.
+const SHARED = 'tb-pemasok', isShared = v => v.status !== VENDORS.find(x => x.id === v.id)?.status;
+const share = () => { try {
+  const list = S.vendors.filter(isShared).map(v => ({ id: v.reg, name: v.name, short: v.short, cats: v.cats, city: v.city, contact: v.contact.name, email: v.contact.email, phone: v.contact.phone, director: v.director, owner: v.owners[0]?.name || v.director, addr: v.addr, bank: v.bank.bank, acct: v.bank.acct, holder: v.bank.holder, since: v.since, permit: Math.min(...v.docs.map(d => d.exp).filter(Boolean).map(dTo), 365), at: v.submitted, status: v.status }));
+  const x = list.length ? JSON.stringify({ v: 1, co: CO.name, list }) : ''; if (x === (localStorage.getItem(SHARED) || '')) return; if (x) localStorage.setItem(SHARED, x); else localStorage.removeItem(SHARED);
+} catch (e) { } };
 const V = id => S.vendors.find(v => v.id === id);
 const staff = id => STAFF.find(s => s.id === id);
 const who = w => staff(w)?.name || w;
@@ -570,6 +577,8 @@ const STEPS = ['Company profile', 'Legal', 'Owners & directors', 'Contacts', 'Pr
 const foodMe = m => m.cats.some(c => FOOD[c]);
 const needDocs = m => DOCS.filter(d => docRequired(d, { type: m.type, pkp: m.pkp === 'yes', cats: m.cats })).map(d => d.k);
 const reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, rePhone = /^(\+62|62|0)8\d{8,11}$/;
+// Dots, dashes and spaces are how these numbers are printed on the card, so take them as typed.
+const tidyMe = m => { ['nib', 'npwp', 'kbli'].forEach(k => m[k] = m[k].replace(/[\s.\-]/g, '')); m.bank.acct = m.bank.acct.replace(/[\s.\-]/g, ''); m.contact.phone = m.contact.phone.replace(/[\s.()\-]/g, ''); };
 const validate = m => {
   const E = STEPS.map(() => ({})), r = (i, k, ok, msg) => { if (!ok) E[i][k] = msg; };
   const fileOk = (i, k) => { const f = m.files[k]; r(i, 'f_' + k, !!f, t('Upload this document')); if (f && DOCS.find(d => d.k === k).exp) r(i, 'f_' + k, f.exp && dTo(f.exp) >= 0, f.exp ? t('Already expired') : t('Enter the expiry date')); };
@@ -641,7 +650,7 @@ const landing = () => {
     <div class="card"><h2>${t('How it works')}</h2>${timeline({ status: 'submitted', submitted: '', audit: [] }).replace(/class="cur"/, 'class=""')}</div></section>
     <section class="card"><div class="head"><h2>${t('What you need')}</h2><span class="muted s">${t('About 20 minutes. Your progress saves as you type, so you can stop and come back.')}</span></div>
     <div class="g3">${need.map(n => `<div class="row">${I.file}<span>${esc(t(n))}</span></div>`).join('')}</div>
-    <div class="note a">${I.info}<div><div class="strong">${t('Will your registration be quicker?')}</div>${t('Upload clear scans, and make sure the bank account is in the company name.')}</div></div></section>`;
+    <div class="note a">${I.info}<div><div class="strong">${t('Want approval sooner?')}</div>${t('Upload clear scans, and make sure the bank account is in the company name.')}</div></div></section>`;
 };
 const vPortal = v => {
   const rev = v.docs.filter(d => d.st === 'rev'), expd = v.docs.filter(d => ['exp', 'soon'].includes(docState(d)));
@@ -808,6 +817,7 @@ const pVendor = id => {
   const bc = v.bankChange?.st === 'pending' ? bankPanel(v) : '';
   const act = v.status === 'active' ? `<button class="btn dg sm" id="susp">${t('Suspend vendor')}</button>` : v.status === 'suspended' ? `<button class="btn sm" id="react">${t('Reactivate')}</button>` : '';
   return `<div class="title"><div class="col" style="gap:6px"><a class="link s" href="#${listOf(v)}">← ${t(listOf(v) === 'queue' ? 'Review queue' : 'Vendors')}</a><h1>${esc(v.name)}</h1><div class="row wrap">${stB(v.status)}<span class="num muted">${esc(v.vid || v.reg)}</span><span class="muted">·</span>${v.cats.map(c => `<button class="lk s" data-go="vendors-${c}">${esc(catN(c))}</button>`).join('<span class="muted">,</span>')}<span class="muted">· ${esc(v.city)}</span></div></div>${act}</div>
+  ${isShared(v) ? `<p class="s muted">${t('Also visible in')} ${v.status === 'active' ? `<a class="link" href="../../eproc-portal/demo/#v/${esc(v.reg)}">eProcurement</a> ${t('and')} ` : ''}<a class="link" href="../../usut/demo/#pihak/${esc(v.reg)}">Usut</a></p>` : ''}
   ${v.reason && ['suspended', 'rejected'].includes(v.status) ? `<div class="note d">${I.warn}<span>${esc(v.reason)}</span></div>` : ''}${bc}
   <div class="tabs" role="tablist">${tabs.map(x => `<button role="tab" data-tab="${x}" aria-selected="${x === tab}">${t(x)}</button>`).join('')}</div>${body}`;
 };
@@ -912,7 +922,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
-  if (e.target.id === 'wzf') { const m = S.me, E = validate(m); m.tried[m.step] = 1;
+  if (e.target.id === 'wzf') { const m = S.me; tidyMe(m); const E = validate(m); m.tried[m.step] = 1;
     if (m.step < 7) { const ok = !Object.keys(E[m.step]).length; if (ok) m.step++; save(); render(); scrollTo(0, 0); if (!ok) $('.field.err input, .field.err select, .field.err textarea')?.focus(); return; }
     STEPS.forEach((_, i) => m.tried[i] = 1);
     const bad = E.findIndex(x => Object.keys(x).length); if (bad >= 0) { m.step = bad; save(); render(); scrollTo(0, 0); $('.field.err input, .field.err select, .field.err textarea')?.focus(); return; } // back to the first part with something missing
@@ -970,7 +980,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop) { pop = null; shell(); } });
 
-const approve = v => { v.status = 'active'; v.vid = 'KAL-V-' + (1001 + S.vendors.indexOf(v) + (v.id === 'me' ? 100 : 0)); log(v, v.approvals.at(-1).who, `Approved, vendor ID ${v.vid}`); save(); toast(`${t('Vendor approved')} · ${v.vid}`, 1); render(); };
+const approve = v => { v.status = 'active'; v.vid = 'KAL-V-' + (1001 + S.vendors.indexOf(v) + (v.id === 'me' ? 100 : 0)); log(v, v.approvals.at(-1).who, `Approved, vendor ID ${v.vid}`); save(); toast(`${t('Vendor approved')} · ${v.vid}. ${t('Now also in eProcurement and Usut')}`, 1); render(); };
 const rejectDlg = v => dlg(`<h2>${t('Reject registration')}</h2>${fld('rr', t('Reason'), '', { area: 1, req: 1, hint: t('The vendor sees this reason.') })}<div class="row"><button class="btn dg">${t('Reject')}</button><button type="button" class="btn q" data-x>${t('Cancel')}</button></div>`, f => { const r = f.querySelector('textarea').value.trim(); if (!r) { f.querySelector('.field').classList.add('err'); return false; } snap(); v.status = 'rejected'; v.reason = r; log(v, ME_STAFF, 'Rejected: ' + r); save(); toast(t('Registration rejected'), 1); render(); });
 const bankReq = () => { const v = S.as === 'new' ? V('me') : V(S.as);
   dlg(`<h2>${t('Request a bank account change')}</h2><div class="note w s">${I.info}<span>${t('For your safety, Kalandra calls your registered finance contact before switching. Payments keep going to the current account until then.')}</span></div>${fld('nb', t('Bank'), BANKS.find(b => b !== v.bank.bank), { req: 1, select: BANKS })}${fld('na', t('Account number'), '1234567890', { req: 1, im: 'numeric' })}${fld('nh', t('Account holder name'), v.name, { req: 1 })}<label class="field"><span class="req">${t('Bank letter or account book cover')}</span><input type="file" id="nf" accept=".pdf,.jpg,.jpeg,.png"></label><div class="row"><button class="btn">${t('Send request')}</button><button type="button" class="btn q" data-x>${t('Cancel')}</button></div>`,
@@ -999,7 +1009,7 @@ const sample = () => { Object.assign(S.me, sampleData()); reWz(); };
 
 /* ---------- boot + reload safety ---------- */
 const safe = () => { try { render(); } catch (e) { $('#view').innerHTML = '<div class="note d">Error: ' + esc(e.message) + '</div>'; console.error(e); } };
-safe(); // render now; never wait on the host
+share(); safe(); // render now; never wait on the host
 try { window.claude?.hot?.snapshot?.(() => ({ me: S.me })); window.claude?.hot?.ready?.(d => { if (d?.me?.files) { S.me = d.me; safe(); } }); } catch (e) { }
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) { }
 }
