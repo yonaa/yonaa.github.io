@@ -530,6 +530,10 @@ const blankMe = () => ({ step: 0, tried: {}, type: 'PT', name: '', since: '', em
 const fresh = () => ({ v: 1, vendors: JSON.parse(JSON.stringify(VENDORS)), me: blankMe(), lang: 'en', theme: '', role: 'vendor', as: 'new', seq: 300 });
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
 if (!S || S.v !== 1) S = fresh();
+// one language choice for every demo on this address
+const bahasa = l => { try { if (l) localStorage.setItem('tb-lang', l); S.lang = localStorage.getItem('tb-lang') === 'en' ? 'en' : 'id'; } catch (e) { S.lang = l || S.lang; } };
+bahasa();
+addEventListener('storage', e => { if (e.key === 'tb-lang') { bahasa(); render(); } });
 if (!S.me?.name && !S.vendors.some(v => v.id === 'me')) S.me = blankMe(); // demo: old empty drafts get the sample too
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } share(); };
 // One supplier list for the holding: registrations made or decided here also appear in eProcurement and Usut, which read this key. No tax numbers are shared.
@@ -940,7 +944,7 @@ document.addEventListener('click', e => {
   if ('theme' in d && b.closest('.pop')) { S.theme = d.theme; pop = null; render(); return; }
   if (b.id === 'reset') { const l = S.lang; S = fresh(); S.lang = l; pop = null; qf = 'open'; vf = 'all'; go(S.role === 'vendor' ? 'home' : 'dashboard'); return; }
   if (d.role) { S.role = d.role; pop = null; go(d.role === 'vendor' ? 'home' : 'dashboard'); return; }
-  if (d.lang) { S.lang = d.lang; pop = null; render(); return; }
+  if (d.lang) { bahasa(d.lang); pop = null; render(); return; }
   if (d.step) { e.preventDefault(); m.tried[m.step] = 1; m.step = +d.step; save(); render(); scrollTo(0, 0); return; }
   if (b.id === 'prev') { m.step--; save(); render(); scrollTo(0, 0); return; }
   if (d.type && route() === 'register') { m.type = d.type; m.started = true; reWz(); return; }

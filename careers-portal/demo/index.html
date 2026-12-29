@@ -1165,7 +1165,7 @@ document.addEventListener('click', e => {
   if ('theme' in d && b.closest('.pop')) { S.theme = d.theme; pop = null; reR(); return; }
   if (b.id === 'reset') { const l = S.lang; S = fresh(); S.lang = l; pop = null; af = 'active'; sel.clear(); cf = { dept: '', loc: '', type: '', q: '' }; go(S.role === 'cand' ? 'careers' : 'dash'); return; }
   if (d.role) { S.role = d.role; pop = null; go(d.role === 'cand' ? 'careers' : 'dash'); return; }
-  if (d.lang) { S.lang = d.lang; reR(); return; }
+  if (d.lang) { bahasa(d.lang); reR(); return; }
   if (d.cf) { cf[d.cf] = d.v; pop = null; reR(); return; }
   if (b.id === 'cclr') { cf = { dept: '', loc: '', type: '', q: '' }; reR(); return; }
   const dr = S.draft;
@@ -1228,6 +1228,10 @@ function fresh() { return { v: 1, jobs: clone(JOBS), cands: clone(CANDS), apps: 
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || S.v !== 1 || !Array.isArray(S.apps) || !Array.isArray(S.jobs) || !Array.isArray(S.ints) || !Array.isArray(S.offers) || !Array.isArray(S.cands) || !S.draft?.exp) { const o = S || {}; S = fresh(); if (o.lang === 'id') S.lang = 'id'; if (typeof o.theme === 'string') S.theme = o.theme; }
 S.onbD ||= {};
+// one language choice for every demo on this address
+const bahasa = l => { try { if (l) localStorage.setItem('tb-lang', l); S.lang = localStorage.getItem('tb-lang') === 'en' ? 'en' : 'id'; } catch (e) { S.lang = l || S.lang; } };
+bahasa();
+addEventListener('storage', e => { if (e.key === 'tb-lang') { bahasa(); safe(); } });
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 safe(); // render now; never wait on the host
 try { window.claude?.hot?.snapshot?.(() => ({ draft: S.draft })); window.claude?.hot?.ready?.(x => { if (x?.draft?.exp) { S.draft = x.draft; safe(); } }); } catch (e) { }

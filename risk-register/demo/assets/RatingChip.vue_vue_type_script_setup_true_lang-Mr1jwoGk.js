@@ -1,0 +1,1 @@
+import{d as t,a as e,c as n,H as o,e as s,aJ as c,t as d,aK as l}from"./index-CXBkT5ZU.js";const r={key:0,class:"dim"},p=t({__name:"RatingChip",props:{bandIndex:{}},setup(a){return(i,m)=>a.bandIndex==null?(e(),n("span",r,"—")):(e(),n("span",{key:1,class:"badge",style:o({color:s(c)[a.bandIndex]})},d(s(l)[a.bandIndex]),5))}});export{p as _};

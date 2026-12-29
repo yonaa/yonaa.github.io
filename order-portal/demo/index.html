@@ -1279,7 +1279,7 @@ document.addEventListener('click', e => {
   if ('theme' in d && b.closest('.pop')) { S.theme = d.theme; pop = null; reR(); return; }
   if (b.id === 'reset') { const l = S.lang, th = S.theme; S = fresh(); S.lang = l; S.theme = th; pop = null; of = 'open'; oq = ''; ofr = ''; ofp = ''; sel.clear(); pq = ''; pcat = ''; sq = ''; cq = ''; go(S.role === 'cust' ? 'home' : 'dash'); toast(t('Demo data reset')); return; }
   if (d.role) { S.role = d.role; pop = null; go(d.role === 'cust' ? 'home' : 'dash'); return; }
-  if (d.lang) { S.lang = d.lang; reR(); return; }
+  if (d.lang) { bahasa(d.lang); reR(); return; }
   // customer
   if (d.cat != null && b.classList.contains('chip')) { pcat = d.cat; reR(); return; }
   if (b.id === 'pclr') { pcat = ''; pq = ''; reR(); return; }
@@ -1345,6 +1345,10 @@ try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 const okS = x => x && x.v === 1 && Array.isArray(x.orders) && x.orders.length && Array.isArray(x.invs) && Array.isArray(x.rets) && Array.isArray(x.custs) && x.custs.length && x.stock && typeof x.stock === 'object' && x.carts && x.ent && Array.isArray(x.ent.lines) && x.chk && x.orders.every(o => Array.isArray(o.lines) && Array.isArray(o.log));
 if (!okS(S)) { const o = S || {}; S = fresh(); if (o.lang === 'id') S.lang = 'id'; if (typeof o.theme === 'string') S.theme = o.theme; }
 if (!CU(S.as)) S.as = 'c1';
+// one language choice for every demo on this address
+const bahasa = l => { try { if (l) localStorage.setItem('tb-lang', l); S.lang = localStorage.getItem('tb-lang') === 'en' ? 'en' : 'id'; } catch (e) { S.lang = l || S.lang; } };
+bahasa();
+addEventListener('storage', e => { if (e.key === 'tb-lang') { bahasa(); safe(); } });
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 safe(); // render now; never wait on the host
 try { window.claude?.hot?.snapshot?.(() => ({ carts: S.carts, ent: S.ent })); window.claude?.hot?.ready?.(x => { if (x?.carts && x?.ent?.lines) { S.carts = x.carts; S.ent = x.ent; safe(); } }); } catch (e) { }
