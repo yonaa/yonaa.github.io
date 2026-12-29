@@ -123,8 +123,12 @@ function flyTo(x,y,k,anim=true){cancelAnimationFrame(fly);k=clip(k,kMin(),KM);co
  const dist=Math.hypot(x-a.x,y-a.y),low=dist?Math.min(a.k,k,Math.max(kMin(),Math.min(W,H)*.8/dist)):Math.min(a.k,k),dip=Math.log(Math.min(a.k,k)/low);
  const step=t=>{const u=D?clip((t-t0)/D,0,1):1,e=u<.5?4*u*u*u:1-(2-2*u)**3/2;cam.k=Math.exp(Math.log(a.k)+(Math.log(k)-Math.log(a.k))*e-dip*Math.sin(Math.PI*u)**2);
   const q=Math.abs(k/a.k-1)<.02?e:(1/a.k-1/(a.k*(k/a.k)**e))/(1/a.k-1/k),m=dip>.05?e:q;cam.x=a.x+(x-a.x)*m;cam.y=a.y+(y-a.y)*m;where();draw();if(u<1)fly=requestAnimationFrame(step);else fly=0};step(t0)}
-const goTo=(n,anim)=>n.ch.length?flyTo((n.b[0]+n.b[2])/2,(n.b[1]+n.b[3])/2+midY(fitK(n)),fitK(n),anim):flyTo(n.u,n.v,2.2,anim);
-const pick=(n,anim)=>{S=n;panel();goTo(n,anim);mark()};
+const fit=n=>n.ch.length?[(n.b[0]+n.b[2])/2,(n.b[1]+n.b[3])/2+midY(fitK(n)),fitK(n)]:[n.u,n.v,2.2],goTo=(n,anim)=>flyTo(...fit(n),anim);
+// on the way back our own steps hold the whole map, so they show their neighbourhood instead
+const look=n=>MODE==='back'&&HU.has(n)?around(n):fit(n);
+const pick=(n,anim)=>{S=n;panel();flyTo(...look(n),anim);mark()};
+// a tap on a dot always zooms in: to its group, or closer to the dot itself when that group is already in view
+const tap=n=>{const v=look(n),k=Math.min(KM,cam.k*1.8);S=n;panel();flyTo(...(v[2]>cam.k*1.25?v:[n.u,n.v+midY(k),k]));mark()};
 const halt=()=>{cancelAnimationFrame(fly);fly=0};
 function zoom(f,x=W/2,y=H/2){halt();const k=clip(cam.k*f,kMin(),KM),wx=cam.x+(x-W/2)/cam.k,wy=cam.y+(y-H/2)/cam.k;cam={k,x:wx-(x-W/2)/k,y:wy-(y-H/2)/k};bound();later()}
 $('st').addEventListener('wheel',e=>{e.preventDefault();const r=$('st').getBoundingClientRect();zoom(Math.exp(-clip(e.deltaY*(e.deltaMode?16:1),-80,80)*(e.ctrlKey?.012:.0035)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -134,14 +138,14 @@ addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const
  if(P.size===1){mv+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(mv>6){$('st').classList.add('drag');cam.x-=(n[0]-o[0])/cam.k;cam.y-=(n[1]-o[1])/cam.k;bound();later()}}
  else{mv=99;const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=$('st').getBoundingClientRect();if(pd)zoom(d/pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pd=d}});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{P.delete(e.pointerId);pd=0;$('st').classList.remove('drag')});
-$('N').addEventListener('click',e=>{const g=e.target.closest('.n');if(g&&mv<=6)pick(T[g.dataset.i])});
-$('N').addEventListener('keydown',e=>{const g=e.target.closest('.n');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(T[g.dataset.i])}});
+$('N').addEventListener('click',e=>{const g=e.target.closest('.n');if(g&&mv<=6)tap(T[g.dataset.i])});
+$('N').addEventListener('keydown',e=>{const g=e.target.closest('.n');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(T[g.dataset.i])}});
 addEventListener('keydown',e=>{if(e.target.closest('input'))return;const d=80/cam.k,m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];if(m&&(e.target===document.body||e.target.closest('#st'))){e.preventDefault();halt();cam.x+=m[0];cam.y+=m[1];bound();later()}else if(e.key==='+'||e.key==='=')zoom(1.4);else if(e.key==='-')zoom(1/1.4)});
 const press=f=>flyTo(cam.x,cam.y,cam.k*f);
 $('zi').onclick=()=>press(1.8);$('zo').onclick=()=>press(1/1.8);$('all').onclick=()=>goTo(T[0]);
 const mark=()=>history.replaceState(null,'','#'+(MODE==='back'?'back/':'')+S.id);
 // in the way back a step is shown with the branch that joins there and the last few steps; the first steps keep us in the middle
-const near=(n,anim)=>{const s=ST.indexOf(n),j=[...ST.slice(Math.max(0,s-4),s+2),...n.ch],h=s<7?(s+1.6)*RING:0,a=h?[-h,h]:j.map(x=>x.u),b=h?[-h,h]:j.map(x=>x.v),x0=Math.min(...a),x1=Math.max(...a),y0=Math.min(...b),y1=Math.max(...b),k=Math.min(2,(W-(W<600?120:320))/(x1-x0+1),(H-PT-PB()-60)/(y1-y0+1));flyTo((x0+x1)/2,(y0+y1)/2+midY(k),k,anim)};
+const around=n=>{const s=ST.indexOf(n),j=[...ST.slice(Math.max(0,s-4),s+2),...n.ch],h=s<7?(s+1.6)*RING:0,a=h?[-h,h]:j.map(x=>x.u),b=h?[-h,h]:j.map(x=>x.v),x0=Math.min(...a),x1=Math.max(...a),y0=Math.min(...b),y1=Math.max(...b),k=Math.min(2,(W-(W<600?120:320))/(x1-x0+1),(H-PT-PB()-60)/(y1-y0+1));return[(x0+x1)/2,(y0+y1)/2+midY(k),k]},near=(n,anim)=>flyTo(...around(n),anim);
 const mode=(m,n)=>{halt();MODE=m;REL=null;if(m==='tree')LINE=false;T.forEach(t=>{[t.u,t.v,t.t]=t.m[m]});box(T[0]);LB=new Map;AT=null;document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));S=n;$('ko').hidden=!(LINE||m==='back');panel();if(W){m==='back'&&HU.has(n)?near(n,false):goTo(n,false);mark()}};
 document.querySelector('.sw').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==MODE)mode(b.dataset.m,b.dataset.m==='back'?US:T[0])};
 const step=n=>{S=n;panel();near(n);mark()};
