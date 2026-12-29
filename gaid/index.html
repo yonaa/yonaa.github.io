@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,8 +72,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const k = light() + document.documentElement.lang; if (b.dataset.l === k) return; b.dataset.l = k;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -80,17 +81,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 18-8-4-8 4z"></path></svg>Gaid</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 18-8-4-8 4z"></path></svg>Gaid</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Kirim rencana perjalanan yang benar-benar bisa dijalani</h1>
   <p class="lead">Untuk travel agent dan operator tur. Susun itinerary yang sudah memeriksa jam buka dan waktu tempuh, lalu kirim sebagai penawaran dengan nama Anda.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Contohnya Yogyakarta.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Contohnya Yogyakarta. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="intro/utama-light.webp" media="(prefers-color-scheme:light)"><img src="intro/utama-dark.webp" width="2304" height="1440" alt="Halaman jelajah: pilihan rencana perjalanan dengan foto tempat"></picture>
 </div>
 <section class="w">
@@ -119,5 +120,54 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Pelanggan, penawaran, dan harganya di halaman ini dan di demo adalah fiktif. Foto: kontributor Wikimedia Commons, <a href="data/photos.json" style="color:inherit">kredit dan lisensi tiap foto</a>. Peta: © kontributor OpenStreetMap.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Gaid · itinerary yang siap disetujui pelanggan": "Gaid · itineraries ready for customers to approve",
+ "Buka demo": "Open the demo",
+ "Kirim rencana perjalanan yang benar-benar bisa dijalani": "Send travel plans that really work",
+ "Untuk travel agent dan operator tur. Susun itinerary yang sudah memeriksa jam buka dan waktu tempuh, lalu kirim sebagai penawaran dengan nama Anda.": "For travel agents and tour operators. Build an itinerary that has already checked opening hours and travel times, then send it as an offer under your own name.",
+ "Langsung bisa dicoba, tanpa mendaftar. Contohnya Yogyakarta. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The example is Yogyakarta. The demo is in English and Indonesian.",
+ "Halaman jelajah: pilihan rencana perjalanan dengan foto tempat": "Explore page: travel plans to choose from, with photos of the places",
+ "Tiga hal yang memakan waktu travel agent": "Three things that take up a travel agent's time",
+ "Jadwal bagus di kertas, kacau di jalan": "The schedule looks good on paper and falls apart on the road",
+ "Setiap hari diperiksa: jam buka, waktu tempuh, dan waktu makan. Kalau ada yang tidak mungkin, terlihat sebelum dikirim.": "Every day is checked: opening hours, travel times and mealtimes. If something is not possible, you see it before you send it.",
+ "Jadwal satu hari dengan peta rute dan daftar pemeriksaan": "One day's schedule with a route map and a list of checks",
+ "Setiap pelanggan minta rencana sendiri": "Every customer wants their own plan",
+ "Jawab beberapa pertanyaan tentang tempat menginap dan selera, pilih tempatnya, lalu jadwalnya tersusun. Tinggal diubah seperlunya.": "Answer a few questions about where to stay and what they like, choose the places, and the schedule is made. Then change what you need.",
+ "Pertanyaan tempat menginap dengan foto penuh di sampingnya": "The question about where to stay, with a full photo beside it",
+ "Penawaran dibuat ulang di file terpisah": "Offers are made again in a separate file",
+ "Rencana diubah menjadi penawaran dengan harga jual Anda. Modal dan keuntungan tidak ikut di tautan pelanggan.": "The plan becomes an offer with your selling price. Your cost and profit are never in the customer's link.",
+ "Daftar penawaran untuk pelanggan dengan harga per orang": "A list of customer offers with the price per person",
+ "Dari tanya sampai setuju": "From first question to approval",
+ "Travel agent": "Travel agent",
+ "Menyusun rencana dan harga di satu tempat.": "Prepares the plan and the price in one place.",
+ "Pelanggan": "Customer",
+ "Membuka satu tautan, melihat rencana, dan menjawab.": "Opens one link, sees the plan and replies.",
+ "Pemilik usaha": "Business owner",
+ "Melihat modal, harga jual, dan keuntungan tiap penawaran.": "Sees the cost, selling price and profit of each offer.",
+ "Coba ini di demo": "Try this in the demo",
+ "Buka Perjalanan": "Open Trip",
+ "Lihat jadwal tiga hari dan pemeriksaannya.": "See a three-day schedule and its checks.",
+ "Ketuk + di halaman Jelajah": "Tap + on the Explore page",
+ "Jawab pertanyaannya, pilih tempat, dan lihat jadwalnya tersusun.": "Answer the questions, choose places and watch the schedule take shape.",
+ "Buka Penawaran, lalu pilih satu": "Open Offers, then choose one",
+ "Geser keuntungannya. Harga jual dan tampilan pelanggan ikut berubah.": "Move the profit slider. The selling price and the customer's page change with it.",
+ "Cocok untuk usaha perjalanan Anda?": "Right for your travel business?",
+ "Ini demo konsep. Daftar tempat, harga, dan nama yang tampil bisa memakai milik Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The places, prices and names can be your own. If something looks useful or not quite right, reply to the person who sent you this link.",
+ "Pelanggan, penawaran, dan harganya di halaman ini dan di demo adalah fiktif. Foto: kontributor Wikimedia Commons,": "The customers, offers and prices on this page and in the demo are fictional. Photos: Wikimedia Commons contributors,",
+ "kredit dan lisensi tiap foto": "credit and licence for each photo",
+ ". Peta: © kontributor OpenStreetMap.": ". Map: © OpenStreetMap contributors."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J;
+    G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,8 +72,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const k = light() + document.documentElement.lang; if (b.dataset.l === k) return; b.dataset.l = k;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -80,17 +81,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>Time Blocking</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>Time Blocking</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Sisakan waktu untuk pekerjaan penting, sebelum minggunya penuh</h1>
   <p class="lead">Untuk tim yang kalendernya penuh rapat. Waktu fokus dijadwalkan seperti rapat, dan bentrokan terlihat sebelum terjadi.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Kalender satu minggu dengan waktu fokus, rapat, dan bentrokan yang ditandai"></picture>
 </div>
 <section class="w">
@@ -110,14 +111,61 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </section>
 <section class="w">
   <h2>Coba ini di demo</h2>
-  <ol class="g"><li class="c"><h3>Buka Week, lalu Resolve</h3><p>Lihat usulan waktu pengganti untuk rapat yang bentrok, lalu tekan Confirm.</p></li>
-  <li class="c"><h3>Perpanjang satu kegiatan biru</h3><p>Tarik tepi bawahnya dan lihat jam Focus minggu ini berubah. Di HP, ketuk kegiatannya, lalu ikon pensil.</p></li>
-  <li class="c"><h3>Buka Analytics</h3><p>Lihat pembagian waktunya.</p></li></ol>
+  <ol class="g"><li class="c"><h3>Buka Minggu, lalu Selesaikan</h3><p>Lihat usulan waktu pengganti untuk rapat yang bentrok, lalu tekan Setujui.</p></li>
+  <li class="c"><h3>Perpanjang satu kegiatan biru</h3><p>Tarik tepi bawahnya dan lihat jam Fokus minggu ini berubah. Di HP, ketuk kegiatannya, lalu ikon pensil.</p></li>
+  <li class="c"><h3>Buka Analisis</h3><p>Lihat pembagian waktunya.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk tim Anda?</h2>
   <p>Ini demo konsep. Target waktu, jenis kegiatan, dan aturan rapatnya bisa disesuaikan. Asisten di demo ini memakai aturan sederhana, bukan AI sungguhan. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Time Blocking · waktu kerja yang tidak habis di rapat": "Time Blocking · keep time for the work that matters",
+ "Buka demo": "Open the demo",
+ "Sisakan waktu untuk pekerjaan penting, sebelum minggunya penuh": "Keep time for important work before the week fills up",
+ "Untuk tim yang kalendernya penuh rapat. Waktu fokus dijadwalkan seperti rapat, dan bentrokan terlihat sebelum terjadi.": "For teams whose calendars are full of meetings. Focus time is scheduled like a meeting, and conflicts show up before they happen.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Kalender satu minggu dengan waktu fokus, rapat, dan bentrokan yang ditandai": "One-week calendar with focus time, meetings and marked conflicts",
+ "Tiga hal yang menghabiskan minggu": "Three things that eat up the week",
+ "Hari penuh, tapi yang penting tidak selesai": "A full day, but the important work is not done",
+ "Laporan membagi waktu untuk pelanggan, pekerjaan inti, rapat internal, dan administrasi, lalu membandingkannya dengan target.": "The report splits time into clients, core work, internal meetings and admin, then compares it with the target.",
+ "Analisis ke mana waktu satu minggu dipakai": "Analysis of where a week of time went",
+ "Rapat bertabrakan": "Meetings clash",
+ "Bentrokan dihitung di atas kalender. Ketuk untuk melihat usulan waktu pengganti.": "Conflicts are counted above the calendar. Tap to see suggested new times.",
+ "Kalender minggu dengan rapat yang bentrok ditandai": "Week calendar with clashing meetings marked",
+ "Menyusun ulang jadwal makan waktu": "Rearranging a schedule takes time",
+ "Asisten mengusulkan waktu yang cocok. Tidak ada yang dipindahkan sebelum Anda setuju.": "The assistant suggests a time that fits. Nothing moves until you agree.",
+ "Asisten di samping kalender dengan usulan": "Assistant next to the calendar with a proposal",
+ "Dipakai oleh": "Who uses it",
+ "Anggota tim": "Team member",
+ "Menjaga waktu fokus setiap minggu.": "Protects focus time every week.",
+ "Kepala tim": "Team lead",
+ "Melihat siapa yang terlalu banyak rapat.": "Sees who has too many meetings.",
+ "Manajemen": "Management",
+ "Melihat ke mana waktu tim dipakai.": "Sees where the team's time goes.",
+ "Coba ini di demo": "Try this in the demo",
+ "Buka Minggu, lalu Selesaikan": "Open Week, then Resolve",
+ "Lihat usulan waktu pengganti untuk rapat yang bentrok, lalu tekan Setujui.": "See the suggested new times for clashing meetings, then press Confirm.",
+ "Perpanjang satu kegiatan biru": "Make a blue block longer",
+ "Tarik tepi bawahnya dan lihat jam Fokus minggu ini berubah. Di HP, ketuk kegiatannya, lalu ikon pensil.": "Drag its bottom edge and watch this week's Focus hours change. On a phone, tap the block, then the pencil icon.",
+ "Buka Analisis": "Open Analytics",
+ "Lihat pembagian waktunya.": "See how the time is split.",
+ "Cocok untuk tim Anda?": "Right for your team?",
+ "Ini demo konsep. Target waktu, jenis kegiatan, dan aturan rapatnya bisa disesuaikan. Asisten di demo ini memakai aturan sederhana, bukan AI sungguhan. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The time targets, types of work and meeting rules can be adapted. The assistant in this demo follows simple rules, it is not a real AI. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J;
+    G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
