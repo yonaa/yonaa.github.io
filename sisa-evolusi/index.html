@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sisa Evolusi di Tubuh Manusia</title>
+<meta name="claude:search" content="Card gallery of 34 evolutionary leftovers in the human body, such as goosebumps, wisdom teeth and the hiccup, filtered by a clickable front and back body map, evidence level and group. Each card has sources, videos and a Wikipedia link, and its era opens a dot globe of the continents at that time, in seven languages. Dark or light card grid, like a vestigial-traits field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#f58020;--accent-g:#f58020;--on:#000;--asoft:rgba(245,128,32,.16);--glow:245,128,32;--spot:.1;
+ --k:#4cc061;--ksoft:rgba(35,134,50,.22);--h:#d9b52a;--hsoft:rgba(198,167,14,.2);--d:#6fb0f0;--dsoft:rgba(14,106,198,.22);--m:#e8736b;--msoft:rgba(198,58,50,.22)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line:#e5e5e5;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#b34b00;--accent-g:#e06500;--on:#fff;--asoft:rgba(245,128,32,.1);--glow:216,98,10;--spot:.09;
+ --k:#1f7f2e;--ksoft:#d5eed9;--h:#7d6300;--hsoft:rgba(198,167,14,.18);--d:#0b5aa8;--dsoft:#cfe1f4;--m:#b3322b;--msoft:#f4d8d6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px}
+h1{margin:0 0 5px;font-size:30px;font-weight:700;color:var(--strong)}
+p.sub{margin:0 0 25px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.bar button{background:none;color:var(--text);border:1px solid var(--line2);border-radius:30px;padding:5px 15px;cursor:pointer;font:500 13px 'Libre Franklin',system-ui,sans-serif}
+.bar button:hover{border-color:var(--accent-g)}
+.bar button[aria-pressed=true]{border-color:var(--accent-g);color:var(--accent);background:var(--asoft)}
+button:focus-visible,.hot:focus-visible{outline:2px solid var(--accent-g);outline-offset:2px}
+#count{color:var(--muted);margin:10px 0;font-family:'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:13px}
+main{display:grid;grid-template-columns:260px 1fr;gap:25px;align-items:start}
+#body{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow:auto;background:var(--surface);border-radius:15px;padding:15px}#body svg{width:100%;display:block}
+#map [data-k]{cursor:pointer;stroke:var(--surface);stroke-width:.6;transition:fill .15s}
+#map [data-k].on{fill:var(--accent-g)!important}#map [data-k]:hover{stroke:var(--accent-g);stroke-width:1.2}
+#bodyx{margin:10px 0 0}#bodyx button{font-size:12px;padding:5px 10px}#bodyx button.z{opacity:.4}
+@media(max-width:700px){body{padding:15px}main{grid-template-columns:1fr}#body{position:static;max-width:260px}}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px}
+.card{background:var(--surface);border-radius:15px;padding:20px}
+.card h3{margin:0 0 5px;font-size:17px;font-weight:600;color:var(--strong)}
+.meta{display:flex;gap:5px 10px;font-size:12px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.meta .era{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}.meta .era:hover{color:var(--text,inherit)}
+.meta .ma{font-family:'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ev{border-radius:30px;padding:0 10px;font-weight:600}
+.ev-K{color:var(--k);background:var(--ksoft)}.ev-H{color:var(--h);background:var(--hsoft)}.ev-D{color:var(--d);background:var(--dsoft)}.ev-M{color:var(--m);background:var(--msoft)}
+.src{margin-top:10px;font-size:12px}.src a{color:var(--muted);display:block;text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
+.vids{display:grid;gap:8px;margin-top:10px}.vid{display:flex;gap:10px;text-decoration:none;font-size:12px;align-items:center;color:var(--muted)}.vid img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:var(--raised)}.vid b{display:block;font-weight:600;font-size:13px;line-height:1.3;color:var(--text)}.vid:hover b{color:var(--accent)}
+.more{display:inline-block;margin-top:10px;color:var(--accent);font-weight:600;font-size:14px}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);grid-auto-flow:row dense;gap:12px;margin:0 0 30px}
+.tile{display:flex;flex-direction:column;background:var(--surface);border-radius:20px;padding:12px;color:var(--text);text-decoration:none}
+.tile b{display:block;font-size:17px;line-height:1.3;font-weight:600;color:var(--strong);margin:8px 8px 0;text-wrap:balance}.tile p{margin:8px 8px 6px;font-size:14px;line-height:1.45;color:var(--muted)}
+.tile picture{position:relative;display:block;flex:1;min-height:170px;border-radius:10px;overflow:hidden;background:var(--canvas)}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.b{grid-column:span 2;grid-row:span 2}.tile.b b{font-size:22px;margin-top:16px}.tile.d{grid-column:span 2;display:grid;grid-template-columns:44% minmax(0,1fr);grid-template-rows:auto 1fr}.tile.d picture{grid-row:1/3}.tile.w{grid-column:1/-1}#earLink img,#homLink img{object-fit:contain;padding:6px}
+.glow{position:relative;isolation:isolate;overflow:hidden;transform:scale(var(--p,1))}.tile:hover b{color:var(--accent)}.tile:focus-visible{outline:2px solid var(--accent-g);outline-offset:2px}
+/* Glow, spotlight and click wave ported from MagicBento, React Bits. Copyright (c) 2026 David Haz, MIT + Commons Clause: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md */
+.mb .glow::before,.mb .glow::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.mb .glow::before{background:radial-gradient(300px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(var(--spot)*var(--hot,0))),rgba(var(--glow),calc(var(--spot)*var(--hot,0)*.59)) 45%,rgba(var(--glow),0))}
+.mb .glow::after{z-index:1;padding:1.5px;background:radial-gradient(225px circle at var(--x,-999px) var(--y,-999px),rgba(var(--glow),calc(.85*var(--near,0))),rgba(var(--glow),calc(.5*var(--near,0))) 45%,rgba(var(--glow),0)),radial-gradient(circle at var(--wx,-999px) var(--wy,-999px),rgba(var(--glow),0) calc(var(--wr,0px) - 110px),rgba(var(--glow),calc(.85*var(--wa,0))) calc(var(--wr,0px) - 3px),rgba(var(--glow),0) var(--wr,0px));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media(max-width:1000px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#tiles{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}.tile.b,.tile.d{grid-area:auto;display:flex}.tile.b picture,.tile.d picture{flex:none;aspect-ratio:8/5}.tile.b b{font-size:19px;margin-top:12px}.tile.d b{margin-top:12px}}
+.try{margin-top:10px;background:var(--asoft);border-radius:10px;padding:10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="bar" id="langs" style="justify-content:flex-end"></div>
+<h1 id="ttl"></h1>
+<p class="sub" id="sub"></p>
+<nav id="tiles"><a id="treeLink" class="tile glow d w" href="https://yonaa.github.io/silsilah/" target="_blank" rel="noopener"><picture><source srcset="img/tree-light.webp" media="(prefers-color-scheme:light)"><img src="img/tree-dark.webp" alt=""></picture><b></b><p></p></a><a id="brownLink" class="tile glow b" href="brownian.html"><picture><source srcset="img/brownian-light.webp" media="(prefers-color-scheme:light)"><img src="img/brownian-dark.webp" alt=""></picture><b></b><p></p></a><a id="earLink" class="tile glow d" href="ear.html"><picture><source srcset="img/ear-light.webp" media="(prefers-color-scheme:light)"><img src="img/ear-dark.webp" alt=""></picture><b></b><p></p></a><a id="homLink" class="tile glow d" href="homunculus.html"><picture><source srcset="img/homunculus-light.webp" media="(prefers-color-scheme:light)"><img src="img/homunculus-dark.webp" alt=""></picture><b></b><p></p></a><a id="storiesLink" class="tile glow d" href="stories.html"><picture><source srcset="img/stories-light.webp" media="(prefers-color-scheme:light)"><img src="img/stories-dark.webp" alt=""></picture><b></b><p></p></a><a id="bonesLink" class="tile glow " href="bones.html"><b></b><p></p></a><a id="embryoLink" class="tile glow " href="embryo.html"><b></b><p></p></a></nav>
+<div class="bar" id="groups"></div>
+<div class="bar" id="evs"></div>
+<div id="count" aria-live="polite"></div>
+<main><div id="body"><!-- body shapes: react-body-highlighter (MIT, (c) 2020 GV79), hands added --><svg id="map" viewBox="-4 -2 216 224" aria-hidden="true"><g transform="translate(0)"><polygon data-k="chest" points="51.8 41.6 51.0 55.1 58.0 58.0 67.8 55.5 70.6 47.3 62.0 41.6"/><polygon data-k="chest" points="29.8 46.5 31.4 55.5 40.8 58.0 48.2 55.1 47.8 42.0 37.6 42.0"/><polygon data-k="belly" points="68.6 63.3 67.3 57.1 58.8 59.6 60.0 64.1 60.4 83.3 65.7 78.8 66.5 69.8"/><polygon data-k="belly" points="33.9 78.4 33.1 71.8 31.0 63.3 32.2 57.1 40.8 59.2 39.2 63.3 39.2 83.7"/><polygon data-k="belly" points="56.3 59.2 58.0 64.1 58.4 78.0 58.4 92.7 56.3 98.4 55.1 104.1 51.4 107.8 51.0 84.5 50.6 67.3 51.0 57.1"/><polygon data-k="belly" points="43.7 58.8 48.6 57.1 49.0 67.3 48.6 84.5 48.2 107.3 44.5 103.7 40.8 91.4 40.8 78.4 41.2 64.5"/><polygon data-k="arm" points="16.7 68.2 18.0 71.4 22.9 66.1 29.0 53.9 27.8 49.4 20.4 55.9"/><polygon data-k="arm" points="71.4 49.4 70.2 54.7 76.3 66.1 81.6 71.8 82.9 69.0 78.8 55.5"/><polygon data-k="arm" points="69.4 55.5 69.4 61.6 75.9 72.7 77.6 70.2 75.5 67.3"/><polygon data-k="arm" points="22.4 69.4 29.8 55.5 29.8 60.8 22.9 73.1"/><polygon data-k="neck" points="55.5 23.7 50.6 33.5 50.6 39.2 61.6 40.0 70.6 44.9 69.4 36.7 63.3 35.1 58.4 30.6"/><polygon data-k="neck" points="29.0 44.9 30.2 37.1 36.3 35.1 41.2 30.2 44.5 24.5 49.0 33.9 48.6 39.2 38.0 39.6"/><polygon data-k="chest" points="78.4 53.1 79.6 47.8 79.2 41.2 75.9 38.0 71.0 36.3 72.2 42.9 71.4 47.3"/><polygon data-k="chest" points="28.2 47.3 21.2 53.1 20.0 47.8 20.4 40.8 24.5 37.1 28.6 37.1 26.9 43.3"/><polygon data-k="head" points="42.4 2.9 40.0 11.8 42.0 19.6 46.1 23.3 49.8 25.3 54.7 22.4 57.6 19.2 59.2 10.2 57.1 2.4 49.8 0.0"/><polygon data-k="groin" points="52.7 110.2 54.3 124.9 60.0 110.2 62.0 100.0 64.9 94.3 60.0 92.7 56.7 104.5"/><polygon data-k="groin" points="47.8 110.6 44.9 125.3 42.0 115.9 40.4 113.1 39.6 107.3 38.0 102.4 34.7 93.9 39.6 92.2 41.6 99.2 43.7 105.3"/><polygon data-k="leg" points="34.7 98.8 37.1 108.2 37.1 127.8 34.3 137.1 31.0 132.7 29.4 120.0 28.2 111.4 29.4 100.8 32.2 94.7"/><polygon data-k="leg" points="63.3 105.7 64.5 100.0 66.9 94.7 70.2 101.2 71.0 111.8 68.2 133.1 65.3 137.6 62.4 128.6 62.0 111.4"/><polygon data-k="leg" points="38.8 129.4 38.4 112.2 41.2 118.4 44.5 129.4 42.9 135.1 40.0 146.1 36.3 146.5 35.5 140.0"/><polygon data-k="leg" points="59.6 145.7 55.5 129.0 60.8 113.9 61.2 130.2 64.1 139.6 62.9 146.5"/><polygon data-k="leg" points="32.7 138.4 26.5 145.7 25.7 136.7 25.7 127.3 26.9 114.3 29.4 133.5"/><polygon data-k="leg" points="71.8 113.1 73.9 124.1 73.9 140.4 72.7 145.7 66.5 138.4 70.2 133.5"/><polygon data-k="leg" points="33.9 140.0 34.7 143.3 35.5 147.3 36.3 151.0 35.1 156.7 29.8 156.7 27.3 152.7 27.3 147.3 30.2 144.1"/><polygon data-k="leg" points="65.7 140.0 72.2 147.8 72.2 152.2 69.8 157.1 64.9 156.7 62.9 151.0"/><polygon data-k="leg" points="71.4 160.4 73.5 153.5 76.7 161.2 79.6 167.8 78.4 187.8 79.6 195.5 74.7 195.5"/><polygon data-k="leg" points="24.9 194.7 27.8 164.9 28.2 160.4 26.1 154.3 24.9 157.6 22.4 161.6 20.8 167.8 22.0 188.2 20.8 195.5"/><polygon data-k="leg" points="72.7 195.1 69.8 159.2 65.3 158.4 64.1 162.4 64.1 165.3 65.7 177.1"/><polygon data-k="leg" points="35.5 158.4 35.9 162.4 35.9 166.9 35.1 172.2 35.1 176.7 32.2 182.0 30.6 187.3 26.9 194.7 27.3 187.8 28.2 180.4 28.6 175.5 29.0 169.8 29.8 164.1 30.2 158.8"/><polygon data-k="arm" points="6.1 88.6 10.2 75.1 14.7 70.2 16.3 74.3 19.2 73.5 4.5 97.6 0.0 100.0"/><polygon data-k="arm" points="84.5 69.8 83.3 73.5 80.0 73.1 95.1 98.4 100.0 100.4 93.5 89.4 89.8 76.3"/><polygon data-k="arm" points="77.6 72.2 77.6 77.6 80.4 84.1 85.3 89.8 92.2 101.2 94.7 99.6"/><polygon data-k="arm" points="6.9 101.2 13.5 90.6 18.8 84.1 21.6 77.1 21.2 71.8 4.9 98.8"/><ellipse data-k="hand" cx="7" cy="108" rx="5" ry="8"/><ellipse data-k="hand" cx="93" cy="108" rx="5" ry="8"/></g><g transform="translate(112)"><polygon data-k="head" points="50.6 0.0 46.0 0.9 40.9 5.5 40.4 12.8 45.1 20.0 55.7 20.0 59.1 13.6 59.6 4.7 55.7 1.3"/><polygon data-k="back" points="44.7 21.7 47.7 21.7 47.2 38.3 47.7 64.7 38.3 53.2 35.3 40.9 31.1 36.6 39.1 33.2 43.8 27.2"/><polygon data-k="back" points="52.3 21.7 55.7 21.7 56.6 27.2 60.9 32.8 68.9 36.6 64.7 40.4 61.7 53.2 52.3 64.7 53.2 38.3"/><polygon data-k="back" points="29.4 37.0 23.0 39.1 17.4 44.3 18.3 53.6 24.3 49.4 27.2 46.4"/><polygon data-k="back" points="71.1 37.0 78.3 39.6 82.6 44.7 81.7 53.6 74.9 48.9 72.3 45.1"/><polygon data-k="back" points="31.1 38.7 28.1 48.9 28.5 55.3 34.0 75.3 47.2 71.1 47.2 66.4 36.6 54.0 33.6 41.3"/><polygon data-k="back" points="68.9 38.7 71.9 49.4 71.5 56.2 66.0 75.3 52.8 71.1 52.8 66.4 63.4 54.5 66.4 41.7"/><polygon data-k="arm" points="26.8 49.8 17.9 55.7 14.5 72.3 16.6 81.7 21.7 63.8 26.8 55.7"/><polygon data-k="arm" points="73.6 50.2 82.1 55.7 86.0 73.2 83.4 82.1 77.9 63.0 73.2 55.7"/><polygon data-k="arm" points="26.8 58.3 26.8 68.5 23.0 75.3 19.1 77.4 22.6 65.5"/><polygon data-k="arm" points="72.8 58.3 77.0 64.7 80.4 77.4 76.6 75.3 72.8 68.9"/><polygon data-k="back" points="47.7 72.8 34.5 77.0 35.3 83.4 49.4 102.1 46.8 83.0"/><polygon data-k="back" points="52.3 72.8 65.5 77.0 64.7 83.4 50.6 102.1 53.2 83.8"/><polygon data-k="arm" points="86.4 75.7 91.1 83.4 93.2 94.0 100.0 106.4 96.2 104.3 88.1 89.4 84.3 83.8"/><polygon data-k="arm" points="13.6 75.7 8.9 83.8 6.8 93.6 0.0 106.4 3.8 104.3 12.3 88.5 15.7 83.0"/><polygon data-k="arm" points="81.3 79.6 77.4 77.9 79.1 84.7 91.1 103.8 93.2 108.9 94.5 104.7"/><polygon data-k="arm" points="18.7 79.6 22.1 77.9 20.9 84.3 9.4 103.0 6.8 108.5 5.1 104.7"/><polygon data-k="back" points="44.7 99.6 30.2 108.5 29.8 118.7 31.5 126.0 47.2 121.3 49.4 114.9"/><polygon data-k="back" points="55.3 99.1 51.1 114.5 52.3 120.9 68.1 126.0 69.8 119.1 69.4 108.5"/><polygon data-k="leg" points="48.1 123.0 44.7 123.0 41.3 125.5 45.1 144.3 48.5 135.7 48.9 129.4"/><polygon data-k="leg" points="51.9 122.6 55.7 123.4 59.1 126.0 54.9 144.3 51.9 136.2 51.1 129.4"/><polygon data-k="leg" points="28.9 122.1 31.1 129.4 36.6 126.0 35.3 135.3 34.5 150.2 29.4 158.3 28.9 146.8 27.7 141.3 27.2 131.5"/><polygon data-k="leg" points="71.5 121.7 69.4 128.9 63.8 126.0 65.5 136.6 66.4 150.2 71.1 158.3 71.5 147.7 72.8 142.1 73.6 131.9"/><polygon data-k="leg" points="38.7 125.5 44.3 146.0 40.4 166.8 36.2 152.8 37.0 135.3"/><polygon data-k="leg" points="61.7 125.5 63.4 136.2 64.3 153.2 60.0 166.8 56.2 146.4"/><polygon data-k="leg" points="34.5 153.2 31.1 159.1 33.6 166.4 37.4 162.6"/><polygon data-k="leg" points="66.4 153.6 63.0 163.0 66.8 166.4 69.4 159.1"/><polygon data-k="leg" points="29.4 160.4 28.5 167.2 24.7 179.6 23.8 192.8 25.5 197.0 28.5 193.2 29.8 180.0 31.9 171.1 31.9 166.8"/><polygon data-k="leg" points="37.4 165.1 35.3 167.7 33.2 171.9 31.1 180.4 30.2 191.9 34.0 200.0 38.7 190.6 39.1 168.9"/><polygon data-k="leg" points="63.0 165.1 61.3 168.5 61.7 190.6 66.4 199.6 70.6 191.9 68.9 179.6 66.8 170.2"/><polygon data-k="leg" points="70.6 160.4 72.3 168.5 75.7 179.1 76.6 192.8 74.5 196.6 72.3 193.6 70.6 179.6 68.1 168.1"/><polygon data-k="leg" points="28.5 195.7 30.2 195.7 33.6 201.7 30.6 220.0 28.5 213.6 26.8 198.3"/><polygon data-k="leg" points="69.8 195.7 71.9 195.7 73.6 198.3 71.9 213.2 70.2 219.6 67.2 202.1"/><ellipse data-k="hand" cx="7" cy="116" rx="5" ry="8"/><ellipse data-k="hand" cx="93" cy="116" rx="5" ry="8"/></g></svg><div class="bar" id="bodyx"></div></div>
+<div id="grid"></div></main>
+<script src="data.js?v=5"></script>
+<script>
+const ID={ui:{title:'Sisa Evolusi di Tubuh Manusia',sub:'Jejak nenek moyang yang masih bisa dilihat dan dirasakan. Diurutkan dari yang tertua.',try:'Coba',items:'item',ma:'jtl',allEv:'Semua bukti',
+ b:{all:'Semua bagian',head:'Kepala',eye:'Mata',ear:'Telinga',mouth:'Mulut',neck:'Leher',chest:'Dada',arm:'Lengan',hand:'Tangan',belly:'Perut',back:'Punggung/ekor',groin:'Selangkangan',leg:'Kaki',skin:'Kulit',whole:'Seluruh tubuh',dna:'DNA'},
+ g:{all:'Semua',see:'Dilihat',feel:'Dirasakan',hidden:'Tersembunyi',embryo:'Embrio',genome:'Genom',myth:'Mitos'}},ev:D.ev,eras:{},items:{}};
+const NAMES={id:'Indonesia',en:'English',zh:'中文',ja:'日本語',es:'Español',fr:'Français',ar:'العربية'};
+const LANGS=Object.fromEntries([...Object.keys(L),'id'].map(k=>[k,NAMES[k]||k.toUpperCase()]));
+L.id=ID;
+const era=Object.fromEntries(D.eras.map(e=>[e.id,e]));
+const items=[...D.items].sort((a,b)=>(era[b.era]?.ma??-1)-(era[a.era]?.ma??-1));
+const nav=(navigator.language||'id').slice(0,2);
+const st={g:'all',ev:'all',b:'all',lang:localStorage.evoLang||(L[nav]?nav:'id')};
+function chips(el,map,key){
+  el.innerHTML=Object.entries(map).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+  el.onclick=e=>{const k=e.target.dataset.k;if(k){st[key]=k;if(key==='lang'){localStorage.evoLang=k;build()}render()}};
+}
+chips(langs,LANGS,'lang');
+bodyx.onclick=e=>{const k=e.target.dataset.k;if(k){st.b=k;render()}};
+const SUBS={"treeLink":{"id":"Dari makhluk hidup pertama sampai kita, dalam satu peta yang bisa diperbesar. Ada juga garis waktu manusia purba. (Bahasa Inggris)","en":"From the first living thing to us, on one map you can zoom. With a timeline of early humans.","zh":"从最早的生命到我们,一张可以缩放的地图,还有早期人类的时间线。(英文)","ja":"最初の生命から私たちまでを、拡大できる一枚の地図で。初期人類の年表もあります。(英語)","es":"Desde el primer ser vivo hasta nosotros, en un mapa que puedes ampliar. Con una cronología de los primeros humanos. (En inglés)","fr":"Du premier être vivant jusqu'à nous, sur une carte que l'on peut agrandir. Avec une frise des premiers humains. (En anglais)","ar":"من أول كائن حي إلينا، على خريطة واحدة يمكنك تكبيرها. ومعها خط زمني للبشر الأوائل. (بالإنجليزية)"},"brownLink":{"id":"Semua di dalam selmu terus ditabrak molekul air. Tabrakan acak itulah yang menggerakkan protein ke tempatnya.","en":"Everything inside your cells is constantly hit by water molecules. Those random kicks are what move proteins to where they work.","zh":"细胞里的一切都不断被水分子撞击。正是这些随机的撞击把蛋白质送到工作的地方。","ja":"細胞の中のすべては水分子にたえずぶつけられています。そのでたらめな衝突が、タンパク質を働く場所へ運びます。","es":"Todo lo que hay en tus células recibe sin parar golpes de moléculas de agua. Esos golpes al azar llevan a las proteínas a donde trabajan.","fr":"Tout ce qui se trouve dans tes cellules est sans cesse frappé par des molécules d'eau. Ces chocs au hasard amènent les protéines là où elles travaillent.","ar":"كل ما في خلاياك تصطدم به جزيئات الماء بلا توقف. هذه الضربات العشوائية هي ما يحمل البروتينات إلى أماكن عملها."},"earLink":{"id":"Dua dari tiga tulang pendengaranmu dulu tulang rahang. Ikuti perpindahannya lewat fosil.","en":"Two of your three ear bones were once jaw bones. Follow their move through the fossils.","zh":"你的三块听小骨中有两块曾是颌骨。通过化石追踪它们的迁移。","ja":"3つの耳小骨のうち2つは、もとはあごの骨でした。化石でその移動をたどります。","es":"Dos de tus tres huesecillos del oído fueron antes huesos de la mandíbula. Sigue su traslado a través de los fósiles.","fr":"Deux de vos trois osselets étaient autrefois des os de la mâchoire. Suivez leur déplacement à travers les fossiles.","ar":"اثنتان من عظيمات أذنك الثلاث كانتا في الأصل عظمتين في الفك. تتبّع انتقالهما عبر الأحافير."},"homLink":{"id":"Otakmu menyimpan peta tubuh. Bibir, lidah dan jari mendapat ruang jauh lebih besar daripada punggung atau paha.","en":"Your brain keeps a map of your body. Lips, tongue and fingers get far more room than your back or thighs.","zh":"大脑保存着一张身体地图。嘴唇、舌头和手指占的空间远大于背部或大腿。","ja":"脳は体の地図を持っています。唇、舌、指には背中や太ももよりはるかに広い場所が割り当てられています。","es":"Tu cerebro guarda un mapa de tu cuerpo. Labios, lengua y dedos ocupan mucho más espacio que la espalda o los muslos.","fr":"Ton cerveau garde une carte de ton corps. Lèvres, langue et doigts y ont bien plus de place que le dos ou les cuisses.","ar":"يحتفظ دماغك بخريطة لجسمك. تحصل الشفتان واللسان والأصابع على مساحة أكبر بكثير من الظهر أو الفخذين."},"storiesLink":{"id":"Cerita evolusi yang terdengar mustahil, tapi tercatat di fosil dan DNA.","en":"Evolution stories that sound impossible, yet are written in fossils and DNA.","zh":"听起来不可能,却记录在化石和DNA中的进化故事。","ja":"ありえないように聞こえても、化石とDNAに記録されている進化の話。","es":"Historias de la evolución que parecen imposibles, pero están escritas en fósiles y ADN.","fr":"Des histoires d'évolution qui semblent impossibles, mais qui sont écrites dans les fossiles et l'ADN.","ar":"قصص تطور تبدو مستحيلة، لكنها مكتوبة في الأحافير والحمض النووي."},"bonesLink":{"id":"Lengan, sayap, sirip, dan kaki depan memakai pola tulang yang sama. Yang berubah adalah \"instruksi\" panjang dan lebarnya.","en":"Arms, wings, flippers and forelegs share one bone pattern. What changes is the \"instruction\" for length and width.","zh":"手臂、翅膀、鳍和前腿共用同一种骨骼模式。改变的是长度和宽度的\"指令\"。","ja":"腕、翼、ひれ、前脚は同じ骨のパターンを持っています。変わるのは長さと幅の「指示」です。","es":"Brazos, alas, aletas y patas delanteras comparten un mismo patrón óseo. Lo que cambia es la \"instrucción\" de largo y ancho.","fr":"Bras, ailes, nageoires et pattes avant partagent le même plan osseux. Ce qui change, c'est « l'instruction » de longueur et de largeur.","ar":"الذراع والجناح والزعنفة والساق الأمامية تشترك في نمط عظمي واحد. ما يتغير هو «تعليمات» الطول والعرض."},"embryoLink":{"id":"Embrio vertebrata mulai berbeda, menjadi paling mirip di tengah, lalu berpisah lagi sampai lahir atau menetas. Geser waktunya.","en":"Vertebrate embryos start different, look most alike in the middle, then diverge again until birth or hatching. Slide through time.","zh":"脊椎动物胚胎起初各不相同,中期最相似,之后再次分化,直到出生或孵化。拖动时间看看。","ja":"脊椎動物の胚は最初は違い、中ごろに最も似て、誕生や孵化までにまた分かれていく。時間を動かしてみよう。","es":"Los embriones de vertebrados empiezan distintos, se parecen más a mitad del desarrollo y vuelven a divergir hasta nacer o eclosionar. Desliza el tiempo.","fr":"Les embryons de vertébrés commencent différents, se ressemblent le plus au milieu, puis divergent jusqu'à la naissance ou l'éclosion. Faites glisser le temps.","ar":"تبدأ أجنة الفقاريات مختلفة، وتتشابه أكثر في المنتصف، ثم تتباعد حتى الولادة أو الفقس. حرّك الزمن."}};
+function build(){
+  const T=L[st.lang].ui;document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';document.title=ttl.textContent=T.title;sub.textContent=T.sub;bonesLink.children[0].textContent=({id:'Tulang Sama, Ukuran Beda',en:'Same Bones, Different Sizes',zh:'相同的骨头,不同的大小',ja:'同じ骨、違う大きさ',es:'Mismos huesos, distinto tamaño',fr:'Mêmes os, tailles différentes',ar:'العظام نفسها، بأحجام مختلفة'}[st.lang]||'Same Bones, Different Sizes')+(st.lang==='ar'?' ←':' →');
+  embryoLink.children[0].textContent=({id:'Jam Pasir Embrio',en:'The Embryo Hourglass',zh:'胚胎沙漏',ja:'胚の砂時計',es:'El reloj de arena embrionario',fr:'Le sablier embryonnaire',ar:'ساعة الأجنة الرملية'}[st.lang]||'The Embryo Hourglass')+(st.lang==='ar'?' ←':' →');
+  storiesLink.children[1].textContent=({id:'Kisah Evolusi Mengejutkan',en:'Surprising Evolution Stories',zh:'令人惊讶的进化故事',ja:'驚きの進化ストーリー',es:'Historias sorprendentes de la evolución',fr:'Histoires étonnantes de l\'évolution',ar:'قصص تطورية مدهشة'}[st.lang]||'Surprising Evolution Stories')+(st.lang==='ar'?' ←':' →');
+  treeLink.children[1].textContent=({id:'Pohon Kehidupan',en:'Tree of Life',zh:'生命之树',ja:'生命の樹',es:'El árbol de la vida',fr:'L\'arbre de la vie',ar:'شجرة الحياة'}[st.lang]||'Tree of Life')+' ↗';
+  earLink.children[1].textContent=({id:'Dari Rahang ke Telinga',en:'From Jaw to Ear',zh:'从颌骨到耳朵',ja:'あごから耳へ',es:'De la mandíbula al oído',fr:'De la mâchoire à l\'oreille',ar:'من الفك إلى الأذن'}[st.lang]||'From Jaw to Ear')+(st.lang==='ar'?' ←':' →');
+  homLink.children[1].textContent=({id:'Homunkulus: Peta Tubuh di Otak',en:'Homunculus: the Body Map in Your Brain',zh:'小人图:大脑里的身体地图',ja:'ホムンクルス:脳の中の体の地図',es:'Homúnculo: el mapa del cuerpo en tu cerebro',fr:'Homoncule : la carte du corps dans le cerveau',ar:'القُزَيْم: خريطة الجسم في دماغك'}[st.lang]||'Homunculus')+(st.lang==='ar'?' ←':' →');
+  brownLink.children[1].textContent=({id:'Gerak Brown',en:'Brownian Motion',zh:'布朗运动',ja:'ブラウン運動',es:'Movimiento browniano',fr:'Mouvement brownien',ar:'الحركة البراونية'}[st.lang]||'Brownian Motion')+(st.lang==='ar'?' ←':' →');
+  for(const[k,v]of Object.entries(SUBS))document.getElementById(k).querySelector('p').textContent=v[st.lang]||v.en;
+  chips(groups,T.g,'g');chips(evs,{all:T.allEv,...L[st.lang].ev},'ev');
+}
+build();
+const HEAD=['head','eye','ear','mouth'],BK=['all',...HEAD,'neck','chest','arm','hand','belly','back','groin','leg','skin','whole','dna'];
+const inB=(i,b)=>b==='all'||i.b===b||(b==='head'&&HEAD.includes(i.b));
+map.onclick=e=>{const k=e.target.dataset.k;if(k){st.b=st.b===k?'all':k;render()}};
+function media(id){const m=typeof MEDIA!=='undefined'&&MEDIA[id];if(!m)return '';const w=m.w[st.lang]||m.w.en;
+  return `<div class="vids">${m.v.map(([v,t,c,d])=>`<a class="vid" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v}/mqdefault.jpg" alt="" loading="lazy" width="96" height="54"><span><b>${t}</b>${c} · ${d}</span></a>`).join('')}</div>${w?`<div class="src"><a href="${w}" target="_blank" rel="noopener">↗ Wikipedia</a></div>`:''}`}
+function render(){
+  const X=L[st.lang],T=X.ui;
+  for(const[el,key]of[[groups,'g'],[evs,'ev'],[langs,'lang']])
+    el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===st[key]));
+  const pre=items.filter(i=>(st.g==='all'||i.g===st.g)&&(st.ev==='all'||i.ev===st.ev));
+  const n=k=>pre.filter(i=>inB(i,k)).length;
+  map.querySelectorAll('[data-k]').forEach(p=>{const k=p.dataset.k,c=n(k);p.classList.toggle('on',st.b===k||(st.b!=='all'&&k==='head'&&HEAD.includes(st.b)));
+    p.style.fill=c?`color-mix(in srgb,var(--accent-g) ${Math.min(20+c*15,75)}%,var(--raised))`:'var(--raised)';p.innerHTML=`<title>${T.b[k]} (${c})</title>`});
+  bodyx.innerHTML=BK.map(k=>`<button data-k="${k}" aria-pressed="${st.b===k}"${k==='all'||n(k)?'':' class="z"'}>${T.b[k]}${k==='all'?'':' ('+n(k)+')'}</button>`).join('');
+  const list=pre.filter(i=>inB(i,st.b));
+  count.textContent=list.length+' '+T.items;
+  grid.innerHTML=list.map(i0=>{const i={...i0,...X.items[i0.id]},e=era[i.era];return `<div class="card glow">
+    <h3>${i.n}</h3>
+    <div class="meta"><span class="ev ev-${i.ev}">${X.ev[i.ev]}</span><span>${T.g[i.g]}</span>${e?`<a class="era" href="globe.html#t${e.ma}" title="Ancient Dots: ${e.ma} Ma">${X.eras[e.id]||e.label} · <span class="ma">~${e.ma} ${T.ma}</span> ↗</a>`:''}</div>
+    <div>${i.why}</div>${i.try?`<div class="try">${T.try}: ${i.try}</div>`:''}${i0.page?`<a class="more" href="${i0.page}">${({id:'Lihat animasinya',en:'See the animation',zh:'查看动画',ja:'アニメーションを見る',es:'Ver la animación',fr:'Voir l\'animation',ar:'شاهد الرسم المتحرك'})[st.lang]||'See the animation'} ${st.lang==='ar'?'←':'→'}</a>`:''}<div class="src">${i.src.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">↗ ${s.t}</a>`).join('')}</div>${media(i0.id)}</div>`}).join('');
+}
+render();
+// Pointer glow for the cards, after MagicBento (React Bits). Idle when nothing moves; without it the cards keep a plain hover outline.
+(() => {
+  const root = document.body, still = matchMedia('(prefers-reduced-motion:reduce)');
+  const ptr = { x: -1e5, y: -1e5, on: false, down: -1 }, lit = { x: 0, y: 0, near: 0, ready: false }, wave = { x: 0, y: 0, t: -1, reach: 800 };
+  let cards = [], st = [], rects = [], dirty = true, raf = 0, last = 0;
+  root.classList.add('mb');
+  const find = () => { cards = [...root.querySelectorAll('.glow')]; st = cards.map(() => ({ hot: 0, press: 1, v: 0 })); dirty = true; if (ptr.on) wake(); };
+  const frame = now => {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; let busy = false;
+    if (dirty) { rects = cards.map(c => c.getBoundingClientRect()); dirty = false; }
+    if (ptr.on && !lit.ready) { lit.x = ptr.x; lit.y = ptr.y; lit.ready = true; }
+    const f = 1 - Math.exp(-dt / .05), on = +ptr.on; lit.x += (ptr.x - lit.x) * f; lit.y += (ptr.y - lit.y) * f;
+    lit.near += (on - lit.near) * (1 - Math.exp(-dt / (on ? .12 : .4))); if (Math.abs(on - lit.near) < .002) lit.near = on; else busy = true;
+    if (on && Math.abs(ptr.x - lit.x) + Math.abs(ptr.y - lit.y) > .3) busy = true;
+    let wr = 0, wa = 0;
+    if (wave.t >= 0) { wave.t += dt; const k = Math.min(1, wave.t / 1.1); wr = wave.reach * (1 - (1 - k) ** 2.2); wa = (1 - k) ** 1.3; if (k >= 1) wave.t = -1; else busy = true; }
+    cards.forEach((c, i) => {
+      const r = rects[i], s = st[i]; if (r.bottom < -300 || r.top > innerHeight + 300) return;
+      const hot = +(ptr.on && ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom), press = ptr.down === i && !still.matches ? .985 : 1;
+      s.hot += (hot - s.hot) * (1 - Math.exp(-dt / (hot > s.hot ? .14 : .32))); if (Math.abs(hot - s.hot) < .002) s.hot = hot; else busy = true;
+      const n = Math.max(1, Math.ceil(dt * 240)); for (let k = 0; k < n; k++) { s.v += (420 * (press - s.press) - 28 * s.v) * dt / n; s.press += s.v * dt / n; }
+      if (Math.abs(press - s.press) < .0002 && Math.abs(s.v) < .001) { s.press = press; s.v = 0; } else busy = true;
+      for (const [k, v] of [['--x', (lit.x - r.left).toFixed(1) + 'px'], ['--y', (lit.y - r.top).toFixed(1) + 'px'], ['--near', lit.near.toFixed(3)], ['--hot', s.hot.toFixed(3)], ['--p', s.press.toFixed(4)], ['--wx', (wave.x - r.left).toFixed(1) + 'px'], ['--wy', (wave.y - r.top).toFixed(1) + 'px'], ['--wr', wr.toFixed(1) + 'px'], ['--wa', wa.toFixed(3)]]) if (s[k] !== v) c.style.setProperty(k, s[k] = v);
+    });
+    if (busy) raf = requestAnimationFrame(frame);
+  };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, off = () => { ptr.on = false; ptr.down = -1; wake(); }, at = e => cards.indexOf(e.target.closest?.('.glow'));
+  const move = e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; wake(); }, moved = () => { dirty = true; wake(); }, o = { passive: true };
+  addEventListener('pointermove', move, o); addEventListener('pointerdown', e => { ptr.down = at(e); move(e); }, o);
+  addEventListener('pointerup', e => { ptr.down = -1; e.pointerType === 'mouse' ? wake() : off(); }, o); addEventListener('pointercancel', off, o);
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) off(); }); addEventListener('scroll', moved, o); addEventListener('resize', moved, o);
+  new MutationObserver(find).observe(grid, { childList: true }); find(); // the grid is redrawn by every filter
+  addEventListener('pageshow', e => { if (e.persisted) { wave.t = -1; off(); } });
+  root.addEventListener('click', e => {
+    const c = cards[at(e)]; if (!c || still.matches) return; const r = c.getBoundingClientRect();
+    [wave.x, wave.y] = e.detail ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2]; wave.t = 0; wave.reach = Math.hypot(innerWidth, innerHeight); wake();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gerak Brown</title>
+<meta name="claude:search" content="Brownian motion simulation: a large speck jittered by hundreds of invisible molecules, with temperature and particle-size sliders, molecules and trail toggles. Brown 1827, Einstein 1905 and Perrin's measurements. A crowded E. coli cytoplasm scene in the style of David Goodsell, with ribosomes, enzymes, tRNA and DNA moving by Brownian dynamics. How fast a protein diffuses in water, in cytoplasm and in E. coli as bars, and why diffusion works across one cell but takes days across a centimetre, so large animals needed blood and hearts. Seven languages, sources, dark or light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#f58020;--accent-g:#f58020;--asoft:rgba(245,128,32,.2);--big:#ef8a3c;--mol:#6fb0f0}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--canvas:#fff;--surface:#f5f5f5;--raised:#fff;--line2:#d2d2d4;--text:#1a1a1a;--strong:#000;--muted:#5e5e5e;--accent:#b34b00;--accent-g:#e06500;--asoft:rgba(245,128,32,.1);--big:#c25e12;--mol:#0b5aa8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:15px/1.5 'Libre Franklin',system-ui,sans-serif;padding:30px;max-width:1100px}
+h1{margin:0 0 5px;font-size:30px;font-weight:700;color:var(--strong)}h2{margin:0 0 5px;font-size:20px;font-weight:600;color:var(--strong)}
+p{margin:0 0 15px;color:var(--muted)}a{color:var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;align-items:center}
+button{background:none;color:var(--text);border:1px solid var(--line2);border-radius:30px;padding:5px 15px;cursor:pointer;font:500 13px 'Libre Franklin',system-ui,sans-serif}
+button:hover{border-color:var(--accent-g)}button[aria-pressed=true]{border-color:var(--accent-g);color:var(--accent);background:var(--asoft)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent-g);outline-offset:2px}
+section{background:var(--surface);border-radius:15px;padding:20px;margin:25px 0}
+#cv{width:100%;height:360px;display:block;background:var(--canvas);border-radius:10px;touch-action:pan-y}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5px 20px;margin:10px 0}
+.slide{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}.slide input{flex:1;min-width:0;accent-color:var(--accent-g)}.slide b{font:500 12px 'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:end}
+.note{font-size:12px;color:var(--muted);margin:5px 0 0}
+.rows{display:grid;gap:5px;margin:10px 0}
+.r{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:13px}
+.r b{font:500 12px 'Libre Franklin',system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);text-align:end}.r i{display:block;height:12px;border-radius:0 3px 3px 0;background:var(--accent-g)}
+.r i.rg{background:linear-gradient(90deg,var(--accent-g) var(--a),color-mix(in srgb,var(--accent-g) 40%,transparent) var(--a))}
+.src a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:2px 0}.src a:hover{color:var(--accent)}
+@media(max-width:700px){body{padding:15px}h1{font-size:24px}section{padding:15px}#cv{height:300px}.r{grid-template-columns:minmax(0,7em) minmax(0,1fr) 6.5em}}
+#speedN{margin:4px 0 12px}
+#gcv{width:100%;height:460px;display:block;border-radius:10px;touch-action:pan-y}#gLeg{margin:10px 0}#gLeg button{padding:4px 12px;display:inline-flex;align-items:center;gap:7px}#gLeg i{width:10px;height:10px;border-radius:50%}
+#gMeas{color:var(--text);margin:10px 0 5px}#gNote{margin-bottom:25px}
+@media(max-width:700px){#gcv{height:400px}}</style>
+</head>
+<body>
+<div class="bar" id="langs" style="justify-content:flex-end"></div>
+<a id="back" href="index.html"></a>
+<h1 id="ttl"></h1><p id="sub"></p>
+
+<section id="sim">
+<h2 id="simT"></h2><p id="simP"></p>
+<canvas id="cv" role="img"></canvas>
+<div class="ctl">
+ <label class="slide"><span id="tempL"></span><input id="temp" type="range" min="0.2" max="3" step="0.1" value="1"><b id="tempV" dir="ltr"></b></label>
+ <label class="slide"><span id="sizeL"></span><input id="size" type="range" min="6" max="40" step="1" value="18"><b id="sizeV" dir="ltr"></b></label>
+ <label class="slide"><span id="speedL"></span><input id="speed" type="range" min="0.1" max="1" step="0.05" value="0.4"><b id="speedV" dir="ltr"></b></label>
+</div>
+<p class="note" id="speedN"></p>
+<div class="bar"><button id="play" aria-pressed="false"></button><button id="mols" aria-pressed="true"></button><button id="trail" aria-pressed="true"></button><button id="reset"></button></div>
+<p class="note" id="hint"></p>
+</section>
+
+<section id="cell">
+<h2 id="inT"></h2><p id="gP"></p>
+<canvas id="gcv" role="img"></canvas>
+<div class="bar" id="gLeg"></div>
+<div class="ctl">
+ <label class="slide"><span id="gDensL"></span><input id="gDens" type="range" min="5" max="50" step="5"><b id="gDensV" dir="ltr"></b></label>
+ <label class="slide"><span id="gSpdL"></span><input id="gSpd" type="range" min="0.1" max="2" step="0.1"><b id="gSpdV" dir="ltr"></b></label>
+</div>
+<div class="bar"><button id="gPlay"></button><button id="gFol"></button><button id="gReset"></button></div>
+<p id="gMeas"></p><p class="note" id="gNote"></p>
+<p id="inP"></p>
+<div class="rows" id="dRows"></div>
+<p class="note" id="crowd"></p>
+</section>
+
+<section id="why">
+<h2 id="whyT"></h2><p id="whyP"></p>
+<div class="rows" id="tRows"></div>
+<p class="note" id="whyN"></p>
+</section>
+
+<section class="src"><h2 id="srcT"></h2>
+<a href="https://doi.org/10.1080/14786442808674769" target="_blank" rel="noopener">Brown 1828 · A brief account of microscopical observations made in the months of June, July and August 1827, on the particles contained in the pollen of plants · The Philosophical Magazine</a>
+<a href="https://doi.org/10.1002/andp.19053220806" target="_blank" rel="noopener">Einstein 1905 · Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen · Annalen der Physik</a>
+<a href="https://www.nobelprize.org/prizes/physics/1926/perrin/lecture/" target="_blank" rel="noopener">Perrin 1926 · Discontinuous structure of matter · Nobel Lecture</a>
+<a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101997" target="_blank" rel="noopener">BioNumbers 101997 · GFP diffusion coefficient in eukaryotic cytoplasm</a>
+<a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=105897" target="_blank" rel="noopener">BioNumbers 105897 · GFP diffusion in E. coli cytoplasm versus water</a>
+<a href="https://doi.org/10.1098/rsif.2017.0047" target="_blank" rel="noopener">Smith et al. 2017 · Macromolecular crowding directs the motion of small molecules inside cells · J R Soc Interface (PMC5493789)</a>
+<a href="https://doi.org/10.1371/journal.pcbi.1000694" target="_blank" rel="noopener">McGuffee &amp; Elcock 2010 · Diffusion, crowding &amp; protein stability in a dynamic molecular model of the bacterial cytoplasm · PLoS Comput Biol</a>
+<a href="https://doi.org/10.3389/fbinf.2021.660936" target="_blank" rel="noopener">Gardner et al. 2021 · CellPAINT: Turnkey illustration of molecular cell biology · Frontiers in Bioinformatics</a>
+<a href="https://pdb101.rcsb.org/sci-art/goodsell-gallery" target="_blank" rel="noopener">David S. Goodsell · Molecular landscapes · RCSB PDB-101</a>
+<a href="https://doi.org/10.1088/0034-4885/76/4/046602" target="_blank" rel="noopener">Höfling &amp; Franosch 2013 · Anomalous transport in the crowded world of biological cells · Rep Prog Phys</a>
+</section>
+
+<script>
+const NAMES={id:'Indonesia',en:'English',zh:'中文',ja:'日本語',es:'Español',fr:'Français',ar:'العربية'};
+// GFP-sized protein, µm²/s: [key, low, high]
+const DIF=[['water',87,87],['cyto',24,27],['ecoli',3,14]];
+// distance in µm; time = x²/(6D) with D = 25 µm²/s (eukaryotic cytoplasm)
+const DIST=[['bact',1],['cellH',10],['mm',1000],['cm',10000]];
+const T={
+id:{title:'Gerak Brown',sub:'Semua di dalam selmu terus ditabrak molekul air. Tabrakan acak itulah yang menggerakkan protein ke tempatnya.',back:'← Sisa Evolusi',
+ simT:'Bintik yang tak bisa diam',simP:'Tahun 1827 ahli botani Robert Brown melihat butiran kecil dari serbuk sari bergerak-gerak di air tanpa henti. Einstein (1905) menjelaskannya: butiran itu ditabrak molekul air dari segala arah, dan tabrakan yang tidak seimbang mendorongnya ke sana kemari. Ia juga meramalkan seberapa jauh butiran berpindah. Jean Perrin mengukurnya (1908) dan cocok: bukti kuat bahwa atom dan molekul nyata.',
+ tempL:'Suhu',sizeL:'Ukuran bintik',play:'Jalankan',pause:'Jeda',mols:'Tampilkan molekul',trail:'Jejak',reset:'Ulang',
+ hint:'Bintik oranye = butiran yang terlihat di mikroskop; titik biru = molekul air (jauh lebih banyak dan lebih kecil di dunia nyata). Panas: molekul lebih cepat, bintik makin gelisah. Besar: bintik lebih berat, geraknya lebih lamban. Matikan molekul untuk melihat apa yang dilihat Brown.',
+ inT:'Di dalam sel',inP:'Protein juga bergerak dengan cara ini. Koefisien difusi D menunjukkan seberapa cepat: makin besar, makin cepat menyebar. Untuk protein seukuran GFP:',
+ d:{water:'Air',cyto:'Sitoplasma sel hewan',ecoli:'Sitoplasma E. coli'},unit:'µm²/s',
+ crowd:'Sitoplasma itu sesak: hingga sekitar 40% volumenya berisi makromolekul. Protein menabrak lebih banyak rintangan, jadi bergerak lebih lambat dan sering menyimpang dari gerak Brown biasa (difusi anomali).',
+ whyT:'Kenapa hewan besar butuh jantung',whyP:'Difusi cepat untuk jarak pendek tapi lambat sekali untuk jarak jauh: waktunya naik dengan kuadrat jarak. Waktu rata-rata protein menempuh jarak tertentu di sitoplasma (D ≈ 25 µm²/s):',
+ t:{bact:'Satu bakteri (1 µm)',cellH:'Satu sel manusia (10 µm)',mm:'1 milimeter',cm:'1 sentimeter'},
+ whyN:'Karena itu makhluk satu sel bisa hidup hanya dengan difusi, sedangkan hewan besar perlu darah, pembuluh dan jantung untuk membawa oksigen dan makanan ke dekat setiap sel. Perkiraan memakai t = x²/6D.',
+ u:{ms:'mdtk',s:'dtk',min:'mnt',h:'jam',d:'hari'},srcT:'Sumber'},
+en:{title:'Brownian Motion',sub:'Everything inside your cells is constantly hit by water molecules. Those random kicks are what move proteins to where they work.',back:'← Evolutionary Remnants',
+ simT:'The speck that never sits still',simP:'In 1827 the botanist Robert Brown saw tiny particles from pollen jiggling in water without stopping. Einstein (1905) explained it: the particle is hit by water molecules from every side, and the unequal kicks shove it about. He also predicted how far it should wander. Jean Perrin measured it (1908) and it matched: strong evidence that atoms and molecules are real.',
+ tempL:'Temperature',sizeL:'Speck size',play:'Run',pause:'Pause',mols:'Show molecules',trail:'Trail',reset:'Reset',
+ hint:'Orange speck = a particle you could see in a microscope; blue dots = water molecules (far more numerous and smaller in reality). Hotter: molecules move faster and the speck gets more restless. Bigger: the speck is heavier and moves more slowly. Hide the molecules to see what Brown saw.',
+ inT:'Inside the cell',inP:'Proteins move the same way. The diffusion coefficient D says how fast: the larger it is, the faster they spread. For a GFP-sized protein:',
+ d:{water:'Water',cyto:'Animal cell cytoplasm',ecoli:'E. coli cytoplasm'},unit:'µm²/s',
+ crowd:'Cytoplasm is crowded: up to about 40% of its volume is large molecules. Proteins bump into more obstacles, so they move more slowly and often stray from plain Brownian motion (anomalous diffusion).',
+ whyT:'Why big animals need a heart',whyP:'Diffusion is fast over short distances but very slow over long ones: the time grows with the square of the distance. Average time for a protein to cover a distance in cytoplasm (D ≈ 25 µm²/s):',
+ t:{bact:'One bacterium (1 µm)',cellH:'One human cell (10 µm)',mm:'1 millimetre',cm:'1 centimetre'},
+ whyN:'That is why single cells can live by diffusion alone, while large animals need blood, vessels and a heart to bring oxygen and food close to every cell. Estimate uses t = x²/6D.',
+ u:{ms:'ms',s:'s',min:'min',h:'h',d:'days'},srcT:'Sources'},
+zh:{title:'布朗运动',sub:'细胞里的一切都不断被水分子撞击。正是这些随机的撞击把蛋白质送到工作的地方。',back:'← 进化遗迹',
+ simT:'停不下来的小颗粒',simP:'1827年,植物学家罗伯特·布朗看到花粉中的微小颗粒在水中不停地抖动。爱因斯坦(1905)解释说:颗粒从各个方向被水分子撞击,不平衡的撞击推着它四处移动。他还预测了颗粒会漂移多远。让·佩兰测量了这一点(1908),结果吻合:这是原子和分子真实存在的有力证据。',
+ tempL:'温度',sizeL:'颗粒大小',play:'运行',pause:'暂停',mols:'显示分子',trail:'轨迹',reset:'重置',
+ hint:'橙色颗粒 = 显微镜下能看到的颗粒;蓝点 = 水分子(现实中数量多得多、也小得多)。温度越高,分子越快,颗粒越躁动。颗粒越大越重,动得越慢。隐藏分子,就能看到布朗当年看到的景象。',
+ inT:'细胞内部',inP:'蛋白质也是这样移动的。扩散系数 D 表示速度:D 越大,扩散越快。以 GFP 大小的蛋白质为例:',
+ d:{water:'水',cyto:'动物细胞质',ecoli:'大肠杆菌细胞质'},unit:'µm²/s',
+ crowd:'细胞质很拥挤:多达约40%的体积被大分子占据。蛋白质碰到更多障碍,所以移动更慢,并且常常偏离普通的布朗运动(反常扩散)。',
+ whyT:'为什么大动物需要心脏',whyP:'扩散在短距离内很快,在长距离上却极慢:所需时间随距离的平方增长。蛋白质在细胞质中(D ≈ 25 µm²/s)走过一段距离的平均时间:',
+ t:{bact:'一个细菌(1 µm)',cellH:'一个人体细胞(10 µm)',mm:'1 毫米',cm:'1 厘米'},
+ whyN:'所以单细胞生物仅靠扩散就能生存,而大型动物需要血液、血管和心脏,把氧气和养分送到每个细胞附近。估算公式 t = x²/6D。',
+ u:{ms:'毫秒',s:'秒',min:'分',h:'小时',d:'天'},srcT:'来源'},
+ja:{title:'ブラウン運動',sub:'細胞の中のすべては水分子にたえずぶつけられています。そのでたらめな衝突が、タンパク質を働く場所へ運びます。',back:'← 進化の名残',
+ simT:'じっとしていない粒',simP:'1827年、植物学者ロバート・ブラウンは花粉から出た小さな粒が水中で止まらずに揺れ動くのを見ました。アインシュタイン(1905)はこれを説明しました:粒は四方から水分子にぶつけられ、その偏りが粒をあちこちへ押すのです。どれだけ遠くまでさまようかも予測しました。ジャン・ペランがそれを測定し(1908)、一致しました。原子と分子が実在する強い証拠です。',
+ tempL:'温度',sizeL:'粒の大きさ',play:'実行',pause:'一時停止',mols:'分子を表示',trail:'軌跡',reset:'リセット',
+ hint:'オレンジの粒 = 顕微鏡で見える粒子、青い点 = 水分子(実際ははるかに多く、はるかに小さい)。熱いほど分子は速く、粒は落ち着きがなくなります。大きいほど粒は重く、動きはゆっくりです。分子を隠すとブラウンが見た光景になります。',
+ inT:'細胞の中',inP:'タンパク質も同じように動きます。拡散係数 D は速さを表し、大きいほど速く広がります。GFP ほどの大きさのタンパク質では:',
+ d:{water:'水',cyto:'動物細胞の細胞質',ecoli:'大腸菌の細胞質'},unit:'µm²/s',
+ crowd:'細胞質は混み合っています:体積の最大約40%が大きな分子です。タンパク質はより多くの障害物にぶつかるため動きが遅くなり、普通のブラウン運動からずれることがよくあります(異常拡散)。',
+ whyT:'大きな動物に心臓が必要なわけ',whyP:'拡散は短い距離なら速いが、長い距離ではとても遅い:かかる時間は距離の2乗で増えます。細胞質(D ≈ 25 µm²/s)でタンパク質がある距離を進む平均時間:',
+ t:{bact:'細菌1個(1 µm)',cellH:'ヒトの細胞1個(10 µm)',mm:'1 ミリメートル',cm:'1 センチメートル'},
+ whyN:'だから単細胞生物は拡散だけで生きられますが、大きな動物は血液・血管・心臓で酸素と栄養をすべての細胞の近くまで運ぶ必要があります。見積もりは t = x²/6D。',
+ u:{ms:'ミリ秒',s:'秒',min:'分',h:'時間',d:'日'},srcT:'出典'},
+es:{title:'Movimiento browniano',sub:'Todo lo que hay en tus células recibe sin parar golpes de moléculas de agua. Esos golpes al azar llevan a las proteínas a donde trabajan.',back:'← Restos evolutivos',
+ simT:'La mota que nunca se queda quieta',simP:'En 1827 el botánico Robert Brown vio partículas diminutas del polen agitándose en el agua sin parar. Einstein (1905) lo explicó: el agua golpea la partícula por todos lados y los golpes desiguales la empujan de aquí para allá. También predijo cuánto debía desplazarse. Jean Perrin lo midió (1908) y coincidió: una prueba fuerte de que los átomos y las moléculas son reales.',
+ tempL:'Temperatura',sizeL:'Tamaño de la mota',play:'Iniciar',pause:'Pausa',mols:'Mostrar moléculas',trail:'Rastro',reset:'Reiniciar',
+ hint:'Mota naranja = una partícula visible al microscopio; puntos azules = moléculas de agua (en realidad muchas más y mucho más pequeñas). Más calor: las moléculas van más rápido y la mota se agita más. Más grande: la mota pesa más y se mueve más despacio. Oculta las moléculas para ver lo que vio Brown.',
+ inT:'Dentro de la célula',inP:'Las proteínas se mueven igual. El coeficiente de difusión D indica la rapidez: cuanto mayor, más rápido se dispersan. Para una proteína del tamaño de la GFP:',
+ d:{water:'Agua',cyto:'Citoplasma de célula animal',ecoli:'Citoplasma de E. coli'},unit:'µm²/s',
+ crowd:'El citoplasma está abarrotado: hasta cerca del 40% de su volumen son moléculas grandes. Las proteínas chocan con más obstáculos, así que van más lento y a menudo se apartan del movimiento browniano simple (difusión anómala).',
+ whyT:'Por qué los animales grandes necesitan corazón',whyP:'La difusión es rápida en distancias cortas pero muy lenta en las largas: el tiempo crece con el cuadrado de la distancia. Tiempo medio para que una proteína recorra una distancia en el citoplasma (D ≈ 25 µm²/s):',
+ t:{bact:'Una bacteria (1 µm)',cellH:'Una célula humana (10 µm)',mm:'1 milímetro',cm:'1 centímetro'},
+ whyN:'Por eso un organismo unicelular puede vivir solo de la difusión, mientras que los animales grandes necesitan sangre, vasos y corazón para llevar oxígeno y alimento cerca de cada célula. Estimación con t = x²/6D.',
+ u:{ms:'ms',s:'s',min:'min',h:'h',d:'días'},srcT:'Fuentes'},
+fr:{title:'Mouvement brownien',sub:'Tout ce qui se trouve dans tes cellules est sans cesse frappé par des molécules d\'eau. Ces chocs au hasard amènent les protéines là où elles travaillent.',back:'← Vestiges de l\'évolution',
+ simT:'La particule qui ne tient pas en place',simP:'En 1827, le botaniste Robert Brown a vu de minuscules particules issues du pollen s\'agiter sans fin dans l\'eau. Einstein (1905) l\'a expliqué : la particule est frappée de tous côtés par les molécules d\'eau, et les chocs inégaux la poussent en tous sens. Il a aussi prédit la distance parcourue. Jean Perrin l\'a mesurée (1908) et cela concordait : une preuve forte que les atomes et les molécules existent.',
+ tempL:'Température',sizeL:'Taille de la particule',play:'Lancer',pause:'Pause',mols:'Afficher les molécules',trail:'Trace',reset:'Réinitialiser',
+ hint:'Particule orange = un grain visible au microscope ; points bleus = molécules d\'eau (en réalité bien plus nombreuses et plus petites). Plus chaud : les molécules vont plus vite et la particule s\'agite davantage. Plus grosse : elle est plus lourde et bouge plus lentement. Masque les molécules pour voir ce qu\'a vu Brown.',
+ inT:'Dans la cellule',inP:'Les protéines bougent de la même façon. Le coefficient de diffusion D dit à quelle vitesse : plus il est grand, plus elles se répandent vite. Pour une protéine de la taille de la GFP :',
+ d:{water:'Eau',cyto:'Cytoplasme de cellule animale',ecoli:'Cytoplasme d\'E. coli'},unit:'µm²/s',
+ crowd:'Le cytoplasme est encombré : jusqu\'à environ 40 % de son volume est fait de grosses molécules. Les protéines heurtent plus d\'obstacles, avancent plus lentement et s\'écartent souvent du mouvement brownien simple (diffusion anormale).',
+ whyT:'Pourquoi les grands animaux ont besoin d\'un cœur',whyP:'La diffusion est rapide sur de courtes distances mais très lente sur de longues : le temps croît avec le carré de la distance. Temps moyen pour qu\'une protéine parcoure une distance dans le cytoplasme (D ≈ 25 µm²/s) :',
+ t:{bact:'Une bactérie (1 µm)',cellH:'Une cellule humaine (10 µm)',mm:'1 millimètre',cm:'1 centimètre'},
+ whyN:'C\'est pourquoi un être unicellulaire peut vivre de la seule diffusion, alors que les grands animaux ont besoin de sang, de vaisseaux et d\'un cœur pour amener oxygène et nourriture près de chaque cellule. Estimation avec t = x²/6D.',
+ u:{ms:'ms',s:'s',min:'min',h:'h',d:'jours'},srcT:'Sources'},
+ar:{title:'الحركة البراونية',sub:'كل ما في خلاياك تصطدم به جزيئات الماء بلا توقف. هذه الضربات العشوائية هي ما يحمل البروتينات إلى أماكن عملها.',back:'بقايا التطور →',
+ simT:'الذرّة التي لا تهدأ',simP:'في عام 1827 رأى عالم النبات روبرت براون جسيمات دقيقة من حبوب اللقاح ترتجف في الماء بلا توقف. فسّر أينشتاين ذلك (1905): جزيئات الماء تضرب الجسيم من كل جانب، والضربات غير المتكافئة تدفعه هنا وهناك. وتنبأ أيضًا بمدى انتقاله. قاس جان بيران ذلك (1908) فجاء مطابقًا: دليل قوي على أن الذرات والجزيئات حقيقية.',
+ tempL:'الحرارة',sizeL:'حجم الجسيم',play:'تشغيل',pause:'إيقاف',mols:'إظهار الجزيئات',trail:'الأثر',reset:'إعادة',
+ hint:'الجسيم البرتقالي = جسيم يُرى بالمجهر؛ النقاط الزرقاء = جزيئات الماء (في الواقع أكثر عددًا وأصغر بكثير). كلما زادت الحرارة أسرعت الجزيئات وزاد اضطراب الجسيم. وكلما كبر الجسيم ثقل وتباطأ. أخفِ الجزيئات لترى ما رآه براون.',
+ inT:'داخل الخلية',inP:'تتحرك البروتينات بالطريقة نفسها. يدل معامل الانتشار D على السرعة: كلما كبر انتشرت أسرع. لبروتين بحجم GFP:',
+ d:{water:'الماء',cyto:'سيتوبلازم خلية حيوانية',ecoli:'سيتوبلازم الإشريكية القولونية'},unit:'µm²/s',
+ crowd:'السيتوبلازم مزدحم: ما يصل إلى نحو 40% من حجمه جزيئات كبيرة. تصطدم البروتينات بعوائق أكثر، فتتحرك أبطأ وتحيد غالبًا عن الحركة البراونية البسيطة (انتشار شاذ).',
+ whyT:'لماذا تحتاج الحيوانات الكبيرة إلى قلب',whyP:'الانتشار سريع في المسافات القصيرة لكنه بطيء جدًا في الطويلة: يزداد الزمن مع مربع المسافة. متوسط زمن قطع بروتين لمسافة في السيتوبلازم (D ≈ 25 µm²/s):',
+ t:{bact:'بكتيريا واحدة (1 µm)',cellH:'خلية بشرية واحدة (10 µm)',mm:'1 ملليمتر',cm:'1 سنتيمتر'},
+ whyN:'لهذا يعيش الكائن وحيد الخلية بالانتشار وحده، بينما تحتاج الحيوانات الكبيرة إلى الدم والأوعية والقلب لإيصال الأكسجين والغذاء قرب كل خلية. التقدير بالمعادلة t = x²/6D.',
+ u:{ms:'ملي ثانية',s:'ثانية',min:'دقيقة',h:'ساعة',d:'يوم'},srcT:'المصادر'}};
+const SP={id:['Kecepatan putar','Diperlambat. Ini model, bukan rekaman waktu nyata: molekul air sungguhan bergerak ~500 m/detik dan menabrak bintik triliunan kali per detik, terlalu cepat untuk dilihat. ×1 = kecepatan tercepat model ini; geser ke kiri untuk lebih lambat.'],
+en:['Playback speed','Slowed down. This is a model, not real time: real water molecules move ~500 m/s and hit the speck trillions of times a second, far too fast to see. ×1 = this model\'s fastest; slide left to slow it further.'],
+zh:['播放速度','已放慢。这是模型，不是实时：真实的水分子速度约 500 米/秒，每秒撞击颗粒数万亿次，快得无法看见。×1 为本模型最快速度；向左拖动可更慢。'],
+ja:['再生速度','スロー再生です。これはモデルで実時間ではありません。実際の水分子は約500 m/秒で動き、粒子に毎秒何兆回もぶつかるため、目では追えません。×1がこのモデルの最速で、左へ動かすとさらに遅くなります。'],
+es:['Velocidad','Ralentizado. Es un modelo, no tiempo real: las moléculas de agua reales van a ~500 m/s y golpean la mota billones de veces por segundo, demasiado rápido para verlo. ×1 = lo más rápido de este modelo; desliza a la izquierda para ir más lento.'],
+fr:['Vitesse de lecture','Ralenti. C\'est un modèle, pas du temps réel : les vraies molécules d\'eau vont à ~500 m/s et heurtent la particule des milliers de milliards de fois par seconde, bien trop vite pour être vu. ×1 = le plus rapide de ce modèle ; glissez à gauche pour ralentir.'],
+ar:['سرعة التشغيل','مُبطّأ. هذا نموذج وليس زمنًا حقيقيًا: جزيئات الماء الحقيقية تتحرك بنحو 500 م/ث وتصطدم بالجسيم تريليونات المرات في الثانية، أسرع بكثير من أن تُرى. ×1 = أسرع ما في هذا النموذج؛ اسحب يسارًا لإبطاء أكثر.']};
+// crowded-cell scene; # = measured diffusion coefficient
+const CT={
+id:{p:'Potongan kecil sitoplasma bakteri E. coli, diperbesar sekitar sejuta kali. Setiap bentuk digambar kira-kira sesuai skala dan bergerak hanya karena tendangan acak. Ikuti protein oranye, lalu geser dari encer ke sesak.',dens:'Kepadatan',spd:'1 detik layar =',fol:'Ikuti satu protein',ribo:'Ribosom',big:'Kompleks besar',mid:'Enzim',small:'Protein kecil',trna:'tRNA',dna:'DNA',wait:'Mengukur kecepatan protein kecil di gambar ini…',meas:'Terukur di gambar ini: protein kecil menyebar sekitar # µm²/s. Di air saja: 87.',note:'Ketuk nama untuk menyorotnya. Tendangan acak dan tabrakannya dihitung. Hambatan air dan sifat saling menempel tidak dihitung satu per satu, tetapi disetel supaya pada 40% protein kecil selambat hasil pengukuran di E. coli asli (3–14). Modelnya datar. Air dan molekul kecil tidak digambar, dan lilitan DNA direnggangkan supaya terbaca. Gaya gambar terinspirasi lukisan sel David Goodsell; semua bentuk digambar sendiri.'},
+en:{p:'A tiny piece of the cytoplasm of an E. coli bacterium, magnified about a million times. Every shape is drawn roughly to scale and moves only through random kicks and collisions. Follow the orange protein, then slide from dilute to crowded.',dens:'Crowding',spd:'1 screen second =',fol:'Follow one protein',ribo:'Ribosome',big:'Large complex',mid:'Enzyme',small:'Small protein',trna:'tRNA',dna:'DNA',wait:'Measuring how fast the small proteins in this picture spread…',meas:'Measured in this picture: small proteins spread at about # µm²/s. In plain water: 87.',note:'Tap a name to highlight it. The random kicks and collisions are calculated. Water drag and stickiness are not calculated one by one, but set so that at 40% small proteins are as slow as measured in real E. coli (3–14). The model is flat. Water and small molecules are not drawn, and the DNA twist is stretched so you can see it. The drawing style is inspired by David Goodsell\'s cell paintings; all shapes are our own.'},
+zh:{p:'大肠杆菌细胞质的一小块,放大了约一百万倍。每个形状都大致按比例绘制,只因随机撞击而移动。跟随橙色的蛋白质,然后从稀疏滑到拥挤。',dens:'拥挤程度',spd:'屏幕1秒 =',fol:'跟随一个蛋白质',ribo:'核糖体',big:'大型复合物',mid:'酶',small:'小蛋白质',trna:'tRNA',dna:'DNA',wait:'正在测量图中小蛋白质的扩散速度…',meas:'本图实测:小蛋白质的扩散约为 # µm²/s。在纯水中:87。',note:'点按名称即可突出显示。随机撞击和碰撞是计算出来的。水的阻力和分子间的粘附没有逐一计算,而是经过调整,使小蛋白质在40%时与真实大肠杆菌中的测量值一样慢(3–14)。模型是平面的。水和小分子没有画出,DNA 的螺旋被拉长以便看清。画风受 David Goodsell 的细胞绘画启发,所有形状均为自行绘制。'},
+ja:{p:'大腸菌の細胞質のごく一部を約100万倍に拡大したものです。どの形もおおよその縮尺で描かれ、でたらめな衝突だけで動きます。オレンジのタンパク質を追い、薄い状態から混み合った状態へ動かしてみましょう。',dens:'混み具合',spd:'画面の1秒 =',fol:'1つのタンパク質を追う',ribo:'リボソーム',big:'大きな複合体',mid:'酵素',small:'小さなタンパク質',trna:'tRNA',dna:'DNA',wait:'この図の小さなタンパク質の広がる速さを測定中…',meas:'この図での測定値:小さなタンパク質は約 # µm²/s で広がります。水だけなら 87。',note:'名前を押すと強調されます。でたらめな衝突とぶつかり合いは計算しています。水の抵抗とくっつきやすさは個別に計算せず、40%のとき小さなタンパク質が本物の大腸菌での測定値(3–14)と同じくらい遅くなるよう調整しました。モデルは平面です。水と小さな分子は描かず、DNA のねじれは見やすいように引き伸ばしました。画風は David Goodsell の細胞画に着想を得たもので、形はすべて独自に描いています。'},
+es:{p:'Un trocito del citoplasma de una bacteria E. coli, ampliado cerca de un millón de veces. Cada forma está dibujada aproximadamente a escala y se mueve solo por golpes al azar. Sigue la proteína naranja y luego pasa de diluido a abarrotado.',dens:'Densidad',spd:'1 segundo en pantalla =',fol:'Seguir una proteína',ribo:'Ribosoma',big:'Complejo grande',mid:'Enzima',small:'Proteína pequeña',trna:'ARNt',dna:'ADN',wait:'Midiendo la rapidez de las proteínas pequeñas de esta imagen…',meas:'Medido en esta imagen: las proteínas pequeñas se difunden a unos # µm²/s. En agua sola: 87.',note:'Toca un nombre para resaltarlo. Los golpes al azar y los choques se calculan. El arrastre del agua y la adherencia no se calculan uno a uno: se ajustan para que al 40% las proteínas pequeñas sean tan lentas como se ha medido en E. coli real (3–14). El modelo es plano. No se dibujan el agua ni las moléculas pequeñas, y la hélice del ADN está estirada para que se vea. El estilo se inspira en las pinturas celulares de David Goodsell; todas las formas son propias.'},
+fr:{p:'Un minuscule morceau du cytoplasme d\'une bactérie E. coli, grossi environ un million de fois. Chaque forme est dessinée à peu près à l\'échelle et ne bouge que sous des chocs au hasard. Suis la protéine orange, puis passe de dilué à encombré.',dens:'Encombrement',spd:'1 seconde à l\'écran =',fol:'Suivre une protéine',ribo:'Ribosome',big:'Grand complexe',mid:'Enzyme',small:'Petite protéine',trna:'ARNt',dna:'ADN',wait:'Mesure de la vitesse des petites protéines de cette image…',meas:'Mesuré dans cette image : les petites protéines diffusent à environ # µm²/s. Dans l\'eau seule : 87.',note:'Touche un nom pour le mettre en valeur. Les chocs au hasard et les collisions sont calculés. La résistance de l\'eau et l\'adhérence ne sont pas calculées une à une, mais réglées pour qu\'à 40 % les petites protéines soient aussi lentes que mesuré dans une vraie E. coli (3–14). Le modèle est plat. L\'eau et les petites molécules ne sont pas dessinées, et l\'hélice de l\'ADN est étirée pour être visible. Le style s\'inspire des peintures cellulaires de David Goodsell ; toutes les formes sont les nôtres.'},
+ar:{p:'قطعة صغيرة من سيتوبلازم بكتيريا الإشريكية القولونية، مكبّرة نحو مليون مرة. كل شكل مرسوم بمقياس تقريبي ولا يتحرك إلا بضربات عشوائية. تابع البروتين البرتقالي، ثم انتقل من المخفف إلى المزدحم.',dens:'الازدحام',spd:'ثانية على الشاشة =',fol:'تتبّع بروتينًا واحدًا',ribo:'ريبوسوم',big:'مركّب كبير',mid:'إنزيم',small:'بروتين صغير',trna:'tRNA',dna:'DNA',wait:'جارٍ قياس سرعة انتشار البروتينات الصغيرة في هذه الصورة…',meas:'القياس في هذه الصورة: تنتشر البروتينات الصغيرة بنحو # µm²/s. في الماء وحده: 87.',note:'انقر اسمًا لإبرازه. الضربات العشوائية والتصادمات محسوبة. أما مقاومة الماء والالتصاق فلا يُحسبان واحدًا واحدًا، بل ضُبطا بحيث تكون البروتينات الصغيرة عند 40% بطيئة كما قيست في الإشريكية القولونية الحقيقية (3–14). النموذج مسطّح. الماء والجزيئات الصغيرة غير مرسومة، ولولب DNA ممدود ليسهل رؤيته. الأسلوب مستوحى من لوحات الخلايا لديفيد غودسل، وكل الأشكال من رسمنا.'}};
+const nav=(navigator.language||'id').slice(0,2);
+const Q=new URLSearchParams(location.hash.slice(1));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=(v,a,b,d)=>isNaN(v)||v===null?d:Math.min(b,Math.max(a,v));
+const st={lang:localStorage.evoLang||(T[nav]?nav:'id'),temp:clamp(parseFloat(Q.get('temp')),.2,3,1),size:clamp(parseInt(Q.get('size')),6,40,18),speed:clamp(parseFloat(Q.get('speed')),.1,1,.4),run:!RM.matches,mols:Q.get('mols')!=='0',trail:Q.get('trail')!=='0'};
+temp.value=st.temp;size.value=st.size;speed.value=st.speed;
+const ctx=cv.getContext('2d');let W=0,H=0,B,M=[],TR=[],raf=0;
+// ponytail: ideal gas (molecules only hit the speck and the walls), enough to show the kicks; add molecule-molecule collisions if a velocity histogram is ever shown
+function seed(){
+  const rect=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;W=rect.width;H=rect.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(W*H/90),g=()=>{let u=0;for(let i=0;i<6;i++)u+=Math.random();return u-3};
+  M=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:g(),vy:g()}));
+  const v=1/Math.sqrt(mass());B={x:W/2,y:H/2,vx:g()*v,vy:g()*v};TR=[];
+}
+const mass=()=>(st.size/6)**2;
+function step(dt){
+  const sp=Math.sqrt(st.temp)*180*dt,R=st.size+1.5,m=mass();
+  for(const p of M){
+    p.x+=p.vx*sp;p.y+=p.vy*sp;
+    if(p.x<0){p.x=-p.x;p.vx=Math.abs(p.vx)}else if(p.x>W){p.x=2*W-p.x;p.vx=-Math.abs(p.vx)}
+    if(p.y<0){p.y=-p.y;p.vy=Math.abs(p.vy)}else if(p.y>H){p.y=2*H-p.y;p.vy=-Math.abs(p.vy)}
+    const dx=p.x-B.x,dy=p.y-B.y,d2=dx*dx+dy*dy;
+    if(d2<R*R&&d2>0){const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,rel=(p.vx-B.vx)*nx+(p.vy-B.vy)*ny;
+      if(rel<0){const j=2*rel/(1+m);p.vx-=j*m*nx;p.vy-=j*m*ny;B.vx+=j*nx;B.vy+=j*ny}
+      p.x=B.x+nx*R;p.y=B.y+ny*R}
+  }
+  B.x+=B.vx*sp;B.y+=B.vy*sp;
+  const r=st.size;if(B.x<r||B.x>W-r)B.vx*=-1;if(B.y<r||B.y>H-r)B.vy*=-1;B.x=Math.min(W-r,Math.max(r,B.x));B.y=Math.min(H-r,Math.max(r,B.y));
+  TR.push(B.x,B.y);if(TR.length>1600)TR.splice(0,2);
+}
+function draw(){
+  const cs=getComputedStyle(document.documentElement);ctx.clearRect(0,0,W,H);
+  if(st.mols){ctx.fillStyle=cs.getPropertyValue('--mol');for(const p of M)ctx.fillRect(p.x-.8,p.y-.8,1.6,1.6)}
+  if(st.trail&&TR.length>3){ctx.strokeStyle=cs.getPropertyValue('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(TR[0],TR[1]);for(let i=2;i<TR.length;i+=2)ctx.lineTo(TR[i],TR[i+1]);ctx.stroke()}
+  ctx.fillStyle=cs.getPropertyValue('--big');ctx.beginPath();ctx.arc(B.x,B.y,st.size,0,7);ctx.fill();
+}
+let last=0;
+function loop(now){const dt=Math.min(.05,(now-(last||now))/1000)*st.speed;last=now;for(let i=0;i<3;i++)step(dt/3);draw();raf=st.run?requestAnimationFrame(loop):0}
+function run(on){st.run=on;play.setAttribute('aria-pressed',on);play.textContent=T[st.lang][on?'pause':'play'];if(on&&!raf){last=0;raf=requestAnimationFrame(loop)}if(!on){cancelAnimationFrame(raf);raf=0}}
+function hash(){history.replaceState(null,'',`#temp=${st.temp}&size=${st.size}&speed=${st.speed}`+(st.mols?'':'&mols=0')+(st.trail?'':'&trail=0')+`&crowd=${G.dens}&us=${G.spd}`+(G.fol?'':'&follow=0'))}
+const fmt=(s,u)=>s<1?Math.round(s*1000)+' '+u.ms:s<120?(+s.toPrecision(2))+' '+u.s:s<7200?Math.round(s/60)+' '+u.min:s<172800?(+(s/3600).toPrecision(2))+' '+u.h:(+(s/86400).toPrecision(2))+' '+u.d;
+function build(){
+  const N=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
+  document.title=ttl.textContent=N.title;
+  for(const id of ['sub','back','simT','simP','tempL','sizeL','reset','hint','inT','inP','crowd','whyT','whyP','whyN','srcT'])document.getElementById(id).textContent=N[id];
+  mols.textContent=N.mols;trail.textContent=N.trail;play.textContent=N[st.run?'pause':'play'];
+  mols.setAttribute('aria-pressed',st.mols);trail.setAttribute('aria-pressed',st.trail);play.setAttribute('aria-pressed',st.run);
+  tempV.textContent='×'+st.temp;sizeV.textContent=st.size+' px';speedL.textContent=SP[st.lang][0];speedN.textContent=SP[st.lang][1];speedV.textContent='×'+st.speed;
+  cv.setAttribute('aria-label',N.simT+'. '+N.hint);
+  langs.innerHTML=Object.entries(NAMES).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===st.lang}">${v}</button>`).join('');
+  dRows.innerHTML=DIF.map(([k,lo,hi])=>`<div class="r"><span>${N.d[k]}</span><div><i class="${lo<hi?'rg':''}" style="width:${hi/90*100}%;--a:${lo/hi*100}%"></i></div><b>${lo<hi?lo+'–'+hi:lo} ${N.unit}</b></div>`).join('');
+  // log-scale bars: 1 ms .. 30 days
+  const lo=Math.log10(.001),hi=Math.log10(30*86400);
+  tRows.innerHTML=DIST.map(([k,x])=>{const s=x*x/(6*25);return `<div class="r"><span>${N.t[k]}</span><div><i style="width:${Math.max(2,(Math.log10(s)-lo)/(hi-lo)*100)}%"></i></div><b>${fmt(s,N.u)}</b></div>`}).join('');
+}
+langs.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){st.lang=localStorage.evoLang=k;build();gText()}};
+temp.oninput=()=>{st.temp=+temp.value;tempV.textContent='×'+st.temp;hash()};
+size.oninput=()=>{st.size=+size.value;sizeV.textContent=st.size+' px';hash();if(!st.run)draw()};
+play.onclick=()=>run(!st.run);
+speed.oninput=()=>{st.speed=+speed.value;speedV.textContent='×'+st.speed;hash()};
+mols.onclick=()=>{st.mols=!st.mols;mols.setAttribute('aria-pressed',st.mols);hash();if(!st.run)draw()};
+trail.onclick=()=>{st.trail=!st.trail;trail.setAttribute('aria-pressed',st.trail);hash();if(!st.run)draw()};
+reset.onclick=()=>{seed();draw()};
+addEventListener('resize',()=>{const w=cv.getBoundingClientRect().width;if(Math.abs(w-W)>1){seed();draw()}});
+build();seed();
+if(st.run)run(true);else{for(let i=0;i<60;i++)step(.016);TR=[];draw()}
+/* ---------- crowded cell: flat outlined shapes in three layers, moved by Brownian dynamics in real units (nm, µs) ---------- */
+// kind: [radius nm, share of the filled area, hue colour]
+const KIND={ribo:[10,.27,'#b06bb3'],big:[7,.15,'#4d8fc4'],mid:[3.9,.27,'#5fb0a8'],small:[2.5,.21,'#8aa6dc'],trna:[2.9,.1,'#e58a9b']};
+const DNAC='#e3bd4f',D0=87*2.5; // Stokes-Einstein: D = 87 µm²/s for a GFP-sized protein in water, falling as 1/radius
+const G={dens:clamp(parseInt(Q.get('crowd')),5,50,40),spd:clamp(parseFloat(Q.get('us')),.1,2,1),fol:Q.get('follow')!=='0',run:!RM.matches,hl:'',seen:true};
+gDens.value=G.dens;gSpd.value=G.spd;
+const gx=gcv.getContext('2d');let gW=0,gH=0,gK=5,L=[],SPR={},gT=[],gRaf=0,gLast=0,MS=null;
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+const wrap=(d,s)=>d-s*Math.round(d/s),mod=(v,s)=>((v%s)+s)%s;
+const rnd=s=>()=>{s=s*16807%2147483647;return s/2147483647};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>'rgb('+rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*t))+')';
+const light=()=>matchMedia('(prefers-color-scheme: light)').matches;
+const gBg=()=>light()?'#f3eee2':'#12151f';
+// a lumpy subunit: one core and a ring of bumps
+function lump(q,x,y,r,n,tone){const c=[[x,y,r*.8]];for(let i=0;i<n;i++){const a=6.283*(i+q()*.5)/n,b=r*(.27+q()*.12);c.push([x+Math.cos(a)*(r-b),y+Math.sin(a)*(r-b),b])}return{c,tone}}
+const SHAPE={
+ ribo:q=>[lump(q,0,-2.6,7.4,13,0),lump(q,.8,5.2,4.9,10,.28)],
+ big:q=>[0,1,2,3,4,5,6].map(i=>lump(q,Math.cos(i*.8976)*4.6,Math.sin(i*.8976)*4.6,2.3,6,i%2*.18)),
+ mid:q=>q()<.5?[lump(q,-1.7,0,2.2,7,0),lump(q,1.7,.2,2.2,7,.2)]:[lump(q,0,-1.6,2.2,7,0),lump(q,-1.6,1.3,2,7,.2),lump(q,1.6,1.3,2,7,.1)],
+ small:q=>[lump(q,-.5,0,2,7,0),lump(q,1.1,.3,1.4,6,0)],
+ trna:q=>[{tone:0,c:[[-2.4,-1.9,.85],[-1.2,-2,.85],[0,-1.9,.95],[1.1,-1.5,1],[1.4,-.3,.9],[1.5,.9,.85],[1.5,2.2,.95]]}]};
+function sprite(kind,col,fade,seedN){
+  const dpr=devicePixelRatio||1,R=(KIND[kind]||KIND.small)[0]*1.25+1,k=gK*dpr,c=document.createElement('canvas');c.width=c.height=Math.ceil(2*R*k);
+  const g=c.getContext('2d'),bg=gBg(),ow=.32;g.scale(k,k);g.translate(R,R);
+  const dot=(a,e)=>{g.beginPath();for(const[x,y,r]of a){g.moveTo(x+r+e,y);g.arc(x,y,r+e,0,6.2832)}g.fill()};
+  const hexOf=s=>'#'+s.match(/\d+/g).map(v=>(+v).toString(16).padStart(2,'0')).join('');
+  for(const u of SHAPE[kind](rnd(seedN*7919+11))){const f=hexOf(mix(col,'#ffffff',u.tone));
+    g.fillStyle=mix(hexOf(mix(f,'#0b0d14',.72)),bg,fade);dot(u.c,ow);g.fillStyle=mix(f,bg,fade);dot(u.c,0);
+    g.fillStyle=mix(hexOf(mix(f,'#0b0d14',.16)),bg,fade);dot(u.c.slice(1).filter((_,i)=>i%2).map(([x,y,r])=>[x,y,r*.5]),0)}
+  return{c,R};
+}
+const FADE=[.8,.58,0];
+function sprites(){SPR={};FADE.forEach((f,l)=>{for(const k in KIND)SPR[k+l]=[1,2,3].map(s=>sprite(k,KIND[k][2],f,s))});SPR.me=[sprite('small','#ef8a3c',0,2)]}
+const area=k=>Math.PI*KIND[k][0]**2;
+function layer(front){
+  const A=gW*gH,o=[];
+  for(const k in KIND){const n=Math.max(1,Math.round(A*.5*KIND[k][1]/area(k)));for(let i=0;i<n;i++)o.push({k,r:KIND[k][0],key:(i+Math.random())/n,v:i%3,a:Math.random()*6.283})}
+  o.sort((a,b)=>a.key-b.key); // any prefix keeps the same mixture
+  if(front){const i=o.findIndex(p=>p.k==='small');o.unshift(...o.splice(i,1));o[0].me=true}
+  const y=gH*(.25+Math.random()*.5),n=Math.round(gW*.62/2.6),x0=gW*.15,ph=Math.random()*6;
+  const dna=Array.from({length:n},(_,i)=>({k:'dna',r:1.1,a:0,x:x0+i*2.5,y:y+Math.sin(i/9+ph)*4}));
+  return{pool:o,dna,P:[...dna],front};
+}
+function put(l,p){ // roomiest of 60 random spots; the overlap that is left is pushed apart afterwards
+  let best=-1e9;for(let t=0;t<60;t++){const x=p.me?gW/2:Math.random()*gW,y=p.me?gH/2:Math.random()*gH;let m=1e9;for(const q of l.P){const d=Math.hypot(wrap(q.x-x,gW),wrap(q.y-y,gH))-q.r-p.r;if(d<m)m=d}if(m>best){best=m;p.x=x;p.y=y}if(p.me||m>0)break}
+  p.ux=p.uy=0;l.P.push(p)}
+function fill(l){
+  const want=G.dens/100*gW*gH;let a=0,n=0;while(n<l.pool.length&&a+area(l.pool[n].k)<=want){a+=area(l.pool[n].k);n++}n=Math.max(1,n);
+  const keep=new Set(l.pool.slice(0,n));l.P=l.P.filter(p=>p.k==='dna'||keep.has(p));const here=new Set(l.P);
+  for(const p of l.pool.slice(0,n))if(!here.has(p))put(l,p);
+  for(let i=0;i<80;i++)relax(l)}
+function shift(p,x,y){p.x=mod(p.x+x,gW);p.y=mod(p.y+y,gH);p.ux+=x;p.uy+=y}
+// ponytail: all pairs, about 250 molecules per layer; use a grid if the picture ever needs thousands
+function relax(l){
+  const P=l.P,N=P.length;
+  for(let i=0;i<N;i++){const p=P[i];for(let j=i+1;j<N;j++){const q=P[j],m=p.r+q.r;let dx=q.x-p.x,dy=q.y-p.y;
+    if(dx>gW/2)dx-=gW;else if(dx<-gW/2)dx+=gW;if(dx>m||dx<-m)continue;if(dy>gH/2)dy-=gH;else if(dy<-gH/2)dy+=gH;
+    const d2=dx*dx+dy*dy;if(d2>=m*m||(p.k==='dna'&&q.k==='dna'))continue;const d=Math.sqrt(d2)||.01,o=(m-d)/d,w=q.r/(p.r+q.r);
+    shift(p,-dx*o*w,-dy*o*w);shift(q,dx*o*(1-w),dy*o*(1-w))}}
+  const link=(s,len)=>{for(let i=0;i+s<l.dna.length;i++){const p=l.dna[i],q=l.dna[i+s],dx=wrap(q.x-p.x,gW),dy=wrap(q.y-p.y,gH),d=Math.hypot(dx,dy)||.01,o=(d-len)/d/2;if(s>1&&d>len)continue;shift(p,dx*o,dy*o);shift(q,-dx*o,-dy*o)}};
+  link(1,2.6);link(4,10.1);link(1,2.6)}
+// Collisions alone leave proteins about 6x too fast. Water drag and stickiness are not simulated, so they are one fitted factor:
+// chosen so that small proteins at 40% land inside the 3-14 µm²/s measured in E. coli. ponytail: same factor for every size
+const drag=()=>Math.exp(-4.6*G.dens/100);
+function kick(l,dt){const f=drag();for(const p of l.P){const D=f*D0/(p.k==='dna'?12:p.r),s=Math.sqrt(2*D*dt);shift(p,s*gauss(),s*gauss());p.a+=Math.sqrt(1.5*D/(p.r*p.r)*dt)*gauss()}}
+function gStep(us){ // us = microseconds of cell time
+  const n=Math.ceil(us*drag()/.003);
+  for(let i=0;i<n;i++){kick(L[2],us/n);relax(L[2]);relax(L[2])}
+  for(const l of[L[0],L[1]]){kick(l,us*.3);relax(l)}
+  const m=L[2].pool[0];gT.push(m.x,m.y);if(gT.length>1400)gT.splice(0,2);
+  // measured diffusion: mean squared distance of every small protein over 0.5 µs, D = r²/4t
+  MS.t+=us;if(MS.t>=.5){let s=0,c=0;for(const p of L[2].P)if(p.k==='small'){s+=p.ux*p.ux+p.uy*p.uy;c++;p.ux=p.uy=0}MS.sum+=s/c/(4*MS.t);MS.n++;MS.t=0;meas()}
+}
+function mark(){MS={t:0,sum:0,n:0};for(const p of L[2].P)p.ux=p.uy=0;meas()}
+function meas(){const N=CT[st.lang];gMeas.textContent=MS.n>1?N.meas.replace('#',+(MS.sum/MS.n).toPrecision(2)):N.wait}
+function gSeed(){
+  const r=gcv.getBoundingClientRect(),d=devicePixelRatio||1;gcv.width=r.width*d;gcv.height=r.height*d;gK=r.width<600?4:5.2;gW=r.width/gK;gH=r.height/gK;
+  sprites();L=[0,1,2].map(i=>layer(i===2));L.forEach(fill);gT=[];mark()}
+function gDraw(){
+  const d=devicePixelRatio||1,k=gK*d,bg=gBg();gx.setTransform(k,0,0,k,0,0);gx.globalAlpha=1;gx.fillStyle=bg;gx.fillRect(0,0,gW,gH);gx.lineJoin=gx.lineCap='round';
+  const dim=q=>G.hl&&G.hl!==q?.16:1;
+  L.forEach((l,i)=>{
+    const f=FADE[i];gx.globalAlpha=dim('dna');
+    // DNA: two crossing strands along the chain, 2 nm wide, one turn every 3.4 nm drawn as every 10 nm so it can be read
+    for(const[phase,w,c]of[[0,1.15,mix('#4a3a10',bg,f)],[3.1416,1.15,mix('#4a3a10',bg,f)],[0,.62,mix(DNAC,bg,f)],[3.1416,.62,mix('#f4dc93',bg,f)]]){
+      gx.strokeStyle=c;gx.lineWidth=w;gx.beginPath();let px=0,py=0;
+      l.dna.forEach((p,j)=>{const q=l.dna[j+1]||l.dna[j-1],s=l.dna[j+1]?1:-1,dx=wrap(q.x-p.x,gW)*s,dy=wrap(q.y-p.y,gH)*s,h=Math.hypot(dx,dy)||1;
+        for(let e=0;e<4;e++){if(!l.dna[j+1]&&e)break;const o=Math.sin((j+e/4)*1.6+phase),x=p.x+dx*e/4-dy/h*o,y=p.y+dy*e/4+dx/h*o;(j||e)&&Math.hypot(x-px,y-py)<gH/2?gx.lineTo(x,y):gx.moveTo(x,y);px=x;py=y}});gx.stroke()}
+    for(const p of l.P){if(p.k==='dna'||p.me)continue;gx.globalAlpha=dim(p.k);stamp(SPR[p.k+i][p.v],p)}
+  });
+  const m=L[2].pool[0];gx.globalAlpha=1;
+  if(G.fol&&gT.length>3)for(const[w,c]of[[.95,bg],[.42,'#ef8a3c']]){gx.strokeStyle=c;gx.lineWidth=w;gx.beginPath();gx.moveTo(gT[0],gT[1]);for(let i=2;i<gT.length;i+=2)Math.abs(gT[i]-gT[i-2])>gW/2||Math.abs(gT[i+1]-gT[i-1])>gH/2?gx.moveTo(gT[i],gT[i+1]):gx.lineTo(gT[i],gT[i+1]);gx.stroke()}
+  stamp(G.fol?SPR.me[0]:SPR.small2[m.v],m);
+  // scale bar
+  const y=gH-12/gK,x=12/gK;gx.fillStyle=bg;gx.globalAlpha=.85;gx.fillRect(x-1.2,y-19/gK,12.4,26/gK);gx.globalAlpha=1;gx.fillStyle=light()?'#1a1a1a':'#fff';gx.fillRect(x,y,10,2/gK);
+  gx.font=`600 ${11/gK}px 'Libre Franklin',system-ui,sans-serif`;gx.textAlign='center';gx.direction='ltr';gx.fillText('10 nm',x+5,y-5/gK);
+}
+function stamp(s,p){for(const ox of p.x<s.R?[0,gW]:p.x>gW-s.R?[0,-gW]:[0])for(const oy of p.y<s.R?[0,gH]:p.y>gH-s.R?[0,-gH]:[0]){gx.save();gx.translate(p.x+ox,p.y+oy);gx.rotate(p.a);gx.drawImage(s.c,-s.R,-s.R,2*s.R,2*s.R);gx.restore()}}
+function gLoop(now){const dt=Math.min(.05,(now-(gLast||now))/1000);gLast=now;if(dt)gStep(dt*G.spd);gDraw();gRaf=G.run&&G.seen?requestAnimationFrame(gLoop):0}
+function gRun(on){G.run=on;gPlay.setAttribute('aria-pressed',on);gPlay.textContent=T[st.lang][on?'pause':'play'];gKick()}
+function gKick(){if(G.run&&G.seen){if(!gRaf){gLast=0;gRaf=requestAnimationFrame(gLoop)}}else{cancelAnimationFrame(gRaf);gRaf=0}}
+function gText(){
+  const N=CT[st.lang];gP.textContent=N.p;gDensL.textContent=N.dens;gSpdL.textContent=N.spd;gFol.textContent=N.fol;gReset.textContent=T[st.lang].reset;gNote.textContent=N.note;gPlay.textContent=T[st.lang][G.run?'pause':'play'];
+  gPlay.setAttribute('aria-pressed',G.run);gFol.setAttribute('aria-pressed',G.fol);gVals();gcv.setAttribute('aria-label',T[st.lang].inT+'. '+N.p);
+  gLeg.innerHTML=['ribo','big','mid','small','trna','dna'].map(k=>`<button data-k="${k}" aria-pressed="${G.hl===k}"><i style="background:${k==='dna'?DNAC:KIND[k][2]}"></i>${N[k]}</button>`).join('');
+  if(MS)meas()}
+function gVals(){gDensV.textContent=G.dens+'%';gSpdV.textContent=G.spd+' µs'}
+gDens.oninput=()=>{G.dens=+gDens.value;L.forEach(fill);gT=[];mark();gVals();hash();gDraw()};
+gSpd.oninput=()=>{G.spd=+gSpd.value;gVals();hash()};
+gPlay.onclick=()=>gRun(!G.run);gFol.onclick=()=>{G.fol=!G.fol;gFol.setAttribute('aria-pressed',G.fol);hash();gDraw()};
+gReset.onclick=()=>{gSeed();gDraw()};
+gLeg.onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){G.hl=G.hl===k?'':k;for(const b of gLeg.children)b.setAttribute('aria-pressed',b.dataset.k===G.hl);gDraw()}};
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{sprites();gDraw()});
+addEventListener('resize',()=>{if(Math.abs(gcv.getBoundingClientRect().width/gK-gW)>.5){gSeed();gDraw()}});
+new IntersectionObserver(e=>{G.seen=e[e.length-1].isIntersecting;gKick()}).observe(gcv);
+gText();gSeed();gDraw();
+</script>
+</body>
+</html>
