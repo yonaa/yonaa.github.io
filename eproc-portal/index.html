@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,8 +72,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const en = document.documentElement.lang === 'en', key = light() + ' ' + en; if (b.dataset.l === key) return; b.dataset.l = key;
+    b.setAttribute('aria-label', light() ? (en ? 'Switch to dark mode' : 'Ganti ke mode gelap') : en ? 'Switch to light mode' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -80,18 +81,18 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>eProcurement</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>eProcurement</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Bandingkan semua penawaran di satu tabel, bukan di tumpukan file</h1>
   <p class="lead">Untuk tim pengadaan. Dari permintaan sampai pemenang, harga, waktu kirim, dan alasan memilih tercatat di satu tempat.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Pilih satu akun contoh untuk masuk. Demo berbahasa Inggris.</span></div>
-  <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Daftar pengadaan dengan status, budget, dan tenggat penawaran"></picture>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Pilih satu akun contoh untuk masuk. Demo berbahasa Indonesia dan Inggris.</span></div>
+  <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Daftar pengadaan dengan status, anggaran, dan tenggat penawaran"></picture>
 </div>
 <section class="w">
   <h2>Tiga hal yang memperlambat pengadaan</h2>
@@ -106,18 +107,64 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <h2>Setiap orang melihat bagiannya</h2>
   <div class="g"><div class="c"><h3>Tim pengadaan</h3><p>Mengundang vendor, membandingkan, dan memilih.</p></div>
   <div class="c"><h3>Peminta</h3><p>Memantau permintaannya dan menjawab pertanyaan.</p></div>
-  <div class="c"><h3>Keuangan</h3><p>Melihat penghematan terhadap budget.</p></div></div>
+  <div class="c"><h3>Keuangan</h3><p>Melihat penghematan terhadap anggaran.</p></div></div>
 </section>
 <section class="w">
   <h2>Coba ini di demo</h2>
-  <ol class="g"><li class="c"><h3>Masuk sebagai Nadia Purba</h3><p>Buka pengadaan berstatus Reviewed, lalu Compare offers.</p></li>
-  <li class="c"><h3>Pilih pemenang</h3><p>Di Compare offers, tekan Award pada satu vendor.</p></li>
-  <li class="c"><h3>Masuk sebagai peminta</h3><p>Di menu akun, tekan Switch account dan pilih Dewi Anggraini. Ia bisa memantau, tetapi tidak bisa memilih pemenang.</p></li></ol>
+  <ol class="g"><li class="c"><h3>Masuk sebagai Nadia Purba</h3><p>Buka pengadaan berstatus Sudah dievaluasi, lalu tekan Bandingkan.</p></li>
+  <li class="c"><h3>Pilih pemenang</h3><p>Di tab Bandingkan, tekan Pilih pada satu vendor.</p></li>
+  <li class="c"><h3>Masuk sebagai peminta</h3><p>Di menu akun, tekan Ganti akun dan pilih Dewi Anggraini. Ia bisa memantau, tetapi tidak bisa memilih pemenang.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk pengadaan Anda?</h2>
   <p>Ini demo konsep. Kriteria penilaian, batas persetujuan, dan kategori barangnya bisa mengikuti aturan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "eProcurement · bandingkan penawaran dengan adil": "eProcurement · compare offers fairly",
+ "Bandingkan semua penawaran di satu tabel, bukan di tumpukan file": "Compare every offer in one table, not in a pile of files",
+ "Untuk tim pengadaan. Dari permintaan sampai pemenang, harga, waktu kirim, dan alasan memilih tercatat di satu tempat.": "For procurement teams. From request to award, the prices, lead times and reasons are kept in one place.",
+ "Pilih satu akun contoh untuk masuk. Demo berbahasa Indonesia dan Inggris.": "Pick a sample account to sign in. The demo is in English and Indonesian.",
+ "Daftar pengadaan dengan status, anggaran, dan tenggat penawaran": "List of procurements with status, budget and offer deadline",
+ "Tiga hal yang memperlambat pengadaan": "Three things that slow procurement down",
+ "Penawaran vendor formatnya beda-beda": "Every vendor sends a different format",
+ "Harga, waktu kirim, garansi, dan rating disusun berdampingan. Yang terbaik di tiap baris ditandai.": "Price, lead time, warranty and rating sit side by side. The best in each row is marked.",
+ "Penawaran beberapa vendor berdampingan, dengan nilai terbaik ditandai": "Offers from several vendors side by side, with the best values marked",
+ "Peminta terus bertanya sudah sampai mana": "Requesters keep asking how far it is",
+ "Setiap permintaan punya status, pemilik, dan tenggat yang bisa dilihat peminta sendiri.": "Every request has a status, an owner and a deadline that requesters can see for themselves.",
+ "Rincian satu permintaan beserta vendor dan barangnya": "Details of one request with its vendors and items",
+ "Alasan memilih vendor sulit ditemukan lagi": "The reason for choosing a vendor is hard to find later",
+ "Nilai, pertanyaan, dan kegiatan tersimpan di pengadaan yang sama, siap saat ditanya auditor.": "Scores, questions and activity stay with the same procurement, ready when an auditor asks.",
+ "Daftar pengadaan dan statusnya": "List of procurements and their status",
+ "Setiap orang melihat bagiannya": "Everyone sees their part",
+ "Tim pengadaan": "Procurement team",
+ "Mengundang vendor, membandingkan, dan memilih.": "Invites vendors, compares and chooses.",
+ "Peminta": "Requester",
+ "Memantau permintaannya dan menjawab pertanyaan.": "Follows the request and answers questions.",
+ "Keuangan": "Finance",
+ "Melihat penghematan terhadap anggaran.": "Sees the savings against budget.",
+ "Masuk sebagai Nadia Purba": "Sign in as Nadia Purba",
+ "Buka pengadaan berstatus Sudah dievaluasi, lalu tekan Bandingkan.": "Open a procurement with status Reviewed, then Compare offers.",
+ "Pilih pemenang": "Choose the winner",
+ "Di tab Bandingkan, tekan Pilih pada satu vendor.": "In Compare offers, press Award on one vendor.",
+ "Masuk sebagai peminta": "Sign in as a requester",
+ "Di menu akun, tekan Ganti akun dan pilih Dewi Anggraini. Ia bisa memantau, tetapi tidak bisa memilih pemenang.": "In the account menu, press Switch account and pick Dewi Anggraini. She can follow along but cannot award.",
+ "Cocok untuk pengadaan Anda?": "Right for your procurement?",
+ "Ini demo konsep. Kriteria penilaian, batas persetujuan, dan kategori barangnya bisa mengikuti aturan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. Scoring criteria, approval limits and item categories can follow your own rules. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); }); document.title = e ? EN[J] : J;
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

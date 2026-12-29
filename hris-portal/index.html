@@ -61,6 +61,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -73,8 +74,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const en = document.documentElement.lang === 'en', key = light() + ' ' + en; if (b.dataset.l === key) return; b.dataset.l = key;
+    b.setAttribute('aria-label', light() ? (en ? 'Switch to dark mode' : 'Ganti ke mode gelap') : en ? 'Switch to light mode' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -82,17 +83,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>HR Portal</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>HR Portal</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Karyawan mengurus cuti dan klaim sendiri, HR tidak jadi loket</h1>
   <p class="lead">Untuk perusahaan dengan kantor dan gudang di beberapa kota. Absen, cuti, lembur, dan klaim diajukan dari HP dan statusnya terlihat.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="1560" height="976" alt="Tiga layar di HP: beranda, absen masuk, dan pengajuan cuti"></picture>
 </div>
 <section class="w">
@@ -112,7 +113,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </section>
 <section class="w">
   <h2>Coba ini di demo</h2>
-  <ol class="g"><li class="c"><h3>Tekan Clock in</h3><p>Isi kondisi hari ini, lalu tekan Take picture. Demo memakai gambar contoh, bukan kamera.</p></li>
+  <ol class="g"><li class="c"><h3>Tekan Absen masuk</h3><p>Isi kondisi hari ini, lalu tekan Ambil foto. Demo memakai gambar contoh, bukan kamera.</p></li>
   <li class="c"><h3>Ajukan cuti</h3><p>Sisa cutinya langsung dihitung.</p></li>
   <li class="c"><h3>Ganti pengguna lewat foto profil</h3><p>Pilih Rani Kusuma, lalu buka Inbox untuk menyetujui.</p></li></ol>
 </section>
@@ -121,5 +122,51 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "HR Portal · urusan karyawan dari HP": "HR Portal · staff matters from the phone",
+ "Karyawan mengurus cuti dan klaim sendiri, HR tidak jadi loket": "Staff sort out leave and claims themselves, no more queueing at HR",
+ "Untuk perusahaan dengan kantor dan gudang di beberapa kota. Absen, cuti, lembur, dan klaim diajukan dari HP dan statusnya terlihat.": "For companies with offices and warehouses in several cities. Clocking in, leave, overtime and claims are done from the phone, and everyone can see the status.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Tiga layar di HP: beranda, absen masuk, dan pengajuan cuti": "Three phone screens: home, clock in and leave request",
+ "Tiga pertanyaan yang tiap hari masuk ke HR": "Three questions HR gets every day",
+ "Pengajuan saya sudah disetujui belum?": "Has my request been approved yet?",
+ "Semua pengajuan ada di satu daftar dengan status yang jelas: menunggu, disetujui, atau ditolak.": "All requests are in one list with a clear status: waiting, approved or rejected.",
+ "Daftar pengajuan dengan statusnya": "List of requests with their status",
+ "Kehadiran saya bulan ini bagaimana?": "How is my attendance this month?",
+ "Karyawan melihat sendiri hari hadir, terlambat, kerja dari rumah, dan cuti.": "Employees see for themselves which days they were in, late, working from home or on leave.",
+ "Kalender kehadiran sebulan": "Attendance calendar for one month",
+ "Hari ini siapa yang masuk?": "Who is in today?",
+ "Kehadiran tiap lokasi terlihat langsung, dari kantor pusat sampai gudang.": "See attendance at every location at once, from head office to the warehouse.",
+ "Peta kehadiran per lokasi": "Attendance map by location",
+ "Setiap orang terbantu": "It helps everyone",
+ "Karyawan": "Employees",
+ "Mengurus keperluannya dari HP.": "Take care of their own matters from the phone.",
+ "Atasan": "Supervisors",
+ "Menyetujui dari satu daftar.": "Approve from one list.",
+ "Tim HR": "HR team",
+ "Lebih sedikit pertanyaan yang berulang.": "Fewer repeated questions.",
+ "Tekan Absen masuk": "Press Clock in",
+ "Isi kondisi hari ini, lalu tekan Ambil foto. Demo memakai gambar contoh, bukan kamera.": "Fill in how you are today, then press Take picture. The demo uses a sample picture, not the camera.",
+ "Ajukan cuti": "Request leave",
+ "Sisa cutinya langsung dihitung.": "The remaining balance is worked out right away.",
+ "Ganti pengguna lewat foto profil": "Switch user from the profile picture",
+ "Pilih Rani Kusuma, lalu buka Inbox untuk menyetujui.": "Pick Rani Kusuma, then open Inbox to approve.",
+ "Cocok untuk perusahaan Anda?": "Right for your company?",
+ "Ini demo konsep. Jenis cuti, jam kerja, dan alur persetujuannya bisa mengikuti peraturan perusahaan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. Leave types, working hours and the approval steps can follow your company rules. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); }); document.title = e ? EN[J] : J;
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
