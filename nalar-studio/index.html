@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,8 +72,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const k = light() + document.documentElement.lang; if (b.dataset.l === k) return; b.dataset.l = k;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -80,17 +81,17 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><circle cx="7" cy="24" r="4"></circle><circle cx="25" cy="16" r="4"></circle><path d="M11 9l10 6M11 23l10-6"></path></svg>Nalar Studio</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="7" cy="8" r="4"></circle><circle cx="7" cy="24" r="4"></circle><circle cx="25" cy="16" r="4"></circle><path d="M11 9l10 6M11 23l10-6"></path></svg>Nalar Studio</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Tahu seberapa yakin sebuah kesimpulan, sebelum dijalankan</h1>
   <p class="lead">Untuk tim yang mengambil keputusan dari data. Setiap langkah dari data sampai kesimpulan terlihat, dan orang yang berwenang menyetujuinya dulu.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Daftar proyek: setiap kesimpulan punya tingkat keyakinan dan status persetujuan"></picture>
 </div>
 <section class="w">
@@ -110,14 +111,60 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </section>
 <section class="w">
   <h2>Coba ini di demo</h2>
-  <ol class="g"><li class="c"><h3>Buka Customers about to leave</h3><p>Ikuti langkahnya dari data sampai hasil akhir.</p></li>
-  <li class="c"><h3>Buka Sign-off</h3><p>Setujui atau kembalikan satu kesimpulan.</p></li>
-  <li class="c"><h3>Buka Data library, lalu Add a CSV file</h3><p>Coba dengan data Anda. File tetap di browser.</p></li></ol>
+  <ol class="g"><li class="c"><h3>Buka Pelanggan yang mau pergi</h3><p>Ikuti langkahnya dari data sampai hasil akhir.</p></li>
+  <li class="c"><h3>Buka Persetujuan</h3><p>Setujui atau kembalikan satu kesimpulan.</p></li>
+  <li class="c"><h3>Buka Pustaka data, lalu Tambah file CSV</h3><p>Coba dengan data Anda. File tetap di browser.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk cara tim Anda memutuskan?</h2>
   <p>Ini demo konsep. Batas keyakinan, langkah, dan alur persetujuannya bisa disesuaikan. Tingkat keyakinan di demo ini hitungan sederhana, bukan peluang statistik. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Nalar Studio · keputusan yang bisa ditelusuri": "Nalar Studio · decisions you can trace",
+ "Buka demo": "Open the demo",
+ "Tahu seberapa yakin sebuah kesimpulan, sebelum dijalankan": "Know how sure a conclusion is before you act on it",
+ "Untuk tim yang mengambil keputusan dari data. Setiap langkah dari data sampai kesimpulan terlihat, dan orang yang berwenang menyetujuinya dulu.": "For teams that make decisions from data. Every step from data to conclusion is visible, and the right person signs off first.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Daftar proyek: setiap kesimpulan punya tingkat keyakinan dan status persetujuan": "Project list: every conclusion has a confidence figure and a sign-off status",
+ "Tiga hal yang membuat keputusan diragukan": "Three things that make people doubt a decision",
+ "Tidak jelas angkanya dari mana": "Nobody knows where the number came from",
+ "Setiap langkah tampil sebagai kartu yang tersambung, dari data mentah sampai hasil akhir. Ubah satu, sisanya dihitung ulang.": "Every step is a linked card, from raw data to the final result. Change one and the rest is worked out again.",
+ "Kanvas: rangkaian langkah dari data sampai daftar tindakan": "Canvas: a chain of steps from data to a list of actions",
+ "Kesimpulan lemah terdengar meyakinkan": "Weak conclusions sound convincing",
+ "Kesimpulan di bawah batas keyakinan ditahan. Persetujuan gugur kalau data atau langkahnya berubah.": "Conclusions below the confidence limit are held. A sign-off lapses when the data or the steps change.",
+ "Halaman persetujuan: kesimpulan yang lolos, menunggu, dan ditahan": "Sign-off page: conclusions that are cleared, waiting and on hold",
+ "Data kotor baru ketahuan belakangan": "Dirty data is found too late",
+ "Jumlah data kosong dan ganda ditandai sejak awal di setiap tabel.": "Blank and repeated data is counted and marked on every table from the start.",
+ "Pustaka data dengan tanda data kosong dan ganda": "Data library with blanks and repeats marked",
+ "Siapa melakukan apa": "Who does what",
+ "Analis": "Analyst",
+ "Menyusun langkah tanpa menulis kode.": "Builds the steps without writing code.",
+ "Kepala tim": "Team lead",
+ "Menyetujui atau mengembalikan kesimpulan.": "Approves a conclusion or sends it back.",
+ "Pimpinan": "Management",
+ "Membaca kesimpulan beserta tingkat keyakinannya.": "Reads the conclusion together with how sure it is.",
+ "Coba ini di demo": "Try this in the demo",
+ "Buka Pelanggan yang mau pergi": "Open Customers about to leave",
+ "Ikuti langkahnya dari data sampai hasil akhir.": "Follow the steps from data to the final result.",
+ "Buka Persetujuan": "Open Sign-off",
+ "Setujui atau kembalikan satu kesimpulan.": "Approve one conclusion or send it back.",
+ "Buka Pustaka data, lalu Tambah file CSV": "Open Data library, then Add a CSV file",
+ "Coba dengan data Anda. File tetap di browser.": "Try it with your own data. The file stays in your browser.",
+ "Cocok untuk cara tim Anda memutuskan?": "Right for the way your team decides?",
+ "Ini demo konsep. Batas keyakinan, langkah, dan alur persetujuannya bisa disesuaikan. Tingkat keyakinan di demo ini hitungan sederhana, bukan peluang statistik. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The confidence limits, the steps and the sign-off flow can be adapted. Confidence in this demo is a simple score, not a statistical probability. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The companies, people and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

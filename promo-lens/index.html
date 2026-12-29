@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,8 +72,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const k = light() + document.documentElement.lang; if (b.dataset.l === k) return; b.dataset.l = k;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? `Switch to ${light() ? 'dark' : 'light'} mode` : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -80,18 +81,18 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); new MutationObserver(set).observe(document.documentElement, { attributeFilter: ['lang'] });
 })();
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>Promo Lens</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>Promo Lens</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Promo ramai belum tentu untung. Cek dulu sebelum mengulang</h1>
   <p class="lead">Untuk tim dagang ritel. Lihat apakah promo benar-benar menghasilkan, ke mana uangnya pergi, dan apa yang perlu diubah di promo berikutnya.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
-  <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Analisis satu promo: produk, grafik harian, peta toko, hasil bersih, dan budget"></picture>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
+  <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Analisis satu promo: produk, grafik harian, peta toko, hasil bersih, dan anggaran"></picture>
 </div>
 <section class="w">
   <h2>Tiga pertanyaan setelah promo selesai</h2>
@@ -111,13 +112,59 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 <section class="w">
   <h2>Coba ini di demo</h2>
   <ol class="g"><li class="c"><h3>Ketuk satu kategori</h3><p>Lihat hasil dan produknya berubah.</p></li>
-  <li class="c"><h3>Buka Planning</h3><p>Geser diskon dan cari hasil terbaik.</p></li>
-  <li class="c"><h3>Buka Stock</h3><p>Lihat produk yang habis saat promo.</p></li></ol>
+  <li class="c"><h3>Buka Rencana</h3><p>Geser diskon dan cari hasil terbaik.</p></li>
+  <li class="c"><h3>Buka Stok</h3><p>Lihat produk yang habis saat promo.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk toko Anda?</h2>
   <p>Ini demo konsep. Kategori, biaya, dan cara menghitung penjualan normalnya bisa disesuaikan. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Promo Lens · promo ramai, untung atau rugi?": "Promo Lens · busy promo, profit or loss?",
+ "Buka demo": "Open the demo",
+ "Promo ramai belum tentu untung. Cek dulu sebelum mengulang": "A busy promo does not always make money. Check before you repeat it",
+ "Untuk tim dagang ritel. Lihat apakah promo benar-benar menghasilkan, ke mana uangnya pergi, dan apa yang perlu diubah di promo berikutnya.": "For retail trade teams. See whether a promo really made money, where the money went, and what to change in the next one.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Analisis satu promo: produk, grafik harian, peta toko, hasil bersih, dan anggaran": "Analysis of one promo: products, daily chart, store map, net result and budget",
+ "Tiga pertanyaan setelah promo selesai": "Three questions after a promo ends",
+ "Penjualan naik, kenapa hasilnya minus?": "Sales went up, so why is the result negative?",
+ "Tambahan penjualan dikurangi diskon, biaya, dan penurunan sesudah promo. Hasil bersihnya ditulis dalam kalimat biasa.": "Extra sales minus the discount, the costs and the dip after the promo. The net result is written in plain sentences.",
+ "Cerita promo: penjualan naik 86 persen tetapi hasil bersih minus": "Promo story: sales up 86 percent but a negative net result",
+ "Berapa diskon yang pas?": "What is the right discount?",
+ "Geser diskon atau keluarkan satu kategori, lalu lihat perkiraan hasilnya. Ini hitungan sederhana untuk membandingkan pilihan.": "Move the discount or leave out a category, then see the expected result. It is a simple estimate for comparing options.",
+ "Perencanaan: penggeser diskon, kalender, dan perkiraan hasil": "Planning: discount slider, calendar and expected result",
+ "Produk mana yang habis terlalu cepat?": "Which products ran out too soon?",
+ "Produk yang kosong saat promo ditandai, lengkap dengan perkiraan penjualan yang hilang.": "Products that were out of stock during the promo are marked, with an estimate of the sales missed.",
+ "Stok selama promo dengan produk yang habis ditandai": "Stock during the promo, with sold-out products marked",
+ "Dipakai oleh": "Who uses it",
+ "Manajer kategori": "Category manager",
+ "Memilih produk dan diskon berikutnya.": "Picks the next products and discount.",
+ "Tim stok": "Stock team",
+ "Menyiapkan jumlah untuk produk yang laris.": "Gets enough units ready for the best sellers.",
+ "Keuangan": "Finance",
+ "Melihat hasil bersih, bukan hanya penjualan.": "Looks at the net result, not only at sales.",
+ "Coba ini di demo": "Try this in the demo",
+ "Ketuk satu kategori": "Tap a category",
+ "Lihat hasil dan produknya berubah.": "See the result and the products change.",
+ "Buka Rencana": "Open Planning",
+ "Geser diskon dan cari hasil terbaik.": "Move the discount and look for the best result.",
+ "Buka Stok": "Open Stock",
+ "Lihat produk yang habis saat promo.": "See which products ran out during the promo.",
+ "Cocok untuk toko Anda?": "Right for your stores?",
+ "Ini demo konsep. Kategori, biaya, dan cara menghitung penjualan normalnya bisa disesuaikan. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The categories, the costs and the way normal sales are worked out can be adapted. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

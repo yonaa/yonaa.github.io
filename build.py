@@ -12,9 +12,9 @@ ID, EN, TWO = 'Bahasa Indonesia', 'Bahasa Inggris', 'Indonesia dan Inggris'
 # The one list for the main page, lainnya.html, the README and the offline package. Priorities: "Portfolio Assesment" sheet.
 GROUPS = [
     ('operasi', 'Operasi dan lapangan', [('armada', ID), ('tepati', TWO), ('dapur-raya', TWO), ('alur-kerja', TWO), ('pit-flow', TWO), ('sld-review', TWO)]),
-    ('penjualan', 'Penjualan dan pengadaan', [('sales-crm', EN), ('order-portal', TWO), ('eproc-portal', EN), ('vendor-portal', TWO), ('promo-lens', EN), ('gaid', ID)]),
+    ('penjualan', 'Penjualan dan pengadaan', [('sales-crm', EN), ('order-portal', TWO), ('eproc-portal', EN), ('vendor-portal', TWO), ('promo-lens', TWO), ('gaid', ID)]),
     ('karyawan', 'Karyawan dan pelatihan', [('hris-portal', EN), ('careers-portal', TWO), ('time-blocking', EN), ('kelana', TWO), ('silabus', TWO)]),
-    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('simpul', TWO), ('tuntas', TWO), ('cakrawala', TWO), ('usut', TWO), ('selisik', TWO), ('nalar-studio', EN), ('tayang', TWO)]),
+    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('simpul', TWO), ('tuntas', TWO), ('cakrawala', TWO), ('usut', TWO), ('selisik', TWO), ('nalar-studio', TWO), ('tayang', TWO)]),
 ]
 UTAMA = {'hris-portal', 'eproc-portal', 'order-portal', 'armada', 'tepati', 'flowos-radial', 'vendor-portal', 'simpul', 'risk-register', 'sales-crm', 'akar-map'}  # P1 and P2: the main page. The rest is on lainnya.html
 def bagi(utama):
