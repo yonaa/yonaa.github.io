@@ -9,11 +9,17 @@ from PIL import Image
 HERE = Path(__file__).parent
 SITE = 'https://yonaa.github.io/'
 ID, EN, TWO = 'Bahasa Indonesia', 'Bahasa Inggris', 'Indonesia dan Inggris'
-# The one list for the main page and the offline package (paket-offline checks itself against it). Priorities: "Portfolio Assesment" sheet.
+# The one list for the main page, lainnya.html, the README and the offline package. Priorities: "Portfolio Assesment" sheet.
 GROUPS = [
-    ('utama', 'Utama', [('hris-portal', EN), ('eproc-portal', EN), ('naik-cetak', TWO), ('order-portal', TWO), ('armada', ID), ('flowos-radial', EN), ('vendor-portal', TWO), ('simpul', TWO), ('risk-register', TWO), ('sales-crm', EN), ('akar-map', EN)]),  # P1, then P2
-    ('lainnya', 'Lainnya', [('usut', TWO), ('alur-kerja', TWO), ('pit-flow', TWO), ('kelana', ID), ('careers-portal', TWO), ('nalar-studio', EN), ('promo-lens', EN), ('silabus', ID), ('selisik', TWO), ('dapur-raya', TWO), ('cakrawala', TWO), ('tuntas', TWO), ('time-blocking', EN), ('sld-review', EN), ('gaid', ID), ('tayang', EN)]),  # P3 and P4
+    ('operasi', 'Operasi dan lapangan', [('armada', ID), ('naik-cetak', TWO), ('dapur-raya', TWO), ('alur-kerja', TWO), ('pit-flow', TWO), ('sld-review', EN)]),
+    ('penjualan', 'Penjualan dan pengadaan', [('sales-crm', EN), ('order-portal', TWO), ('eproc-portal', EN), ('vendor-portal', TWO), ('promo-lens', EN), ('gaid', ID)]),
+    ('karyawan', 'Karyawan dan pelatihan', [('hris-portal', EN), ('careers-portal', TWO), ('time-blocking', EN), ('kelana', ID), ('silabus', ID)]),
+    ('keputusan', 'Analisis dan keputusan', [('flowos-radial', EN), ('risk-register', TWO), ('akar-map', EN), ('simpul', TWO), ('tuntas', TWO), ('cakrawala', TWO), ('usut', TWO), ('selisik', TWO), ('nalar-studio', EN), ('tayang', EN)]),
 ]
+UTAMA = {'hris-portal', 'eproc-portal', 'naik-cetak', 'order-portal', 'armada', 'flowos-radial', 'vendor-portal', 'simpul', 'risk-register', 'sales-crm', 'akar-map'}  # P1 and P2: the main page. The rest is on lainnya.html
+def bagi(utama):
+    """the sections of one page, without empty ones"""
+    return [(k, t, l) for k, t, L in GROUPS if (l := [x for x in L if (x[0] in UTAMA) == utama])]
 
 def get(url):
     with urllib.request.urlopen(url, timeout=30) as r:
@@ -31,8 +37,8 @@ def read(repo):
         i.crop((0, 0, i.width, min(i.height, i.width * 10 // 16))).resize((800, 500), Image.LANCZOS).save(HERE / 'img' / f'{repo}-{t}.webp', quality=80)
     return {'name': one(r'<title>(.*?)</title>').split(' · ')[0], 'h': one(r'<h1[^>]*>(.*?)</h1>'), 'who': one(r'class="lead">(.*?)</p>').split('. ')[0].rstrip('.')}
 
-# bento sizes by position, 4 columns: b = 2x2, d = 2x1, s = 1x1. 11 cards fill 4 rows; other lengths are all small.
-SIZES = {11: 'bssssdssssd'}
+# bento sizes by position, 4 columns: b = 2x2, d = 2x1, x = full row, s = 1x1. Every length here fills its rows.
+SIZES = {1: ['d x'], 2: 'dd', 4: 'bssd', 6: 'bssbss'}
 
 def card(repo, lang, d, size):
     e = html.escape
@@ -43,10 +49,17 @@ if __name__ == '__main__':
     repos = [r for g in GROUPS for r, _ in g[2]]
     with ThreadPoolExecutor(6) as ex:
         data = dict(zip(repos, ex.map(read, repos)))
-    nav = ''.join(f'<a href="#{k}">{t}</a>' for k, t, _ in GROUPS)
-    body = '\n'.join(f'<section class="w" id="{k}"><h2>{t}</h2><ul>\n' + '\n'.join(card(r, l, data[r], z) for (r, l), z in zip(L, SIZES.get(len(L), 's' * len(L)))) + '\n</ul></section>' for k, t, L in GROUPS)
-    page = (HERE / 'page.html').read_text()
-    for a, b in (('/* @@FONTS@@ */', (HERE / 'fonts.css').read_text()), ('@@NAV@@', nav), ('@@BODY@@', body), ('@@N@@', str(len(repos)))):
-        page = page.replace(a, b)
-    (HERE / 'index.html').write_text(page)
-    print(len(repos), 'demos')
+    n = len(UTAMA); more = len(repos) - n
+    PAGES = {
+        'index.html': (True, 'Demo', f'{n} demo untuk masalah kerja sehari-hari', 'Masalah mana yang mirip dengan di tempat Anda?', f'Ada {n} demo yang bisa langsung dicoba di browser, tanpa mendaftar. Pilih satu untuk membaca ringkasannya dulu, lalu buka demonya.', '', f'<a class="go" href="lainnya.html">Lihat {more} demo lainnya →</a>'),
+        'lainnya.html': (False, 'Demo lainnya', f'{more} demo lainnya', 'Demo lainnya', f'Ada {more} demo lagi untuk kebutuhan yang lebih khusus. Semuanya juga bisa langsung dicoba di browser, tanpa mendaftar.', '<a class="go" href="./">← Demo utama</a>', '<a class="go" href="./">← Kembali ke demo utama</a>'),
+    }
+    for f, (utama, title, og, h1, lead, up, down) in PAGES.items():
+        G = bagi(utama)
+        nav = ''.join(f'<a href="#{k}">{t}</a>' for k, t, _ in G)
+        body = '\n'.join(f'<section class="w" id="{k}"><h2>{t}</h2><ul>\n' + '\n'.join(card(r, l, data[r], z) for (r, l), z in zip(L, SIZES.get(len(L), 's' * len(L)))) + '\n</ul></section>' for k, t, L in G)
+        page = (HERE / 'page.html').read_text()
+        for a, b in (('/* @@FONTS@@ */', (HERE / 'fonts.css').read_text()), ('@@TITLE@@', title), ('@@OG@@', og), ('@@H1@@', h1), ('@@LEAD@@', lead), ('@@UP@@', up), ('@@DOWN@@', down), ('@@NAV@@', nav), ('@@BODY@@', body)):
+            page = page.replace(a, b)
+        (HERE / f).write_text(page)
+    print(n, '+', more, 'demos')

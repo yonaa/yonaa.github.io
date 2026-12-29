@@ -5,11 +5,11 @@
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Demo">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo</title>
+<title>@@TITLE@@</title>
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="img/app-512.png">
 <meta name="description" content="Pilih masalah yang paling mirip dengan di tempat Anda, lalu coba demonya di browser. Demo konsep dengan data fiktif.">
-<meta property="og:title" content="@@N@@ demo untuk masalah kerja sehari-hari">
+<meta property="og:title" content="@@OG@@">
 <meta property="og:description" content="Pilih masalah yang paling mirip dengan di tempat Anda, lalu coba demonya di browser. Demo konsep dengan data fiktif.">
 <meta property="og:image" content="https://yonaa.github.io/img/armada-dark.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23f58020' stroke-width='3'/%3E%3C/svg%3E">
@@ -34,7 +34,7 @@ nav a:hover{border-color:var(--accent-g);color:var(--accent)}
 section{padding-top:clamp(44px,6vw,72px)!important;scroll-margin-top:44px}
 ul{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);grid-auto-flow:row dense;gap:12px}
 li{display:flex;min-width:0}
-.b{grid-column:span 2;grid-row:span 2}.d{grid-column:span 2}
+.b{grid-column:span 2;grid-row:span 2}.d{grid-column:span 2}.x{grid-column:1/-1}
 .card{display:flex;flex-direction:column;width:100%;background:var(--surface);border:1px solid var(--surface);border-radius:20px;padding:12px 12px 16px;color:var(--text);text-decoration:none;position:relative;isolation:isolate;overflow:hidden;transform:scale(var(--p,1))}
 .card:hover{border-color:var(--accent-g)}
 /* Glow, spotlight and click wave ported from MagicBento, React Bits. Copyright (c) 2026 David Haz, MIT + Commons Clause: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md */
@@ -56,7 +56,8 @@ a:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
 footer{margin-top:clamp(56px,8vw,96px)!important;padding-top:28px!important;padding-bottom:56px!important;color:var(--muted);font-size:15px}
 footer p{max-width:70ch}
 @media(max-width:980px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){ul{grid-template-columns:1fr;grid-auto-rows:auto}.b,.d{grid-area:auto}.b picture,.d picture{flex:none;min-height:0;aspect-ratio:8/5}.w{padding-left:16px;padding-right:16px}}
+@media(max-width:640px){ul{grid-template-columns:1fr;grid-auto-rows:auto}.b,.d,.x{grid-area:auto}.b picture,.d picture{flex:none;min-height:0;aspect-ratio:8/5}.w{padding-left:16px;padding-right:16px}}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--accent-g);border-radius:10px;color:var(--accent);font-weight:600;font-size:16px;text-decoration:none}.go:hover{background:var(--asoft)}.top .go{margin-bottom:24px}.next{padding-top:clamp(44px,6vw,72px)}
 .top{position:relative}#th{position:absolute;top:18px;right:24px}
 #th{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}
 @media(max-width:640px){#th{right:16px}}
@@ -88,12 +89,14 @@ footer p{max-width:70ch}
 </script>
 </head>
 <body>
-<header class="w top"><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><h1>Masalah mana yang mirip dengan di tempat Anda?</h1>
-<p>Ada @@N@@ demo yang bisa langsung dicoba di browser, tanpa mendaftar. Pilih satu untuk membaca ringkasannya dulu, lalu buka demonya.</p></header>
+<header class="w top"><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button>@@UP@@<h1>@@H1@@</h1>
+<p>@@LEAD@@</p></header>
 <nav aria-label="Bidang"><div class="w">@@NAV@@</div></nav>
 <main>
 @@BODY@@
+<div class="w next">@@DOWN@@</div>
 </main>
+<script>addEventListener("pageshow",()=>{try{sessionStorage.daftar=/lainnya/.test(location.pathname)?"lainnya.html":""}catch{}})</script>
 <footer class="w"><p>Semua ini demo konsep. Perusahaan, orang, dan angkanya fiktif. Kalau ada yang menarik, balas pesan orang yang mengirim tautan ini.</p></footer>
 <script>
 // Pointer glow for the cards, after MagicBento (React Bits). Idle when nothing moves; without it the cards keep a plain hover outline.

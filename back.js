@@ -1,7 +1,8 @@
 // Shared by every demo: a quick way back to the main page. Loaded as <script defer src="../back.js"> (intro) or "../../back.js" (demo).
 (() => {
   if (window.top !== window) return;
-  const home = new URL('./', document.currentScript.src).href, bar = document.querySelector('header > .w > .logo');
+  let from = ''; try { from = sessionStorage.daftar === 'lainnya.html' ? 'lainnya.html' : ''; } catch {} // back to the list the visitor came from
+  const home = new URL('./' + from, document.currentScript.src).href, bar = document.querySelector('header > .w > .logo');
   const a = document.createElement('a'), css = document.createElement('style');
   a.id = 'backhome'; a.href = home; a.innerHTML = '← <span>Semua demo</span>'; a.lang = 'id';
   css.textContent = bar
