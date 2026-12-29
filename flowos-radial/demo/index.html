@@ -57,6 +57,7 @@ main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(380px,1fr);min-he
 @container (max-width:520px){.ctr{width:29%}.ctr b,.ctr span{font-size:10px}.ctr strong{font-size:18px}.ctr strong.lg{font-size:14px}.ctr i{font-size:9px}}
 .legend{flex:none;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;color:var(--muted);font-size:12px}
 .legend b{color:var(--strong)}
+.hm-t{display:none}@media(pointer:coarse){.hm-t{display:inline}.hm-m{display:none}}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
 .ok{color:var(--up)}.bad{color:var(--danger)}.warn{color:var(--warn)}
 .d-on{background:var(--up)}.d-w{background:var(--warn)}.d-off{background:var(--danger)}.d-nd{background:var(--muted)}
@@ -237,7 +238,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .rb-c{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}.rb-c b{padding:3px 8px;border-radius:8px;background:var(--nsoft);color:var(--text);font-weight:700;white-space:nowrap}
 .rb-c .rb-up{background:var(--usoft);color:var(--up)}.rb-c .rb-dn{background:var(--dsoft);color:var(--danger)}
 .rb-b{display:flex;gap:13px;margin-bottom:36px}
-.rb-p{position:relative;flex:1;min-width:0;height:var(--rb-h,200px);touch-action:pan-y;cursor:crosshair;border-radius:4px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rb-p{position:relative;flex:1;min-width:0;height:var(--rb-h,200px);touch-action:pan-y;cursor:ew-resize;border-radius:4px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .rb-p:focus-visible{outline:2px solid var(--accent-g);outline-offset:6px}.rb-p:focus:not(:focus-visible),.rb-p[data-pt]{outline:none}
 .rb-g{position:absolute;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 3px,transparent 3px 7px)}.rb-g.z{background:var(--line2)}
 .rb-p svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
@@ -249,6 +250,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .rb-o[hidden]{display:none}
 .rb-t,.rb-s{position:absolute;top:calc(100% + 12px);font-size:12px;line-height:16px;white-space:nowrap;pointer-events:none}.rb-t{color:var(--muted);transition:opacity .12s}
 .rb-s{left:0;padding:3px 8px;margin-top:-3px;border-radius:7px;background:var(--strong);color:var(--canvas);font-weight:700}
+.rb-s::before{content:'‹';margin-right:6px}.rb-s::after{content:'›';margin-left:6px} /* arrows = this can be dragged sideways */
 .rb-y{display:flex;flex-direction:column;justify-content:space-between;margin:-8px 0;font-size:12px;line-height:16px;color:var(--muted);text-align:right}
 @container (max-width:600px){.rb-t.x{display:none}.rb-p{height:min(var(--rb-h,200px),170px)}}
 @media(prefers-reduced-motion:reduce){.rb-n b{animation:none!important}}
@@ -275,7 +277,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <nav class="trail" id="trail" aria-label="Focus trail"></nav>
   <div class="wrap"><div class="sq"><svg id="rad" viewBox="-580 -580 1160 1160" role="img" aria-label="Focus with its causes on the left and effects on the right"></svg><div class="ctr" id="ctr"></div></div></div>
   <div class="zm" role="group" aria-label="Zoom"><button type="button" id="zi" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="zo" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="zr" title="Back to the first view" aria-label="Back to the first view">⟲</button></div>
-  <div class="legend"><span><i class="dot d-on"></i>On track</span><span><i class="dot d-w"></i>Watch</span><span><i class="dot d-off"></i>Off track</span><span><i class="dot d-nd"></i>No data</span><span><b>Thick line, ringed dot</b> = biggest cause, click it next</span><span class="wide">Each ring outwards = one step further</span><span class="wide">Esc = back</span></div>
+  <div class="legend"><span><i class="dot d-on"></i>On track</span><span><i class="dot d-w"></i>Watch</span><span><i class="dot d-off"></i>Off track</span><span><i class="dot d-nd"></i>No data</span><span><b>Thick line, ringed dot</b> = biggest cause, click it next</span><span class="wide">Each ring outwards = one step further</span><span class="wide">Esc = back</span><span><b>Drag</b> = move the map</span><span class="hm-m"><b>Scroll</b> = zoom</span><span class="hm-t"><b>Pinch</b> = zoom</span></div>
  </section>
  <div class="side">
   <div class="tabs" role="tablist" aria-label="Panel view"><button type="button" role="tab" id="tab-m" data-tab="m" aria-controls="panel" aria-selected="true">Metric</button><button type="button" role="tab" id="tab-s" data-tab="s" aria-controls="panel" aria-selected="false" tabindex="-1">Strategy</button><button type="button" role="tab" id="tab-y" data-tab="y" aria-controls="panel" aria-selected="false" tabindex="-1">Summary</button></div>

@@ -294,7 +294,7 @@ html .agents .chal{padding:0 0 14px;background:none;border-radius:0;border-botto
 .rb-c{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}.rb-c b{padding:3px 8px;border-radius:8px;background:var(--nsoft);color:var(--text);font-weight:700;white-space:nowrap}
 .rb-c .rb-up{background:var(--usoft);color:var(--up)}.rb-c .rb-dn{background:var(--dsoft);color:var(--danger)}
 .rb-b{display:flex;gap:13px;margin-bottom:36px}
-.rb-p{position:relative;flex:1;min-width:0;height:var(--rb-h,200px);touch-action:pan-y;cursor:crosshair;border-radius:4px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.rb-p{position:relative;flex:1;min-width:0;height:var(--rb-h,200px);touch-action:pan-y;cursor:ew-resize;border-radius:4px;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .rb-p:focus-visible{outline:2px solid var(--accent-g);outline-offset:6px}.rb-p:focus:not(:focus-visible),.rb-p[data-pt]{outline:none}
 .rb-g{position:absolute;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--line2) 0 3px,transparent 3px 7px)}.rb-g.z{background:var(--line2)}
 .rb-p svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
@@ -306,6 +306,7 @@ html .agents .chal{padding:0 0 14px;background:none;border-radius:0;border-botto
 .rb-o[hidden]{display:none}
 .rb-t,.rb-s{position:absolute;top:calc(100% + 12px);font-size:12px;line-height:16px;white-space:nowrap;pointer-events:none}.rb-t{color:var(--muted);transition:opacity .12s}
 .rb-s{left:0;padding:3px 8px;margin-top:-3px;border-radius:7px;background:var(--strong);color:var(--canvas);font-weight:700}
+.rb-s::before{content:'‹';margin-right:6px}.rb-s::after{content:'›';margin-left:6px} /* arrows = this can be dragged sideways */
 .rb-y{display:flex;flex-direction:column;justify-content:space-between;margin:-8px 0;font-size:12px;line-height:16px;color:var(--muted);text-align:right}
 @container (max-width:600px){.rb-t.x{display:none}.rb-p{height:min(var(--rb-h,200px),170px)}}
 @media(prefers-reduced-motion:reduce){.rb-n b{animation:none!important}}

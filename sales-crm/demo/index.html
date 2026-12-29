@@ -171,6 +171,7 @@ main{padding:25px;display:flex;min-width:0;flex-direction:column;gap:20px}
 .row{display:flex;gap:10px;align-items:center}.wrap{flex-wrap:wrap}
 .row .grow,.grow{flex:1}
 .tab{display:none}
+.hm-t{display:none}.hm-t svg{vertical-align:-2px}@media(pointer:coarse){.hm-t{display:inline}.hm-m{display:none}}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .col{scroll-snap-align:start;background:var(--surface);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:10px;align-self:start}
 .colhead{display:flex;align-items:center;gap:8px;padding:2px 4px 6px}
@@ -376,7 +377,7 @@ tr.bon td{background:var(--nsoft)}
 <section id="app" hidden>
  <aside>
   <svg class="logo" role="img" aria-label="SalesCRM" viewBox="0 0 1177 183" style="display:block;height:26px;width:auto;margin:0 14px 25px"><use href="#rc-logo"/></svg>
-  <div class="over">Workspace</div>
+  <div class="over">My day</div>
   <nav id="nav" style="display:flex;flex-direction:column;gap:5px"></nav>
   <section id="favs" class="favs" aria-label="Favorites"></section>
   <div style="flex:1"></div>
@@ -1184,7 +1185,7 @@ function card(d){
 function board(){
  const all=boardDeals(st),open=all.filter(d=>d.stage<6),won=all.filter(d=>d.stage===6);
  const ownA=st.bind?`data-lf="ind" data-lv="${e(st.bind)}"`:st.bown?`data-lf="own" data-lv="${e(st.bown)}"`:'data-lf=""';
- return svBar('Pipeline')+`<div class="head" style="align-items:center"><div class="s muted">Drag a card, or use its move button, to change stage · <button class="lk s" ${ownA} data-stage="open">${open.length} open deals · ${fmtB(sum(open))}</button> · <button class="lk s" ${ownA} data-stage="6">${won.length} won in all</button></div><div class="row wrap">${sel('bown','Filter by owner',[['','All owners'],...TEAM.map(m=>[m.id,m.name])],st.bown)}${sel('bind','Filter by sector',[['','All sectors'],...[...INDS].sort().map(i=>[i,i])],st.bind)}${sortW('b')}${baggW()}${blaneB()}${newBtn}</div></div>
+ return svBar('Pipeline')+`<div class="head" style="align-items:center"><div class="s muted"><span class="hm-m">Drag a card, or use its move button, to change stage</span><span class="hm-t">Drag a card by its ${svg('<path d="M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01"/>',14)} dots, or tap them, to change stage</span> · <button class="lk s" ${ownA} data-stage="open">${open.length} open deals · ${fmtB(sum(open))}</button> · <button class="lk s" ${ownA} data-stage="6">${won.length} won in all</button></div><div class="row wrap">${sel('bown','Filter by owner',[['','All owners'],...TEAM.map(m=>[m.id,m.name])],st.bown)}${sel('bind','Filter by sector',[['','All sectors'],...[...INDS].sort().map(i=>[i,i])],st.bind)}${sortW('b')}${baggW()}${blaneB()}${newBtn}</div></div>
  ${st.blane?bLanes(all):`<div class="board">${bCols(all,ownA)}</div>`}`;
 }
 
@@ -1213,10 +1214,11 @@ function lead(){
    <button class="link" data-log data-ld="${d.id}" style="padding:0 4px">${svg(I.plus,18)}Log activity</button><button class="link" data-tpl="${d.id}" data-tc="${e(d.contact)}" style="padding:0 4px">${svg(I.msg,18)}Message</button>
    ${shut?'':'<button class="lk s" data-lose style="color:var(--muted)">Mark as lost</button>'}<button class="btn" data-next ${shut?'disabled':''}>${d.lost?'Closed – Lost':d.stage===6?'Closed – Won':'Move to '+STAGES[d.stage+1]}${shut?'':svg(I.next,18)}</button></div></div>
   <ol class="steps" aria-label="Stage">${STAGES.map((s,i)=>`<li class="${i<d.stage?'done':i===d.stage?'cur':''}" ${i===d.stage?'aria-current="step"':''}>${s}</li>`).join('')}</ol></section>
- <div class="detail"><div class="colw"><section class="card"><h2>Details</h2><dl class="dl">${F.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section><section class="card" aria-label="Account">${otherProj(d)}<dl class="dl">${kv('Account owner',C.accountOwnerId?mL(C.accountOwnerId):'Not assigned')}${d.contactIds.length>1?kv('Other PICs on this project',d.contactIds.slice(1).map(k=>ctL(k)).join('<br>')):''}${d.delivery?kv('Delivery',projSt(d)+(d.delivery.goLive?`<span class="s muted" style="display:block">${d.delivery.goLive<=TODAY?'Live since':'Go-live'} ${fd(d.delivery.goLive)}</span>`:'')):''}</dl></section>${bcCard(d)}${aiCard(d)}</div>
+ ${isOpen(d)?`<div class="r3">${gateCard(d)}${aiCard(d)}</div>`:''}
+ <div class="detail"><div class="colw"><section class="card"><h2>Details</h2><dl class="dl">${F.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></section><section class="card" aria-label="Account">${otherProj(d)}<dl class="dl">${kv('Account owner',C.accountOwnerId?mL(C.accountOwnerId):'Not assigned')}${d.contactIds.length>1?kv('Other PICs on this project',d.contactIds.slice(1).map(k=>ctL(k)).join('<br>')):''}${d.delivery?kv('Delivery',projSt(d)+(d.delivery.goLive?`<span class="s muted" style="display:block">${d.delivery.goLive<=TODAY?'Live since':'Go-live'} ${fd(d.delivery.goLive)}</span>`:'')):''}</dl></section>${bcCard(d)}</div>
   <section class="card"><div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-tab="${t}" aria-selected="${t===st.tab}">${t}${t==='Comments'&&d.comments.length?` (${d.comments.length})`:t==='Activity'?` (${d.tl.length+mCount('deal',d.id)})`:t==='Tasks'?` (${openTasks(d).length})`:''}</button>`).join('')}</div>
   <div role="tabpanel" aria-label="${st.tab}">${panel(d)}</div></section></div>
- <div class="r3">${(A=>salesCard(A,firstMeetOf(A,C.firstMeet&&C.firstMeet.dealId===d.id?C.firstMeet:null)))(actsWhere(a=>a.dealId===d.id))}${gateCard(d)}${stageCard(d)}</div>${speedLead(d)}`;
+ <div class="r3">${(A=>salesCard(A,firstMeetOf(A,C.firstMeet&&C.firstMeet.dealId===d.id?C.firstMeet:null)))(actsWhere(a=>a.dealId===d.id))}${stageCard(d)}</div>${speedLead(d)}`;
 }
 const cmtList=L=>L.length?`<ol class="tl">${L.map(({c,d})=>`<li>${avL(c.who)}<span class="grow">${mL(c.who,0)} <span class="s muted">${ago(c.date)}${d?' · ':''}</span>${d?dL(d,'m s'):''}<span style="display:block">${e(c.text)}</span></span></li>`).join('')}</ol>`:'<p class="muted" style="margin:0">No comments yet. Start the conversation with your team.</p>';
 const cmtForm=id=>`<form id="${id}" style="display:flex;flex-direction:column;gap:8px"><label class="field">Comment<textarea id="cmtIn" rows="3" maxlength="600"></textarea></label><span class="err" id="e-cmt"></span><div><button class="btn">Post comment</button></div></form>`;
@@ -2772,8 +2774,8 @@ document.addEventListener('submit',x=>{if(x.target.id!=='gOvF')return;x.preventD
 
 /* ---------- Round 3.7: custom dashboards (no pie): bar, stacked bar, line, KPI, funnel bars, bullet, text ---------- */
 icons.Dashboards='<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>';
-SIDE.splice(0,SIDE.length,'Dashboard','Pipeline','Leads','Contacts','My activities','Visits','Team','Insights','Solutions','Campaigns','Automations');{const i=TOP.indexOf('Team activities');if(i>=0)TOP.splice(i,1);const j=MORE.indexOf('Team activities');if(j>=0)MORE.splice(j,1)}SECTION['Team activities']='Team';TOP.push('Automations');SECTION.Dashboards='Insights';
-const NAVH={Team:'Team','Insights':'Analysis',Solutions:'Setup'};
+SIDE.splice(0,SIDE.length,'Dashboard','My activities','Visits','Pipeline','Leads','Contacts','Campaigns','Team','Insights','Solutions','Automations');{const i=TOP.indexOf('Team activities');if(i>=0)TOP.splice(i,1);const j=MORE.indexOf('Team activities');if(j>=0)MORE.splice(j,1)}SECTION['Team activities']='Team';TOP.push('Automations');SECTION.Dashboards='Insights';
+const NAVH={Pipeline:'Sell',Team:'Results',Solutions:'Setup'};
 const WT={kpi:'KPI number',bar:'Bar chart',stack:'Stacked bar',line:'Line over time',funnel:'Funnel (bars)',bullet:'Bullet vs target',text:'Text'};
 const WG={stage:'Stage',owner:'Owner',sector:'Sector',solution:'Solution',source:'Lead source',reason:'Lost reason'};
 const WM={value:'Deal value (Rp)',count:'Number of deals'};
@@ -3250,7 +3252,7 @@ addEventListener('resize',()=>{const c=compactOn();if(c!==document.body.classLis
 /* ---------- Marketing: permission, segments, campaigns that stop on reply, quiet conversations, results to deal value ----------
    Sends are never stored. They are derived from start date + steps + reply/unsubscribe events, so every figure on the page adds up. */
 icons.Campaigns='<path d="m3 11 15-6v14L3 13z"/><path d="M7 14v4a2 2 0 0 0 4 0v-2.5"/><path d="M21 10v4"/>';
-MORE.splice(MORE.indexOf('Automations'),0,'Campaigns');TOP.push('Campaigns');KEYS.push('mtab','camp');
+MORE.splice(0,MORE.length,'My activities','Visits','Campaigns','Team','Insights','Solutions','Automations','Settings');TOP.push('Campaigns');KEYS.push('mtab','camp');
 const MKK='rcrm-mkt',PERM={yes:['Allowed','Success'],none:['Not asked','Warning'],no:['Unsubscribed','Danger']},CREDIT=90;
 const PSRC=['Website form','Event registration','Agreed by email','Agreed on a call'];
 CONTACTS.forEach((c,i)=>{c.perm=i%11===6?{s:'no',src:'Unsubscribe link',date:new Date(2026,8,3+i%20,10)}:i%7===3?{s:'none'}:{s:'yes',src:PSRC[i%4],date:new Date(2026,i%5,4+i%20,10)}});
