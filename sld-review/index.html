@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -85,12 +86,12 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>SLD Review</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>SLD Review</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>AI menandai simbol di gambar listrik, tim Anda yang memastikan</h1>
   <p class="lead">Untuk perusahaan listrik dan tim teknik. Diagram satu garis dibaca AI, lalu setiap temuan diperiksa sebelum masuk daftar aset.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Diagram gardu di tengah, dengan simbol yang ditemukan AI di sisi kanan"></picture>
 </div>
 <section class="w">
@@ -111,13 +112,60 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 <section class="w">
   <h2>Coba ini di demo</h2>
   <ol class="g"><li class="c"><h3>Terima satu temuan</h3><p>Tekan tanda centang di salah satu kartu temuan.</p></li>
-  <li class="c"><h3>Tekan Replace</h3><p>Ganti jenis simbol yang keliru.</p></li>
-  <li class="c"><h3>Buka Analyzer</h3><p>Lihat simbol yang paling sering salah.</p></li></ol>
+  <li class="c"><h3>Tekan Ganti</h3><p>Ganti jenis simbol yang keliru.</p></li>
+  <li class="c"><h3>Buka Analisis</h3><p>Lihat simbol yang paling sering salah.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk gambar Anda?</h2>
   <p>Ini demo konsep. Jenis simbol dan daftar asetnya bisa disesuaikan. Di demo ini gambar dan temuan AI hanya contoh, jadi ketepatannya perlu diuji dengan gambar asli Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "SLD Review · gambar listrik yang diperiksa lebih cepat": "SLD Review · check electrical drawings faster",
+ "Buka demo": "Open the demo",
+ "Dipakai oleh": "Who uses it",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "AI menandai simbol di gambar listrik, tim Anda yang memastikan": "AI marks the symbols on electrical drawings, your team makes sure",
+ "Untuk perusahaan listrik dan tim teknik. Diagram satu garis dibaca AI, lalu setiap temuan diperiksa sebelum masuk daftar aset.": "For power companies and engineering teams. AI reads the single-line diagram, then every detection is checked before it goes into the asset register.",
+ "Diagram gardu di tengah, dengan simbol yang ditemukan AI di sisi kanan": "Substation diagram in the middle, with the symbols AI found on the right",
+ "Tiga hal yang memperlambat pendataan": "Three things that slow the work down",
+ "Ratusan simbol dihitung dengan tangan": "Hundreds of symbols counted by hand",
+ "AI menandai simbolnya lebih dulu. Pemeriksa tinggal menerima, mengganti jenisnya, atau menolak.": "AI marks the symbols first. The reviewer only has to accept, change the class or reject.",
+ "Diagram gardu dengan kotak penanda dan kartu temuan": "Substation diagram with detection boxes and cards",
+ "Tidak jelas kapan AI bisa dipercaya": "Unclear when AI can be trusted",
+ "Ketepatan tiap jenis simbol dihitung dari hasil pemeriksaan tim, jadi terlihat mana yang masih sering salah.": "Accuracy per symbol class comes from your team's own checks, so you can see which ones still go wrong often.",
+ "Ketepatan AI untuk tiap jenis simbol": "AI accuracy for each symbol class",
+ "Kemajuan pemeriksaan sulit dipantau": "Review progress is hard to follow",
+ "Setiap gambar punya status dan sisa temuan yang belum diperiksa.": "Every drawing shows its status and how many detections are left to check.",
+ "Daftar gambar dengan status pemeriksaan": "List of drawings with review status",
+ "Pemeriksa gambar": "Drawing reviewer",
+ "Memutuskan temuan satu per satu dengan cepat.": "Decides on detections one by one, quickly.",
+ "Kepala teknik": "Head of engineering",
+ "Melihat kemajuan dan ketepatan.": "Sees progress and accuracy.",
+ "Tim aset": "Asset team",
+ "Mengambil daftar simbol yang sudah diperiksa.": "Takes the list of checked symbols.",
+ "Terima satu temuan": "Accept one detection",
+ "Tekan tanda centang di salah satu kartu temuan.": "Press the tick on one of the detection cards.",
+ "Tekan Ganti": "Press Replace",
+ "Ganti jenis simbol yang keliru.": "Change a wrong symbol class.",
+ "Buka Analisis": "Open Analyzer",
+ "Lihat simbol yang paling sering salah.": "See which symbols go wrong most often.",
+ "Cocok untuk gambar Anda?": "Right for your drawings?",
+ "Ini demo konsep. Jenis simbol dan daftar asetnya bisa disesuaikan. Di demo ini gambar dan temuan AI hanya contoh, jadi ketepatannya perlu diuji dengan gambar asli Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The symbol classes and asset register can be adapted. The drawings and AI detections here are only examples, so accuracy must be tested on your own drawings. If something looks interesting or not quite right, reply to the person who sent you this link."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), H = document.querySelector('#th'), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J;
+    G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); }); H.setAttribute('aria-label', e ? 'Switch between light and dark' : 'Ganti mode terang atau gelap');
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

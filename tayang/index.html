@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -85,12 +86,12 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>Tayang</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>Tayang</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Lihat kapan penonton pindah, dan siapa yang pindah</h1>
   <p class="lead">Untuk stasiun TV, biro iklan, dan pengiklan. Bandingkan pangsa penonton antar stasiun, dari hitungan tahun sampai menit.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Grafik pangsa penonton delapan stasiun TV per minggu, dengan nama stasiun di ujung garis"></picture>
 </div>
 <section class="w">
@@ -110,8 +111,8 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </section>
 <section class="w">
   <h2>Coba ini di demo</h2>
-  <ol class="g"><li class="c"><h3>Ganti Weeks ke Hours, lalu pilih Viewers</h3><p>Lihat puncak penonton dalam sehari.</p></li>
-  <li class="c"><h3>Buka City, hapus centang satu kota</h3><p>Perhatikan grafiknya berubah. Di ponsel, City ada di dalam Filters.</p></li>
+  <ol class="g"><li class="c"><h3>Ganti Minggu ke Jam, lalu pilih Penonton</h3><p>Lihat puncak penonton dalam sehari.</p></li>
+  <li class="c"><h3>Buka Kota, hapus centang satu kota</h3><p>Perhatikan grafiknya berubah. Di ponsel, Kota ada di dalam Filter.</p></li>
   <li class="c"><h3>Ketuk nama stasiun, lalu panahnya</h3><p>Masuk ke kategori dan program di dalamnya.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk data Anda?</h2>
@@ -119,5 +120,52 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Tayang · siapa menonton apa, dan kapan": "Tayang · who watches what, and when",
+ "Buka demo": "Open the demo",
+ "Dipakai oleh": "Who uses it",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Lihat kapan penonton pindah, dan siapa yang pindah": "See when viewers switch, and who switches",
+ "Untuk stasiun TV, biro iklan, dan pengiklan. Bandingkan pangsa penonton antar stasiun, dari hitungan tahun sampai menit.": "For TV stations, media agencies and advertisers. Compare audience share between stations, from years down to minutes.",
+ "Grafik pangsa penonton delapan stasiun TV per minggu, dengan nama stasiun di ujung garis": "Chart of weekly audience share for eight TV stations, with station names at the line ends",
+ "Tiga pertanyaan yang sering butuh waktu lama": "Three questions that often take too long",
+ "Naik karena tren, atau hanya hari ini?": "A rising trend, or just today?",
+ "Ganti tampilan dari minggu ke hari dengan satu ketukan. Pola harian dan mingguan langsung terlihat berdampingan dengan stasiun lain.": "Switch from weeks to days with one tap. Daily and weekly patterns show right away, next to the other stations.",
+ "Grafik harian pangsa penonton per stasiun": "Daily chart of audience share per station",
+ "Jam berapa penonton paling banyak?": "What time has the most viewers?",
+ "Tampilan per jam menunjukkan puncak penonton dan stasiun yang unggul di jam itu.": "The hourly view shows the audience peak and the station that leads at that hour.",
+ "Grafik per jam dengan puncak di malam hari": "Hourly chart with a peak in the evening",
+ "Penonton yang mana?": "Which viewers?",
+ "Saring menurut kota, umur, jenis kelamin, pendidikan, atau pekerjaan. Grafik dan ringkasannya ikut berubah.": "Filter by city, age, gender, education or occupation. The chart and its summary change with it.",
+ "Saringan penonton di sisi kiri grafik": "Audience filters on the left of the chart",
+ "Tim program": "Programming team",
+ "Melihat acara dan jam yang mulai ditinggalkan.": "Sees which shows and hours are losing viewers.",
+ "Tim penjualan iklan": "Ad sales team",
+ "Menunjukkan jam terkuat kepada pengiklan.": "Shows advertisers the strongest hours.",
+ "Biro iklan": "Media agency",
+ "Membandingkan stasiun untuk satu kelompok penonton.": "Compares stations for one audience group.",
+ "Ganti Minggu ke Jam, lalu pilih Penonton": "Switch Weeks to Hours, then pick Viewers",
+ "Lihat puncak penonton dalam sehari.": "See the audience peak of the day.",
+ "Buka Kota, hapus centang satu kota": "Open City and untick one city",
+ "Perhatikan grafiknya berubah. Di ponsel, Kota ada di dalam Filter.": "Watch the chart change. On a phone, City is inside Filters.",
+ "Ketuk nama stasiun, lalu panahnya": "Tap a station name, then its arrow",
+ "Masuk ke kategori dan program di dalamnya.": "Go into its categories and programs.",
+ "Cocok untuk data Anda?": "Right for your data?",
+ "Ini demo konsep. Sumber data, kelompok penonton, dan ukurannya bisa disesuaikan. Bentuk yang sama juga bisa dipakai untuk data berkala lain. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The data source, audience groups and measures can be adapted. The same layout also works for other data over time. If something looks interesting or not quite right, reply to the person who sent you this link."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), H = document.querySelector('#th'), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J;
+    G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); }); H.setAttribute('aria-label', e ? 'Switch between light and dark' : 'Ganti mode terang atau gelap');
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

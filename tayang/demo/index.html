@@ -243,14 +243,14 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 .rtrack input::-moz-range-track{background:none}
 .rtrack input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--strong);outline-offset:1px}
 .mob{display:none!important}
-@media(max-width:1240px){.bar3{grid-template-columns:minmax(0,1fr) auto}.pills{grid-column:1;gap:12px}.sumt{grid-column:2}}
+@media(max-width:1300px){.bar3{grid-template-columns:minmax(0,1fr) auto}.pills{grid-column:1;gap:6px 12px;flex-wrap:wrap}.sumt{grid-column:2}}
 @media(min-width:801px) and (max-width:1100px){.lay{grid-template-columns:170px minmax(0,1fr);gap:16px}.lay.wp{grid-template-columns:170px minmax(0,1fr) 160px}.rng>.muted{display:none}}
 @media(max-width:800px){
   .mob{display:inline-flex!important}.head.mob{display:flex!important}.dsk{display:none!important}
   #top{padding:0 15px}#view{height:auto;padding:10px 15px 30px;gap:12px}
   .bar3{grid-template-columns:auto minmax(0,1fr)}.sumt{grid-column:2;grid-row:1}
   .bar3>.btn{min-height:40px}.bar3>.mob{justify-self:start}
-  .pills{grid-column:1/-1;grid-row:2;flex-direction:column;align-items:flex-start;gap:6px;overflow:visible;padding:0}
+  .pills{grid-column:1/-1;grid-row:2;flex-flow:column nowrap;align-items:flex-start;gap:6px;overflow:visible;padding:0}
   .pills .sg{max-width:100%;overflow-x:auto;scrollbar-width:none}.pills .sg>*{flex:none}.pills .crumbs button{padding:0 8px}
   .lay,.lay.wp{display:flex;flex-direction:column;gap:16px}
   #chart{flex:none;height:max(320px,44vh)}
@@ -278,6 +278,8 @@ dialog form{display:flex;flex-direction:column;gap:14px}
 .compact .dd{min-height:36px}.compact .btn.sm,.compact .sg button{min-height:32px}.compact .rng .btn{min-height:26px}
 .compact .filters summary{min-height:30px}.compact .filters .chk{min-height:26px}.compact .filters .chk input{width:16px;height:16px}
 .compact .progs button{min-height:32px}.compact .ins{gap:8px}
+/* language switch */
+#top .bhs{padding:2px;flex:none}.bhs button{min-width:40px;padding:0 8px}@media(max-width:480px){.bhs button{min-width:36px;padding:0 6px}#top .logo small{display:none}#top .logo b{flex:none}.pills .sg button{padding:0 8px;font-size:14px}.pills .crumbs button{padding:0 6px}}
 <style>/* Libre Franklin (SIL OFL 1.1), Latin subset, embedded so exported HTML works offline */
 @font-face {
   font-family: 'Libre Franklin';
@@ -361,6 +363,74 @@ const GRAINS = {
   minutes: { n: 'Minutes', count: 60, label: i => '19:' + String(i).padStart(2, '0') },
 };
 const METRICS = { tvr: { n: 'TVR', unit: 'TVR (% of universe)' }, share: { n: 'Share', unit: 'Share (% of TV viewers)' }, viewers: { n: 'Viewers', unit: 'Viewers (thousands)' } };
+/* ---------- two languages ----------
+   The app is written in English. In Indonesian mode every text is translated when it enters the page; saved state, ids and the audience model stay English.
+   ID holds whole texts, IDP sentences with changing parts, BELUM collects texts without a translation (bahasa.mjs fails on them). translate="no" marks text that is already in the chosen language. */
+let BHS = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') BHS = 'en'; } catch { } document.documentElement.lang = BHS; // one choice for every demo
+const ID = {
+  // shell
+  'Tayang · TV audience time series': 'Tayang · data penonton TV dari waktu ke waktu', 'TV audience': 'Penonton TV', 'Account and theme': 'Akun dan tema', 'Audience analyst': 'Analis penonton', 'Theme': 'Tema', 'System': 'Sistem', 'Dark': 'Gelap', 'Light': 'Terang', 'Spacing': 'Kerapatan', 'Comfort': 'Lega', 'Compact': 'Rapat', 'Style': 'Gaya', 'Reset view': 'Atur ulang tampilan', 'Something went wrong.': 'Ada yang salah.',
+  'Demo data: fictional stations, programs and numbers.': 'Data demo: stasiun, program, dan angkanya fiktif.', 'Hover the chart, or focus it and use the arrow keys, to read values.': 'Arahkan ke grafik, atau pilih grafiknya lalu pakai tombol panah, untuk membaca angkanya.', 'Click a name to highlight it, its arrow to open the next level.': 'Klik nama untuk menyorotnya, klik panahnya untuk masuk lebih dalam.',
+  // scales and measures
+  'Time scale': 'Skala waktu', 'Measure': 'Ukuran', 'Years': 'Tahun', 'Weeks': 'Minggu', 'Days': 'Hari', 'Hours': 'Jam', 'Minutes': 'Menit', 'TVR': 'TVR', 'Share': 'Share', 'Viewers': 'Penonton', 'TVR (% of universe)': 'TVR (% dari populasi)', 'Share (% of TV viewers)': 'Share (% dari penonton TV)', 'Viewers (thousands)': 'Penonton (ribu)', 'Viewers per minute (thousands): tuned in above, left below': 'Penonton per menit (ribu): datang di atas, pergi di bawah', 'Gain and loss': 'Datang/pergi', 'A program is shown minute by minute': 'Program ditampilkan per menit', 'Programs are compared per airing; open one for minutes': 'Program dibandingkan per tayangan; buka salah satu untuk melihat per menit',
+  'Time range': 'Rentang waktu', 'Range start': 'Awal rentang', 'Range end': 'Akhir rentang', 'Loading chart': 'Memuat grafik', 'Use the arrow keys to read values.': 'Pakai tombol panah untuk membaca angkanya.',
+  // levels
+  'Drill level': 'Tingkat rincian', 'Station': 'Stasiun', 'Category': 'Kategori', 'Program': 'Program', 'Segment': 'Segmen', 'Programs': 'Program', 'TV audience by station': 'Penonton TV per stasiun', 'News': 'Berita', 'Entertainment': 'Hiburan', 'Drama': 'Drama', 'Sport': 'Olahraga',
+  // segments; on a phone only the first word of a long name fits, so first words differ
+  'Headlines': 'Headline', 'Business news': 'Ekonomi dan bisnis', 'Special report': 'Laporan khusus', 'In-depth analysis': 'Analisis mendalam', 'Health and lifestyle': 'Kesehatan dan gaya hidup', 'Opening act': 'Pembukaan', 'Guest interview': 'Wawancara tamu', 'Main game': 'Permainan utama', 'Audience challenge': 'Tantangan penonton', 'Finale': 'Penutup', 'Recap and part 1': 'Ringkasan dan bagian 1', 'Next episode': 'Episode berikutnya', 'Pre-match': 'Pralaga', 'First half': 'Babak 1', 'Second half': 'Babak 2', 'Highlights': 'Cuplikan', 'Results': 'Hasil',
+  'CB = commercial break': 'CB = jeda iklan', 'Commercial break': 'Jeda iklan', 'Tuned in': 'Datang', 'Left': 'Pergi', 'Show competitors in this slot': 'Tampilkan pesaing di jam ini', 'Top competitors': 'Pesaing teratas',
+  // filters
+  'Filters': 'Filter', 'Close filters': 'Tutup filter', 'Clear all': 'Hapus semua filter', 'All': 'Semua', 'None': 'Kosongkan', 'Select all': 'Pilih semua', 'Open a station first.': 'Buka satu stasiun dulu.', 'Open a category first.': 'Buka satu kategori dulu.', 'Pick at least one value to see the numbers.': 'Pilih minimal satu supaya angkanya muncul.',
+  'City': 'Kota', 'Age': 'Usia', 'Gender': 'Jenis kelamin', 'SEC': 'SES', 'Socio-economic class': 'Status sosial ekonomi', 'Education': 'Pendidikan', 'Occupation': 'Pekerjaan', 'Interests': 'Minat', 'Male': 'Laki-laki', 'Female': 'Perempuan', 'A (upper)': 'A (atas)', 'Primary': 'SD', 'Secondary': 'SMP–SMA', 'Diploma or degree': 'Diploma atau sarjana', 'Employee': 'Karyawan', 'Self-employed': 'Wiraswasta', 'Student': 'Pelajar', 'Homemaker': 'Ibu rumah tangga', 'Not working': 'Tidak bekerja', 'News and politics': 'Berita dan politik', 'Music': 'Musik', 'Food and travel': 'Kuliner dan jalan-jalan',
+  // summary
+  'Summary': 'Ringkasan', 'Close summary': 'Tutup ringkasan', 'end of program': 'akhir program', 'highlighted': 'disorot', 'leader': 'tertinggi', 'all 5 cities': 'kelima kota',
+};
+const BLN = { Jan: 'Jan', Feb: 'Feb', Mar: 'Mar', Apr: 'Apr', May: 'Mei', Jun: 'Jun', Jul: 'Jul', Aug: 'Agu', Sept: 'Sep', Sep: 'Sep', Oct: 'Okt', Nov: 'Nov', Dec: 'Des' };
+const angka = s => s.replace(/[.,](?=\d)/g, c => c === '.' ? ',' : '.'), kecil = t => /^[A-Z]{2}/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+/* K: translation of a part, or give up on this pattern */
+const BATAL = {}, K = s => { const x = /^[\d.,]+$/.test(s) ? s : coba(s); /* pola has converted bare numbers already */ if (x == null) throw BATAL; return x; }, kl = s => kecil(K(s));
+/* names that stay as they are */
+const NM = new Set(['Tayang', 'Time Blocking', 'Mebius', 'Rani Prameswari', 'Rani', 'RP', 'CB', 'D–E', ...STATIONS.map(s => s.n), ...Object.values(PROGRAMS).flat().map(p => p[0]), ...CITIES.map(c => c[1])]);
+const NAMA = s => NM.has(s) || /^[A-Z]$/.test(s);
+/* numbers caught by N arrive with Indonesian separators */
+const N = '([\\d.,]+)', pola = (r, f) => [new RegExp(`^${r}$`), (_, ...a) => f(...a.slice(0, -2).map(x => /^[\d.,]+$/.test(x || '') ? angka(x) : x))];
+/* a moment inside a sentence, and a value with its measure */
+const saat = s => /:/.test(s) ? 'pukul ' + s : /^\d{4}$/.test(s) ? 'tahun ' + s : /^Week/.test(s) ? kl(s) : 'tanggal ' + K(s), ukur = (v, m) => m === 'Viewers' ? `${K(v)} penonton` : `${m === 'Share' ? 'share' : m} ${K(v)}`;
+const IDP = [
+  pola('Week (\\d+)', v => `Minggu ${v}`), pola('(\\d+) ([A-Z][a-z]{2,3})', (d, m) => BLN[m] ? `${d} ${BLN[m]}` : gagal()), pola('(.+) – (.+)', (a, b) => `${K(a)} – ${K(b)}`), pola(`([+−]?)${N} M`, (t, v) => `${t}${v} jt`), pola(`([+−]?)${N} k`, (t, v) => `${t}${v} rb`), pola('· (.+)', t => `· ${K(t)}`), pola('(.+) (\\d\\d:00–\\d\\d:00)', (p, j) => `${K(p)} ${j}`),
+  // range, filters, levels
+  pola('(\\d+) of (\\d+) (weeks|days)', (a, b, g) => `${a} dari ${b} ${kl(g)}`), pola('Latest (\\d+)', v => `${v} terakhir`), pola('All (\\d+)', v => `Semua ${v}`), pola('Filters \\((\\d+)\\)', v => `Filter (${v})`), pola('No audience selected for (.+)', d => `Belum ada ${kl(d)} yang dipilih`), pola('by (years|weeks|days|hours|minutes)', g => `per ${kl(g)}`),
+  pola('Open (.+)', n => `Buka ${K(n)}`), pola('Highlight (.+)', n => `Sorot ${K(n)}`), pola('Back to (\\w+) level', l => `Kembali ke ${kl(l)}`), pola('Pick a (\\w+) first, then (\\w+) opens', (a, b) => `Pilih satu ${kl(a)} dulu, lalu ${kl(b)} bisa dibuka`), pola('(.+) by category', n => `${K(n)} per kategori`), pola('(.+) programs on (.+)', (c, n) => `Program ${kl(c)} di ${K(n)}`),
+  // summary
+  pola('([▲▼]) (up|down) (.+)', (t, a, v) => `${t} ${a === 'up' ? 'naik' : 'turun'} ${K(v)}`), pola('since (.+)', s => `sejak ${saat(s)}`),
+  pola('Peak at (.+?): (.+) viewers, during (.+)', (t, v, s) => `Puncaknya ${saat(t)}: ${K(v)} penonton, saat ${s === 'a break' ? 'jeda iklan' : K(s)}`), pola('Biggest drop at (.+?): (.+) left( during a commercial break)?', (t, v, c) => `Penurunan terbesar ${saat(t)}: ${K(v)} penonton pergi${c ? ' saat jeda iklan' : ''}`), pola('(.+) kept its audience best \\((.+)\\); (.+) kept it least \\((.+)\\)', (a, x, b, y) => `Penonton paling bertahan di ${K(a)} (${x}) dan paling kurang bertahan di ${K(b)} (${y})`), pola('Strongest competitor in this slot: (.+), (\\S+(?: [Mk])?) (\\w+) at (.+)', (n, v, m, t) => `Pesaing terkuat di jam ini: ${K(n)}, ${ukur(v, m)} ${saat(t)}`),
+  pola('(.+) leads at (.+) with (\\S+(?: [Mk])?) (\\w+), ahead of (.+) \\((.+)\\)', (n, t, v, m, o, w) => `${K(n)} memimpin pada ${saat(t)} dengan ${ukur(v, m)}, di atas ${K(o)} (${K(w)})`), pola('(.+) grew the most since (.+) \\((.+)\\); (.+) (fell the most|grew the least) \\((.+)\\)', (a, t, x, b, f, y) => `${K(a)} paling banyak naik sejak ${saat(t)} (${K(x)}); ${K(b)} ${f[0] === 'f' ? 'paling banyak turun' : 'paling sedikit naik'} (${K(y)})`), pola('(.+) ranks (\\d+) of (\\d+) at (.+)', (n, a, b, t) => `${K(n)} di urutan ${a} dari ${b} pada ${saat(t)}`),
+  pola('Audience: (.+); about (\\S+) (million|thousand) people', (l, v, j) => `Penonton: ${l.split('; ').map(K).join('; ')}; sekitar ${v} ${j[0] === 'm' ? 'juta' : 'ribu'} orang`), pola('Part (\\d)', v => `Bagian ${v}`),
+];
+function gagal() { throw BATAL; }
+/* split into known parts, longest part first */
+const rangkai = (s, pisah, sambung) => { const P = s.split(pisah), R = []; if (P.length < 2) return null; for (let i = 0; i < P.length;) { let j = P.length, x = null; for (; j > i; j--) { if (j - i === P.length) continue; if ((x = coba(P.slice(i, j).join(sambung))) != null) break; } if (x == null) return null; R.push(x); i = j; } return R.join(sambung); };
+const coba = s => {
+  if (!s) return null; if (Object.hasOwn(ID, s)) return ID[s]; if (NAMA(s)) return s;
+  for (const [r, f] of IDP) if (r.test(s)) try { return s.replace(r, f); } catch (e) { if (e !== BATAL) throw e; }
+  if (!/[a-z]/i.test(s)) return angka(s);
+  const B = s[0].toUpperCase() + s.slice(1); if (B !== s && Object.hasOwn(ID, B)) return kecil(ID[B]);
+  if (s.at(-1) === '.') { const x = coba(s.slice(0, -1)); if (x != null) return x + '.'; }
+  const k = rangkai(s, /(?<=[.?!]) +/, ' ') ?? rangkai(s, / · /, ' · ') ?? rangkai(s, /, /, ', '); if (k != null) return k;
+  const t = s.indexOf(': '), a = t > 0 && coba(s.slice(0, t)), b = a && coba(s.slice(t + 2)); return b ? `${a}: ${b}` : null;
+};
+const BELUM = new Set(), INGAT = new Map(), T = s => { if (!INGAT.has(s)) { const x = coba(s); if (x == null) BELUM.add(s); if (INGAT.size > 9000) INGAT.clear(); INGAT.set(s, x ?? s); } return INGAT.get(s); };
+const tx = s => BHS === 'id' && s ? T(s) : s;
+const idTeks = s => { const t = s.trim(); return t ? s.replace(t, () => T(t)) : s; }, LEWAT = '.bhs,#backhome,script,style,[translate=no]';
+const idSimpul = n => {
+  if (n.nodeType === 3) { if (!n.parentNode?.closest(LEWAT)) { const v = idTeks(n.data); if (v !== n.data) n.data = v; } return; }
+  if (n.nodeType !== 1 || n.closest(LEWAT)) return;
+  for (const a of ['aria-label', 'aria-valuetext', 'title']) if (n.hasAttribute(a)) n.setAttribute(a, idTeks(n.getAttribute(a)));
+  n.childNodes.forEach(idSimpul);
+};
+const idOlah = L => { if (BHS === 'id') L.forEach(x => x.addedNodes.forEach(n => { if (n.isConnected) idSimpul(n); })); }, idMata = new MutationObserver(idOlah);
+idMata.observe(document.documentElement, { childList: true, subtree: true });
+const idKini = () => idOlah(idMata.takeRecords()); // translate now, before the page measures or copies its texts
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -457,7 +527,7 @@ const chart = () => {
   const box = $('#chart'); if (!box) return;
   const W = Math.max(300, box.clientWidth || 900), mob = W < 560, H = Math.max(300, box.clientHeight || 430), lv = level(), seg = lv === 3, gl = seg && S.gl;
   const tags = lv < 2 || (seg && S.compet && !gl), focus = focusId(), where = pathText();
-  const m = { l: mob ? 42 : 58, r: tags ? Math.max(...D.series.map(x => x.n.length)) * 7.4 + (mob ? 20 : seg ? 32 : 56) : 14, t: where && mob ? 44 : 28, b: 28 }, pw = W - m.l - m.r, ph = H - m.t - m.b, n = D.xs.length;
+  const m = { l: mob ? 42 : 58, r: tags ? Math.max(...D.series.map(x => tx(x.n).length)) * 7.4 + (mob ? 20 : seg ? 32 : 56) : 14, t: where && mob ? 44 : 28, b: 28 }, pw = W - m.l - m.r, ph = H - m.t - m.b, n = D.xs.length;
   const X = i => m.l + (n === 1 ? pw / 2 : i / (n - 1) * pw);
   let Y, yticks, yl;
   if (gl) { const mx = nice(Math.max(...D.gl.map(x => Math.max(x.gain, x.loss))) * 1.25); Y = v => m.t + ph / 2 - v / mx * ph / 2; yticks = [-mx, -mx / 2, 0, mx / 2, mx]; yl = 'Viewers per minute (thousands): tuned in above, left below'; }
@@ -473,12 +543,13 @@ const chart = () => {
     s += D.bands.map(([a, b]) => { const mid = (a + b - 1) / 2, y = cy(Math.round(mid)); return `<g class="cb"><rect x="${X(a) - cw / 2}" y="${m.t}" width="${(b - a) * cw}" height="${ph}"/><rect class="chip-cb" x="${X(mid) - 13}" y="${y}" width="26" height="24" rx="5"/><text x="${X(mid)}" y="${y + 16.5}" text-anchor="middle">CB</text></g>`; }).join('');
     // Segment names sit just above the line; a tag that would touch an earlier one moves up.
     const put = [], h = mob ? 22 : 42;
-    over = D.segs.map(([st, len, full]) => {
+    over = D.segs.map(([st, len, nm]) => {
+      const full = tx(nm);
       const name = mob && full.length > 10 ? full.split(' ')[0] : full;
       const w = Math.max(name.length, 7) * 7 + 18, x = Math.max(m.l, Math.min(mob ? X(st + len / 2) - w / 2 : X(st) + 4, m.l + pw - w)), at = own.filter((_, i) => X(i) >= x - 4 && X(i) <= x + w + 4);
       let y = gl ? m.t + 4 : Math.min(...at) - h - 8;
       for (const q of put.slice().sort((a, b) => gl ? a.y - b.y : b.y - a.y)) if (x < q.x + q.w + 4 && q.x < x + w + 4 && Math.abs(y - q.y) < h + 4) y = gl ? q.y + h + 4 : q.y - h - 4;
-      put.push({ x, y, w }); return `<div class="seg" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w}px;height:${h}px">${mob ? '' : '<span class="muted">Segment</span>'}<b>${esc(name)}</b></div>`;
+      put.push({ x, y, w }); return `<div class="seg" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w}px;height:${h}px">${mob ? '' : '<span class="muted">Segment</span>'}<b translate="no">${esc(name)}</b></div>`;
     }).join('');
   }
   if (gl) {
@@ -518,7 +589,7 @@ const showHover = i => {
     body = `<div class="strong">${esc(D.xs[i])} · ${esc(sg ? sg[2] : 'Commercial break')}</div>${row('var(--gain)', 'Tuned in', grp(g.gain) + ' k')}${row('var(--loss)', 'Left', grp(g.loss) + ' k')}${row('transparent', 'Viewers', fmt(p.viewers, 'viewers'))}${row('transparent', 'TVR', fmt(p.tvr, 'tvr'))}${row('transparent', 'Share', fmt(p.share, 'share'))}`
       + (S.compet && !gl ? '<div class="muted" style="margin-top:4px">Top competitors</div>' + D.series.slice(1).sort((a, b) => b.pts[i][S.metric] - a.pts[i][S.metric]).slice(0, 3).map(se => row(se.c, se.n, fmt(se.pts[i][S.metric]))).join('') : '');
   } else body = `<div class="strong">${esc(D.xs[i])}</div>` + D.series.slice().sort((a, b) => b.pts[i][S.metric] - a.pts[i][S.metric]).map(se => row(se.c, se.n, fmt(se.pts[i][S.metric]), focus && se.id !== focus)).join('');
-  tip.innerHTML = body; tip.hidden = false;
+  tip.innerHTML = body; tip.hidden = false; idKini();
   const bw = $('#chart').clientWidth || W, sx = bw / W, x = X(i) * sx, tw = tip.offsetWidth || 200;
   tip.style.left = (x + 14 + tw > bw - 4 ? Math.max(4, x - tw - 14) : x + 14) + 'px'; tip.style.top = (m.t * sx + 4) + 'px';
 };
@@ -585,8 +656,9 @@ const crumbs = () => {
     + (k === lv ? `<button aria-pressed="true" aria-current="step">${l}</button>` : k < lv ? `<button data-up="${k}" title="Back to ${l.toLowerCase()} level">${l}</button>`
       : k === lv + 1 && nx ? `<button data-drill="${nx}">${l}</button>` : `<button aria-disabled="true" title="Pick a ${kind[k === lv + 1 ? lv : k - 1]} first, then ${l.toLowerCase()} opens.">${l}</button>`)).join('')}</nav>`;
 };
-let tT; const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tT); tT = setTimeout(() => { t.hidden = true; }, 3500); };
+let tT; const toast = m => { const t = $('#toast'); t.translate = false; t.textContent = m; t.hidden = false; clearTimeout(tT); tT = setTimeout(() => { t.hidden = true; }, 3500); };
 const shell = () => { $('#top').innerHTML = `<div class="logo"><b></b>Tayang <small>TV audience</small></div><span class="sp"></span>
+  <div class="sg bhs" role="group" aria-label="Bahasa / Language">${['en', 'id'].map(b => `<button type="button" data-bhs="${b}" lang="${b}" aria-label="${b === 'en' ? 'English' : 'Bahasa Indonesia'}" aria-pressed="${BHS === b}">${b.toUpperCase()}</button>`).join('')}</div>
   <div class="ddw"><button class="dd" data-pop="me" aria-haspopup="true" aria-expanded="${pop === 'me'}" aria-label="Account and theme"><span class="av" style="--c:#8a3f00">RP</span><span class="dsk">Rani</span> ${CHEV}</button>${pop === 'me' ? `<div class="pop" role="menu"><div style="padding:8px 12px"><div class="strong">${USER.n}</div><div class="s muted">${USER.role}</div></div><div class="over" style="padding:6px 12px">Theme</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${l}</button>`).join('')}${matchMedia('(pointer: fine)').matches && innerWidth > 800 ? `<div class="over" style="padding:6px 12px">Spacing</div>${[['comfort', 'Comfort'], ['compact', 'Compact']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${wantCompact() === (k === 'compact')}" data-dens="${k}">${l}</button>`).join('')}` : ''}<div class="over" style="padding:6px 12px">Style</div>${[['tb', 'Time Blocking'], ['mb', 'Mebius']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${(S.style || 'tb') === k}" data-style="${k}">${l}</button>`).join('')}<button role="menuitem" data-act="reset">Reset view</button></div>` : ''}</div>`; };
 // Compact is the default with a mouse; a touch screen starts on Comfort until the user picks Compact
 const wantCompact = () => S.dens ? S.dens === 'compact' : !matchMedia('(any-pointer: coarse)').matches;
@@ -609,7 +681,7 @@ const render = () => {
       ${D ? `<button class="btn q sm sumt" data-act="sum" aria-expanded="${sumOpen}">Summary ${PANEL('M9 8l-4 4 4 4M5 12h10')}</button>` : ''}</div>
     <div class="lay ${lv > 1 ? 'wp' : ''}">${filterPanel()}<section class="stage">${body}</section>${lv > 1 ? progList() : ''}${D && sumOpen ? summary() : ''}</div>
     <p class="demo">Demo data: fictional stations, programs and numbers. Hover the chart, or focus it and use the arrow keys, to read values.${lv < 2 ? ' Click a name to highlight it, its arrow to open the next level.' : ''}</p>`;
-  slide = false;
+  slide = false; idKini();
   if (D) { if (ready) chart(); else requestAnimationFrame(() => { ready = true; chart(); }); }
   save();
 };
@@ -621,7 +693,8 @@ const safe = () => {
   SCR.forEach((q, i) => { const e = $(q); if (e && sc[i][0] != null) { e.scrollLeft = sc[i][0]; e.scrollTop = sc[i][1]; } });
   if (at) $(at)?.focus({ preventScroll: true });
 };
-const draw = () => { try { render(); } catch (e) { $('#view').innerHTML = `<div class="note d">Something went wrong: ${esc(e.message)} <button class="link" data-act="reset">Reset view</button></div>`; console.error(e); } };
+const draw = () => { try { render(); } catch (e) { $('#view').innerHTML = `<div class="note d">Something went wrong. <small translate="no">${esc(e.message)}</small> <button class="link" data-act="reset">Reset view</button></div>`; console.error(e); } };
+const TITLE = document.title, setLang = b => { BHS = b === 'en' ? 'en' : 'id'; document.documentElement.lang = BHS; document.title = TITLE; pop = null; $('#toast').hidden = true; safe(); };
 
 /* ---------- events ---------- */
 const showSum = v => { sumOpen = slide = v; safe(); $(`[data-act="${v ? 'sumx' : 'sum'}"]`)?.focus(); };
@@ -631,6 +704,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   if (b.getAttribute('aria-disabled') === 'true') return toast(b.title);
   if (d.pop) { pop = pop === d.pop ? null : d.pop; return safe(); }
+  if (d.bhs) { try { localStorage.setItem('tb-lang', d.bhs); } catch (e) { } setLang(d.bhs); return $(`[data-bhs=${d.bhs}]`).focus(); }
   if (d.theme != null) { S.theme = d.theme; pop = null; return safe(); }
   if (d.dens) { S.dens = d.dens; pop = null; return safe(); }
   if (d.style) { S.style = d.style; pop = null; return safe(); }
@@ -671,10 +745,11 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('toggle', e => { const k = e.target.dataset?.k; if (k) e.target.open ? openF.add(k) : openF.delete(k); }, true);
 document.addEventListener('focusout', e => { if (e.target.id === 'svg') showHover(null); });
+addEventListener('storage', e => { if (e.key === 'tb-lang') setLang(e.newValue); }); // chosen in another tab or frame
 let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { applyTheme(); if (D) chart(); }, 120); });
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) { }
-safe();
+document.title = TITLE; safe(); // set again so the translator sees it
 }
 
 </script>

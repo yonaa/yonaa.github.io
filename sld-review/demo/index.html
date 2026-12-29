@@ -253,6 +253,10 @@ dialog{width:min(560px,calc(100vw - 20px))}
 .tree .fl:has(~ .fl.on):not(:has(~ .fd ~ .fl.on))::after{background:var(--accent-g)}.tree .fl.on::before{border-color:var(--accent-g);z-index:1}
 /* larger click and touch area, same look */
 .lk,.link,.ln{position:relative}.lk::after,.link::after,.ln::after{content:"";position:absolute;inset:-4px}@media(pointer:coarse){.lk::after,.link::after,.ln::after{inset:-10px -4px}}
+/* language switch; the bar gives up its spare words first */
+#top .bhs{padding:2px}.bhs button{min-width:40px;padding:0 8px}@media(max-width:480px){.bhs button{min-width:36px;padding:0 6px}}@media(max-width:1100px){#top .dsk{display:none!important}}
+@media(max-width:1000px){#top .logo{order:-3}#top .bhs,#top .bhs~.ddw{order:-2}#top .bhs{margin-left:auto}#top .bhs~.ddw{margin-left:0}}
+@media(min-width:701px) and (max-width:1000px){#top>.sp{order:-1;flex:0 0 100%;margin-bottom:-10px}} /* tools start on their own line */
 /* Libre Franklin (SIL OFL 1.1), Latin subset, embedded so exported HTML works offline */
 @font-face {
   font-family: 'Libre Franklin';
@@ -392,6 +396,92 @@ DRAWINGS.forEach((d, i) => {
   if (share === 1) d.sy.filter(s => !d.det.some(x => x.truth === s.id)).forEach(s => d.det.push({ id: d.id + '-m' + s.id.split('-')[1], c: s.c, conf: null, box: [s.cx - s.w / 2 - 3, s.cy - s.h / 2 - 3, s.cx + s.w / 2 + 3, s.cy + s.h / 2 + 3].map(Math.round), st: 'added', by, at: `2026-12-${String(12 + i).padStart(2, '0')}` }));
   d.det.forEach(x => { delete x.truth; delete x.ok; delete x.true; delete x.dup; delete x.text; }); // the app only sees what a reviewer sees
 });
+/* ---------- two languages ----------
+   The app is written in English. In Indonesian mode every text is translated when it enters the page; saved state, ids, symbol codes and the review logic stay English.
+   ID holds whole texts, IDP sentences with changing parts, BELUM collects texts without a translation (bahasa.mjs fails on them). Names typed or uploaded by a person sit in translate="no". */
+let BHS = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') BHS = 'en'; } catch { } document.documentElement.lang = BHS; // one choice for every demo
+const ID = {
+  // shell
+  'SLD Review · symbol detection on single-line diagrams': 'SLD Review · pemeriksaan simbol di diagram satu garis', 'Import': 'Impor', 'Export': 'Ekspor', 'Main': 'Utama', 'Analyzer': 'Analisis', 'Symbols': 'Simbol', 'Drawings': 'Gambar', 'Model': 'Model', 'Reviewer and theme': 'Pemeriksa dan tema', 'Reviewing as': 'Memeriksa sebagai', 'Theme': 'Tema', 'System': 'Sistem', 'Dark': 'Gelap', 'Light': 'Terang', 'Demo': 'Demo', 'Reset demo data': 'Kembalikan data demo', 'Undo stays available for 6 seconds': 'Bisa diurungkan selama 6 detik', 'Undo': 'Urungkan', 'Close': 'Tutup', 'Something went wrong.': 'Ada yang salah.',
+  'Protection engineer': 'Insinyur proteksi', 'Drafting lead': 'Kepala juru gambar', 'Asset data analyst': 'Analis data aset',
+  'Demo data. Lintas Daya Grid, its substations, feeders, people and detections are fictional. Drawings are generated, not real plant.': 'Data demo. Lintas Daya Grid, gardu, penyulang, orang, dan temuannya fiktif. Gambarnya dibuat otomatis, bukan instalasi sungguhan.', 'Demo data. The company, substations and detections are fictional.': 'Data demo. Perusahaan, gardu, dan temuannya fiktif.',
+  // status
+  'To review': 'Perlu diperiksa', 'Correct': 'Benar', 'Class fixed': 'Jenis diperbaiki', 'Fixed': 'Diperbaiki', 'Not a symbol': 'Bukan simbol', 'Added by reviewer': 'Ditambah pemeriksa', 'Added': 'Ditambahkan', 'All': 'Semua', 'No detections': 'Belum ada temuan', 'Reviewed': 'Sudah diperiksa', 'Not reviewed': 'Belum diperiksa', 'In review': 'Sedang diperiksa',
+  // symbol classes
+  'Line entry': 'Saluran masuk', 'Overhead or cable line coming into the substation.': 'Saluran udara atau kabel yang masuk ke gardu.',
+  'Surge arrester': 'Arester surja', 'Sends lightning and switching surges to earth.': 'Mengalirkan surja petir dan surja hubung ke tanah.',
+  'Earthing switch': 'Pemisah tanah', 'Connects a dead circuit to earth so people can work on it.': 'Menghubungkan rangkaian yang sudah padam ke tanah supaya aman dikerjakan.',
+  'Disconnector': 'Pemisah (PMS)', 'Opens a visible gap; only operated with no current flowing.': 'Membuka celah yang terlihat; hanya dioperasikan saat tidak ada arus.',
+  'Circuit breaker': 'Pemutus tenaga (PMT)', 'Breaks load and fault current.': 'Memutus arus beban dan arus gangguan.',
+  'GIS switchgear bay': 'Bay GIS', 'gis switchgear bay': 'bay GIS', 'Gas-insulated bay: breaker, disconnectors and CT in one enclosure.': 'Bay berisolasi gas: PMT, PMS, dan CT dalam satu selungkup.',
+  'Current transformer': 'Trafo arus (CT)', 'Scales line current down for meters and relays.': 'Menurunkan arus saluran untuk meter dan relai.',
+  'Voltage transformer': 'Trafo tegangan (VT)', 'Scales busbar voltage down for meters and relays.': 'Menurunkan tegangan busbar untuk meter dan relai.',
+  'Capacitor voltage transformer': 'Trafo tegangan kapasitif (CVT)', 'Voltage transformer with a capacitor divider, used on high-voltage lines.': 'Trafo tegangan dengan pembagi kapasitor, dipakai di saluran tegangan tinggi.',
+  'Power transformer': 'Trafo tenaga', 'Steps voltage down from the high-voltage to the medium-voltage busbar.': 'Menurunkan tegangan dari busbar tegangan tinggi ke busbar tegangan menengah.',
+  'Protection relay': 'Relai proteksi', 'Trips the breaker when it sees a fault.': 'Memerintahkan PMT membuka saat ada gangguan.',
+  'Busbar': 'Busbar', 'Common bar that bays connect to.': 'Rel bersama tempat semua bay tersambung.',
+  'Outgoing feeder': 'Penyulang', 'Medium-voltage feeder leaving the substation.': 'Saluran tegangan menengah yang keluar dari gardu.',
+  // drawings
+  'Single-line diagrams read by the symbol detector. Open one to check what it found.': 'Diagram satu garis yang sudah dibaca pendeteksi simbol. Buka salah satu untuk memeriksa temuannya.', 'Detections to review': 'Temuan yang perlu diperiksa', 'Model right so far': 'Tebakan model yang benar', 'see the analyzer': 'lihat analisis', 'Search drawings': 'Cari gambar', 'Substation or sheet': 'Gardu atau nomor lembar', 'Drawing': 'Gambar', 'Sheet': 'Lembar', 'Voltage': 'Tegangan', 'Found': 'Temuan', 'Status': 'Status', 'Detector ran': 'Dibaca AI', 'Uploaded, label by hand': 'Diunggah, tandai sendiri', 'No drawings match.': 'Tidak ada gambar yang cocok.', 'Clear filters': 'Hapus saringan', 'Drawing not found.': 'Gambar tidak ditemukan.', 'Back to drawings': 'Kembali ke daftar gambar',
+  // workspace
+  'Imported': 'Diimpor', 'Drawing files': 'Berkas gambar', 'Search files': 'Cari berkas', 'Search': 'Cari', 'Hide files': 'Sembunyikan berkas', 'Show files': 'Tampilkan berkas', 'Files': 'Berkas', 'No files match.': 'Tidak ada berkas yang cocok.', 'Class': 'Jenis', 'Confidence': 'Keyakinan', 'added by hand': 'ditambah manual', 'BBox': 'Kotak', 'Size': 'Ukuran', 'Replace': 'Ganti', 'Correct (A)': 'Benar (A)', 'Not a symbol (R)': 'Bukan simbol (R)', 'Back to review': 'Periksa lagi', 'Remove': 'Hapus',
+  'Previous drawing': 'Gambar sebelumnya', 'Next drawing': 'Gambar berikutnya', 'Zoom': 'Perbesaran', 'Zoom out': 'Perkecil', 'Zoom in': 'Perbesar', 'Fit': 'Pas', 'Click the missed symbol…': 'Klik simbol yang terlewat…', '+ Add missed symbol': '+ Tambah simbol terlewat', 'Detections': 'Temuan', 'Back': 'Kembali', 'All classes': 'Semua jenis', '· confidence ≥': '· keyakinan ≥', 'Confidence threshold': 'Ambang keyakinan', 'Keys:': 'Tombol:', 'next and previous,': 'berikutnya dan sebelumnya,', 'correct,': 'benar,', 'not a symbol,': 'bukan simbol,', 'replace.': 'ganti.',
+  'Nothing left to review here.': 'Semua sudah diperiksa di sini.', 'No detections match.': 'Tidak ada temuan yang cocok.', 'Check the drawing for symbols the detector missed, then export.': 'Cek lagi apakah ada simbol yang terlewat, lalu ekspor.', 'Show all': 'Tampilkan semua',
+  // analyzer
+  'Detections right': 'Temuan benar', 'correct class, real symbol': 'jenisnya tepat, simbolnya ada', 'Wrong class': 'Salah jenis', 'fixed by a reviewer': 'diperbaiki pemeriksa', 'mostly text and doubles': 'kebanyakan teks dan kotak ganda', 'Missed': 'Terlewat', 'By symbol class': 'Per jenis simbol', 'Results': 'Hasil', 'Precision': 'Presisi', 'Recall': 'Recall',
+  'Precision: of the boxes the model drew for a class, how many were right. Recall: of the real symbols of that class, how many it found with the right class.': 'Presisi: dari kotak yang dibuat model untuk satu jenis, berapa yang benar. Recall: dari simbol jenis itu yang memang ada, berapa yang ditemukan dengan jenis yang tepat.',
+  'Confidence of right and wrong detections': 'Keyakinan pada temuan benar dan salah', 'Detections by confidence band': 'Jumlah temuan per rentang keyakinan', 'wrong or not a symbol': 'salah jenis atau bukan simbol', 'Suggested threshold': 'Saran ambang', 'Most common mix-ups': 'Yang paling sering tertukar', 'read instead of': 'terbaca, seharusnya', 'No class fixes yet.': 'Belum ada jenis yang diperbaiki.', 'Checked by': 'Diperiksa oleh',
+  // symbol library, export, messages
+  'Symbol library': 'Pustaka simbol', 'on the drawings': 'di semua gambar', 'Every detection is reviewed.': 'Semua temuan sudah diperiksa.', 'Symbol list as CSV': 'Daftar simbol (CSV)', 'For the asset register or a spreadsheet': 'Untuk daftar aset atau spreadsheet', 'Symbol list as JSON': 'Daftar simbol (JSON)', 'For re-training or another system': 'Untuk melatih ulang model atau sistem lain', 'Drawing with boxes (SVG)': 'Gambar dengan kotak (SVG)', 'To share or print': 'Untuk dibagikan atau dicetak', 'Copy': 'Salin', 'Download': 'Unduh',
+  'Copied.': 'Tersalin.', 'Copying is blocked here. Use Download.': 'Tidak bisa menyalin di sini. Pakai Unduh.', 'Download started. If nothing happens here, use Copy.': 'Unduhan dimulai. Kalau tidak terjadi apa-apa, pakai Salin.', 'Box added. Pick its class.': 'Kotak ditambahkan. Pilih jenisnya.', 'Box removed.': 'Kotak dihapus.', 'Demo data reset.': 'Data demo sudah dikembalikan.', 'That file is over 8 MB. Use a smaller image.': 'Ukuran berkasnya lebih dari 8 MB. Pakai gambar yang lebih kecil.', 'Drawing loaded. The detector does not run in this demo: add symbols by hand.': 'Gambar sudah dimuat. Pendeteksi tidak berjalan di demo ini, jadi tambahkan simbolnya sendiri.', 'That file could not be read as an image.': 'Berkas itu tidak bisa dibaca sebagai gambar.',
+  // columns of the CSV file
+  'class': 'jenis', 'code': 'kode', 'status': 'status', 'confidence': 'keyakinan', 'reviewed_by': 'diperiksa_oleh',
+};
+const BLN = { Jan: 'Jan', Feb: 'Feb', Mar: 'Mar', Apr: 'Apr', May: 'Mei', Jun: 'Jun', Jul: 'Jul', Aug: 'Agu', Sept: 'Sep', Sep: 'Sep', Oct: 'Okt', Nov: 'Nov', Dec: 'Des' };
+const angka = s => s.replace(/[.,](?=\d)/g, c => c === '.' ? ',' : '.'), kecil = t => /^[A-Z]{2}/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+/* K: translation of a part, or give up on this pattern */
+const BATAL = {}, K = s => { const x = coba(s); if (x == null) throw BATAL; return x; }, kl = s => kecil(K(s));
+/* names, codes and electrical ratings that stay as they are */
+const NM = new Set([ORG.n, 'SLD Review', ...REVIEWERS.flatMap(r => [r.n, r.n.split(' ')[0]]), ...SUBS.map(s => s[1]), ...FEEDERS, 'Kerapatan', 'Lega', 'Rapat']);
+const NAMA = s => NM.has(s) || /^([A-Z]|[A-Z]{2,3}|[A-Z]\d{5}|LDG-SLD-\d+|(\d+\/)?\d+ kV|TR\d \d+ MVA|sld-detect [\d.]+|[xy][12]|id)$/.test(s);
+/* numbers caught by N arrive with Indonesian separators; asli: every part as it was written */
+const N = '([\\d.,]+)', asli = (r, f) => [new RegExp(`^${r}$`), (_, ...a) => f(...a.slice(0, -2))], pola = (r, f) => asli(r, (...a) => f(...a.map(x => /^[\d.,]+$/.test(x || '') ? angka(x) : x)));
+const IDP = [
+  pola('(\\d+) ([A-Z][a-z]{2,3}) (\\d{4})', (d, m, y) => BLN[m] ? `${d} ${BLN[m]} ${y}` : gagal()), pola('· (.+)', t => `· ${K(t)}`), pola(`([A-Z]{2,3}) ${N}`, (c, v) => `${c} ${v}`), pola('([A-Z]{2,3}) \\+', c => `${c} +`), pola('(\\d+) x (\\d+)', (a, b) => `${a} x ${b}`), pola('rev ([A-Z—])', r => `rev ${r}`),
+  // on the drawing; a file name inside stays as it is
+  pola('To (\\w+) (\\d+) kV', (n, v) => `Ke ${n} ${v} kV`), pola('(\\d+) kV busbar', v => `Busbar ${v} kV`), pola('(\\S+) rev ([A-Z]) · (.+) · demo drawing', (s, r, n) => `${s} rev ${r} · ${n} · gambar demo`), asli('Single-line diagram (.+) with (\\d+) detection boxes', (n, v) => `Diagram satu garis ${n} dengan ${v} kotak temuan`), asli('(.+) · (No detections|Reviewed|Not reviewed|In review · \\d+ left)', (n, s) => `${n} · ${K(s)}`), pola('(\\d+) left', v => `sisa ${v}`), pola('Upload (\\d+)', v => `Unggahan ${v}`), pola('Upload (\\d+) rev —', v => `Unggahan ${v} rev —`), pola('(\\S+) rev ([A-Z])', (s, r) => `${s} rev ${r}`),
+  // drawings and workspace
+  pola('(\\d+) reviewed', v => `${v} sudah diperiksa`), pola(`at confidence ${N} and up`, v => `dengan keyakinan ${v} ke atas`), pola('of (\\d+) reviewed detections', v => `dari ${v} temuan yang diperiksa`), pola('(\\d+) kV substations', v => `Gardu ${v} kV`), pola('Detection (\\d+)', v => `Temuan ${v}`), pola('was (.+)', c => `tadinya ${kl(c)}`), pola('(\\d+) below threshold', v => `${v} di bawah ambang`), pola(`✓ Mark (\\d+) from ${N} up as correct`, (n, v) => `✓ Tandai ${n} temuan ≥ ${v} benar`),
+  // analyzer
+  asli('How well (.+) did, judged by the (\\d+) detections reviewers have checked so far', (m, n) => `Seberapa tepat ${m}, dinilai dari ${n} temuan yang sudah diperiksa`), pola('(\\d+) (correct|wrong class|not a symbol|missed)', (n, s) => `${n} ${K(s)}`), pola(': hides (\\d+) wrong detections and loses (\\d+) correct ones', (a, b) => `: menyembunyikan ${a} temuan salah, tetapi ${b} temuan benar ikut hilang`), pola(`Use ${N}`, v => `Pakai ${v}`),
+  // symbols, export, messages
+  pola('The (\\d+) classes the detector knows, with the part code each maps to in the equipment register', n => `${n} jenis simbol yang dikenal pendeteksi, lengkap dengan kodenya di daftar peralatan`), pola('Show on (GI .+)', n => `Lihat di ${n}`), pola('(\\d+) detections? (?:is|are) still to review and not in the symbol lists yet', n => `${n} temuan belum diperiksa, jadi belum masuk daftar simbol`), pola('(\\d+) reviewed symbols?, without the ones marked not a symbol', n => `${n} simbol sudah diperiksa, tidak termasuk yang ditandai bukan simbol`), pola('Boxes are in drawing units', () => 'Posisi kotak memakai satuan gambar'), pola('(\\d+) detections marked correct', n => `${n} temuan ditandai benar`), pola(`Threshold set to ${N}`, v => `Ambang diubah ke ${v}`),
+];
+function gagal() { throw BATAL; }
+/* split into known parts, longest part first */
+const rangkai = (s, pisah, sambung) => { const P = s.split(pisah), R = []; if (P.length < 2) return null; for (let i = 0; i < P.length;) { let j = P.length, x = null; for (; j > i; j--) { if (j - i === P.length) continue; if ((x = coba(P.slice(i, j).join(sambung))) != null) break; } if (x == null) return null; R.push(x); i = j; } return R.join(sambung); };
+const coba = s => {
+  if (!s) return null; if (Object.hasOwn(ID, s)) return ID[s]; if (NAMA(s)) return s;
+  for (const [r, f] of IDP) if (r.test(s)) try { return s.replace(r, f); } catch (e) { if (e !== BATAL) throw e; }
+  if (!/[a-z]/i.test(s)) return angka(s);
+  const B = s[0].toUpperCase() + s.slice(1); if (B !== s && Object.hasOwn(ID, B)) return kecil(ID[B]);
+  if (s.at(-1) === '.') { const x = coba(s.slice(0, -1)); if (x != null) return x + '.'; }
+  const k = rangkai(s, /(?<=[.?!]) +/, ' ') ?? rangkai(s, / · /, ' · ') ?? rangkai(s, /, /, ', '); if (k != null) return k;
+  const t = s.indexOf(': '), a = t > 0 && coba(s.slice(0, t)), b = a && coba(s.slice(t + 2)); return b ? `${a}: ${b}` : null;
+};
+const BELUM = new Set(), INGAT = new Map(), T = s => { if (!INGAT.has(s)) { const x = coba(s); if (x == null) BELUM.add(s); if (INGAT.size > 9000) INGAT.clear(); INGAT.set(s, x ?? s); } return INGAT.get(s); };
+const tx = s => BHS === 'id' && s ? T(s) : s;
+const idTeks = s => { const t = s.trim(); return t ? s.replace(t, () => T(t)) : s; }, LEWAT = '.bhs,#backhome,script,style,[translate=no]';
+const idSimpul = n => {
+  if (n.nodeType === 3) { if (!n.parentNode?.closest(LEWAT)) { const v = idTeks(n.data); if (v !== n.data) n.data = v; } return; }
+  if (n.nodeType !== 1 || n.closest(LEWAT)) return;
+  for (const a of ['aria-label', 'placeholder', 'title']) if (n.hasAttribute(a)) n.setAttribute(a, idTeks(n.getAttribute(a)));
+  n.childNodes.forEach(idSimpul);
+};
+const idHtml = s => { if (BHS !== 'id') return s; const t = document.createElement('div'); t.innerHTML = s; idSimpul(t); return t.innerHTML; }; // for files that never enter the page
+const idOlah = L => { if (BHS === 'id') L.forEach(x => x.addedNodes.forEach(n => { if (n.isConnected) idSimpul(n); })); }, idMata = new MutationObserver(idOlah);
+idMata.observe(document.documentElement, { childList: true, subtree: true });
+const idKini = () => idOlah(idMata.takeRecords()); // translate now, before the page measures or copies its texts
 /* ---------- spacing: Comfort or Compact, same file in every Time Blocking app ----------
    Compact is the default with a mouse on a wide window. Touch screens start on Comfort; phones always use it.
    One choice is shared by all apps on the same site. */
@@ -496,6 +586,7 @@ const shell = () => { applyDens();
   <div class="tools"><label tabindex="0">${IC.imp}<span>Import</span><input type="file" accept="image/png,image/jpeg,image/svg+xml" data-act="import" hidden></label><button data-act="export">${IC.exp}<span>Export</span></button></div>
   <nav class="tools" aria-label="Main"><a href="#analyzer" ${on('analyzer')}>${IC.an}<span>Analyzer</span></a><a href="#symbols" ${on('symbols')}>${IC.sy}<span>Symbols</span></a><a href="#drawings" ${on('drawings')}>${IC.all}<span>Drawings</span></a></nav><span class="sp"></span>
   <span class="s muted dsk">Model <b class="num strong">${MODEL.n} ${MODEL.v}</b></span>
+  <div class="sg bhs" role="group" aria-label="Bahasa / Language">${['en', 'id'].map(b => `<button type="button" data-bhs="${b}" lang="${b}" aria-label="${b === 'en' ? 'English' : 'Bahasa Indonesia'}" aria-pressed="${BHS === b}">${b.toUpperCase()}</button>`).join('')}</div>
   <div class="ddw"><button class="dd" data-pop="me" aria-haspopup="true" aria-expanded="${pop === 'me'}" aria-label="Reviewer and theme"><span class="av" style="--c:${u.c}">${u.n.split(' ').map(x => x[0]).join('')}</span><span class="dsk">${esc(u.n.split(' ')[0])}</span> ${CHEV}</button>${pop === 'me' ? `<div class="pop" role="menu">
     <div class="over" style="padding:8px 12px">Reviewing as</div>${REVIEWERS.map(r => `<button role="menuitemradio" aria-checked="${S.me === r.id}" data-me="${r.id}">${esc(r.n)}<small>${esc(r.role)}</small></button>`).join('')}
     ${densMenu()}<div class="over" style="padding:6px 12px">Theme</div>${[['', 'System'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${l}</button>`).join('')}
@@ -505,14 +596,14 @@ const shell = () => { applyDens();
 /* ---------- page: drawings ---------- */
 const allDr = () => DRAWINGS.concat(IMPORTS);
 const drawings = () => {
-  const q = S.dq.trim().toLowerCase(), list = allDr().filter(d => (!q || (d.name + ' ' + d.sheet).toLowerCase().includes(q)) && (S.ds === 'all' || drSt(d.id)[0] === S.ds));
+  const q = S.dq.trim().toLowerCase(), list = allDr().filter(d => (!q || (d.name + ' ' + d.sheet + ' ' + tx(d.sheet)).toLowerCase().includes(q)) && (S.ds === 'all' || drSt(d.id)[0] === S.ds));
   const pend = DRAWINGS.reduce((t, d) => t + dets(d.id).filter(x => shown(d.id, x) && x.st === 'pending').length, 0), rev = DRAWINGS.flatMap(d => dets(d.id).filter(x => x.st !== 'pending' && x.conf != null));
   const n = k => allDr().filter(d => drSt(d.id)[0] === k).length;
   return `<div class="title"><div><h1>Drawings</h1><p class="muted">Single-line diagrams read by the symbol detector. Open one to check what it found.</p></div></div>
   <div class="kpis"><div class="kpi st"><span class="v">${DRAWINGS.length}</span><span class="l">Drawings</span><span class="x">${n('done')} reviewed</span></div><div class="kpi st"><span class="v">${pend}</span><span class="l">Detections to review</span><span class="x">at confidence ${S.th.toFixed(2)} and up</span></div>
     <a class="kpi" href="#analyzer"><span class="v">${pct(rev.filter(x => x.st === 'accepted').length, rev.length) ?? '—'}<small>%</small></span><span class="l">Model right so far</span><span class="x">of ${rev.length} reviewed detections · see the analyzer</span></a></div>
   <div class="row wrap" style="justify-content:space-between">${chips('ds', S.ds, [['all', 'All', allDr().length], ['new', 'Not reviewed', n('new')], ['part', 'In review', n('part')], ['done', 'Reviewed', n('done')]])}<input class="search" type="search" aria-label="Search drawings" placeholder="Substation or sheet" value="${esc(S.dq)}" data-in="dq"></div>
-  <section class="card">${list.length ? `<table class="tbl stack"><thead><tr><th>Drawing</th><th>Sheet</th><th>Voltage</th><th>Found</th><th>To review</th><th>Status</th><th>Detector ran</th></tr></thead><tbody>${list.map(d => { const x = dets(d.id), s = drSt(d.id); return `<tr class="hov" data-go="d-${d.id}"><td><a class="lk" href="#d-${d.id}">${esc(d.name)}</a>${d.img ? '<div class="s muted">Uploaded, label by hand</div>' : ''}</td><td class="num">${esc(d.sheet)} <span class="muted">rev ${esc(d.rev)}</span></td><td class="num">${d.hv ? `${d.hv}/${d.mv} kV` : '—'}</td><td class="num">${x.filter(t => shown(d.id, t)).length}</td><td class="num">${x.filter(t => shown(d.id, t) && t.st === 'pending').length}</td><td>${badge(s[1], s[2])}</td><td>${fmtD(d.ran)}</td></tr>`; }).join('')}</tbody></table>` : '<div class="empty"><p class="strong">No drawings match.</p><button class="btn sm q" data-act="cleard">Clear filters</button></div>'}</section>${demo}`;
+  <section class="card">${list.length ? `<table class="tbl stack"><thead><tr><th>Drawing</th><th>Sheet</th><th>Voltage</th><th>Found</th><th>To review</th><th>Status</th><th>Detector ran</th></tr></thead><tbody>${list.map(d => { const x = dets(d.id), s = drSt(d.id); return `<tr class="hov" data-go="d-${d.id}"><td><a class="lk" href="#d-${d.id}" translate="no">${esc(d.name)}</a>${d.img ? '<div class="s muted">Uploaded, label by hand</div>' : ''}</td><td class="num">${esc(d.sheet)} <span class="muted">rev ${esc(d.rev)}</span></td><td class="num">${d.hv ? `${d.hv}/${d.mv} kV` : '—'}</td><td class="num">${x.filter(t => shown(d.id, t)).length}</td><td class="num">${x.filter(t => shown(d.id, t) && t.st === 'pending').length}</td><td>${badge(s[1], s[2])}</td><td>${fmtD(d.ran)}</td></tr>`; }).join('')}</tbody></table>` : '<div class="empty"><p class="strong">No drawings match.</p><button class="btn sm q" data-act="cleard">Clear filters</button></div>'}</section>${demo}`;
 };
 
 /* ---------- page: review one drawing ---------- */
@@ -524,9 +615,9 @@ const review = id => {
   const sc = st => vis.filter(x => (st === 'open' ? x.st === 'pending' : st === 'all' || x.st === st) && (!S.fc || x.c === S.fc)).length;
   const hi = vis.filter(x => x.st === 'pending' && x.conf >= .9 && (!S.fc || x.c === S.fc)).length;
   const open = S.side ?? matchMedia('(min-width:1001px)').matches, q = (S.tq || '').trim().toLowerCase();
-  const DIRS = [['150 kV substations', t => t.hv === 150], ['70 kV substations', t => t.hv === 70], ['Imported', t => !t.hv]].map(([n, f], k) => [n, allDr().filter(t => f(t) && (!q || (t.name + ' ' + t.sheet).toLowerCase().includes(q))), k]).filter(g => g[1].length);
+  const DIRS = [['150 kV substations', t => t.hv === 150], ['70 kV substations', t => t.hv === 70], ['Imported', t => !t.hv]].map(([n, f], k) => [n, allDr().filter(t => f(t) && (!q || (t.name + ' ' + t.sheet + ' ' + tx(t.sheet)).toLowerCase().includes(q))), k]).filter(g => g[1].length);
   const tree = `<aside class="tree ${open ? '' : 'shut'}" aria-label="Drawing files"><div class="row th">${open ? `<input class="search" type="search" aria-label="Search files" placeholder="Search" value="${esc(S.tq || '')}" data-in="tq">` : ''}<button class="ghost sm" data-act="side" aria-expanded="${open}" aria-label="${open ? 'Hide' : 'Show'} files">${IC.side}<span class="mb">Files</span></button></div>
-    ${open ? `<div class="tb">${DIRS.map(([n, l, k]) => { const o = q || !(S.shut || []).includes(k); return `<button class="fd" data-dir="${k}" aria-expanded="${!!o}">${CHEV}${IC.dir}<span>${n}</span></button>${o ? l.map(t => { const st = drSt(t.id); return `<a class="fl ${t.id === id ? 'on' : ''}" ${t.id === id ? 'aria-current="page"' : ''} href="#d-${t.id}" title="${esc(t.name)} · ${esc(st[1])}">${IC.doc}<span class="grow">${esc(t.name)}<small>${esc(st[1])}</small></span></a>`; }).join('') : ''}`; }).join('') || '<p class="s muted" style="padding:10px">No files match.</p>'}</div>` : ''}</aside>`;
+    ${open ? `<div class="tb">${DIRS.map(([n, l, k]) => { const o = q || !(S.shut || []).includes(k); return `<button class="fd" data-dir="${k}" aria-expanded="${!!o}">${CHEV}${IC.dir}<span>${n}</span></button>${o ? l.map(t => { const st = drSt(t.id); return `<a class="fl ${t.id === id ? 'on' : ''}" ${t.id === id ? 'aria-current="page"' : ''} href="#d-${t.id}" title="${esc(t.name)} · ${esc(st[1])}">${IC.doc}<span class="grow"><span translate="no">${esc(t.name)}</span><small>${esc(st[1])}</small></span></a>`; }).join('') : ''}`; }).join('') || '<p class="s muted" style="padding:10px">No files match.</p>'}</div>` : ''}</aside>`;
   const row = x => { const k = CLS[x.c], on = sel === x.id, [a, b, c, e] = x.box, no = all.indexOf(x) + 1; return `<li class="dr ${on ? 'on' : ''} ${x.st}" data-det="${x.id}"><button class="dsel" data-det="${x.id}" aria-expanded="${on}"><span class="dt"><b>Detection ${no}</b>${x.st !== 'pending' ? stB(x.st) : ''}</span>
       <span class="dk"><span class="grow"><small>Class</small><b class="cn">${esc(k.n)}</b>${x.was ? `<small>was ${esc(CLS[x.was].n.toLowerCase())}</small>` : ''}</span>${icon(x.c, 34)}</span>
       <span class="kv"><span>Confidence</span><b class="${x.conf != null && x.conf < .6 ? 'w-t' : ''}">${x.conf == null ? 'added by hand' : x.conf.toFixed(3)}</b></span><span class="kv"><span>BBox</span><b>(${[a, b, c, e].map(v => Math.round(v)).join(', ')})</b></span><span class="kv"><span>Size</span><b>${Math.round(c - a)} x ${Math.round(e - b)}</b></span></button>
@@ -535,7 +626,7 @@ const review = id => {
     ${x.st !== 'pending' && x.st !== 'added' ? `<button class="link s" data-undo1="${x.id}">Back to review</button>` : ''}${x.st === 'added' ? `<button class="link s d-t" data-del="${x.id}">Remove</button>` : ''}</li>`; };
   const FS = { open: 'To review', accepted: 'Correct', changed: 'Fixed', rejected: 'Not a symbol', added: 'Added', all: 'All' };
   return `${tree}
-    <section class="cv" aria-label="Drawing"><div class="cvh"><button class="ghost sm" data-go="d-${allDr()[(i - 1 + allDr().length) % allDr().length].id}" aria-label="Previous drawing">${LEFT}</button><div class="cvt"><h1>${esc(d.name)}</h1><p class="s muted">${esc(d.sheet)} rev ${esc(d.rev)}${d.hv ? ` · ${d.hv}/${d.mv} kV` : ''}</p></div><button class="ghost sm" data-go="d-${allDr()[(i + 1) % allDr().length].id}" aria-label="Next drawing">${RIGHT}</button></div>
+    <section class="cv" aria-label="Drawing"><div class="cvh"><button class="ghost sm" data-go="d-${allDr()[(i - 1 + allDr().length) % allDr().length].id}" aria-label="Previous drawing">${LEFT}</button><div class="cvt"><h1 translate="no">${esc(d.name)}</h1><p class="s muted">${esc(d.sheet)} rev ${esc(d.rev)}${d.hv ? ` · ${d.hv}/${d.mv} kV` : ''}</p></div><button class="ghost sm" data-go="d-${allDr()[(i + 1) % allDr().length].id}" aria-label="Next drawing">${RIGHT}</button></div>
       <div class="canvas" id="canvas">${drawingSvg(d)}</div>
       <div class="cvb"><div class="sg" role="group" aria-label="Zoom"><button data-zoom="-1" aria-label="Zoom out">−</button><button data-zoom="0" aria-pressed="${S.zoom === 'fit'}">${S.zoom === 'fit' ? 'Fit' : `<span class="num">${Math.round(S.zoom * 100)}%</span>`}</button><button data-zoom="1" aria-label="Zoom in">+</button></div><button class="btn sm ${adding ? '' : 'q'}" data-act="add" aria-pressed="${adding}">${adding ? 'Click the missed symbol…' : '+ Add missed symbol'}</button></div>
       <p class="demo">Demo data. The company, substations and detections are fictional.</p></section>
@@ -563,7 +654,7 @@ const analyzer = () => {
   const conf = {}; done.filter(x => x.st === 'changed').forEach(x => { const k = x.was + '>' + x.c; conf[k] = (conf[k] || 0) + 1; });
   const byR = REVIEWERS.map(r => [r, done.filter(x => x.by === r.id).length]);
   return `<div class="title"><div><h1>Analyzer</h1><p class="muted">How well ${esc(MODEL.n)} ${MODEL.v} did, judged by the ${done.length} detections reviewers have checked so far.</p></div></div>
-  <div class="kpis"><div class="kpi st"><span class="v">${pct(done.filter(x => x.st === 'accepted').length, done.filter(x => x.st !== 'added').length)}<small>%</small></span><span class="l">Detections right</span><span class="x">correct class, real symbol</span></div>
+  <div class="kpis"><div class="kpi st"><span class="v">${pct(done.filter(x => x.st === 'accepted').length, done.filter(x => x.st !== 'added').length) ?? '—'}<small>%</small></span><span class="l">Detections right</span><span class="x">correct class, real symbol</span></div>
     <div class="kpi st"><span class="v">${done.filter(x => x.st === 'changed').length}</span><span class="l">Wrong class</span><span class="x">fixed by a reviewer</span></div><div class="kpi st"><span class="v">${done.filter(x => x.st === 'rejected').length}</span><span class="l">Not a symbol</span><span class="x">mostly text and doubles</span></div><div class="kpi st"><span class="v">${done.filter(x => x.st === 'added').length}</span><span class="l">Missed</span><span class="x">added by hand</span></div></div>
   <section class="card"><div class="head"><h2>By symbol class</h2><div class="legend"><span><i class="sw" style="background:var(--accent-g)"></i>correct</span><span><i class="sw" style="background:var(--h-blue)"></i>wrong class</span><span><i class="sw" style="background:var(--h-red)"></i>not a symbol</span><span><i class="sw" style="background:var(--h-orange)"></i>missed</span></div></div>
     <table class="tbl stack an"><thead><tr><th>Class</th><th>Results</th><th>Precision</th><th>Recall</th></tr></thead><tbody>${per.map(r => `<tr><td><span class="row" style="gap:8px">${icon(r.c, 24)}<a class="lk" href="#symbols">${esc(r.k.n)}</a></span></td><td><div class="hb" role="img" aria-label="${r.ok} correct, ${r.wrong} wrong class, ${r.fp} not a symbol, ${r.miss} missed">${[[r.ok, 'var(--accent-g)'], [r.wrong, 'var(--h-blue)'], [r.fp, 'var(--h-red)'], [r.miss, 'var(--h-orange)']].map(([v, c]) => v ? `<i style="width:${v / mx * 100}%;background:${c}" title="${v}"></i>` : '').join('')}</div><span class="s muted num">${r.ok} · ${r.wrong} · ${r.fp} · ${r.miss}</span></td><td class="num ${r.prec < 85 ? 'd-t strong' : ''}">${r.prec ?? '—'}%</td><td class="num ${r.rec < 85 ? 'd-t strong' : ''}">${r.rec ?? '—'}%</td></tr>`).join('')}</tbody></table>
@@ -596,14 +687,14 @@ const decide = (id, st, c) => {
 const focusSel = () => { if (!sel) return; $(`.dsel[data-det="${sel}"]`)?.focus({ preventScroll: false }); const b = $(`.bx[data-det="${sel}"] rect`), cv = $('#canvas'); if (b && cv) { const r = b.getBoundingClientRect(), c = cv.getBoundingClientRect(); if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) { cv.scrollLeft += r.left - c.left - c.width / 2; cv.scrollTop += r.top - c.top - c.height / 2; } } };
 const exportDlg = d => {
   const keep = dets(d.id).filter(x => x.st !== 'rejected' && shown(d.id, x)), rows = keep.filter(x => x.st !== 'pending').map(x => ({ id: x.id, class: CLS[x.c].n, code: CLS[x.c].code, status: ST[x.st][0], confidence: x.conf, box: x.box, reviewed_by: x.by ? REVIEWERS.find(r => r.id === x.by)?.n : null }));
-  const csv = [['id', 'class', 'code', 'status', 'confidence', 'x1', 'y1', 'x2', 'y2', 'reviewed_by']].concat(rows.map(r => [r.id, r.class, r.code, r.status, r.confidence ?? '', ...r.box, r.reviewed_by ?? ''])).map(r => r.join(',')).join('\n');
+  const csv = [['id', 'class', 'code', 'status', 'confidence', 'x1', 'y1', 'x2', 'y2', 'reviewed_by'].map(tx)].concat(rows.map(r => [r.id, tx(r.class), r.code, tx(r.status), r.confidence ?? '', ...r.box, r.reviewed_by ?? ''])).map(r => r.join(',')).join('\n');
   const pend = keep.filter(x => x.st === 'pending').length;
-  dlg(`<div class="head"><div><span class="over">Export</span><h2>${esc(d.name)}</h2></div>${closeX}</div>
+  dlg(`<div class="head"><div><span class="over">Export</span><h2 translate="no">${esc(d.name)}</h2></div>${closeX}</div>
   ${pend ? `<div class="note w"><span>${pend} detection${pend > 1 ? 's are' : ' is'} still to review and not in the symbol lists yet.</span></div>` : '<div class="note ok"><span>Every detection is reviewed.</span></div>'}
   <p class="muted">${rows.length} reviewed symbol${rows.length === 1 ? '' : 's'}, without the ones marked not a symbol. Boxes are in drawing units.</p>
   <div class="col">${[['csv', 'Symbol list as CSV', 'For the asset register or a spreadsheet'], ['json', 'Symbol list as JSON', 'For re-training or another system'], ['svg', 'Drawing with boxes (SVG)', 'To share or print']].map(([k, l, s]) => `<div class="exp"><div><b>${l}</b><div class="s muted">${s}</div></div><div class="row"><button type="button" class="btn sm q" data-copyx="${k}">Copy</button><button type="button" class="btn sm" data-dlx="${k}">Download</button></div></div>`).join('')}</div>
   <div class="row"><button type="button" class="btn q" data-x>Close</button></div>`);
-  const body = k => k === 'csv' ? csv : k === 'json' ? JSON.stringify({ drawing: d.sheet, name: d.name, model: MODEL.n + ' ' + MODEL.v, symbols: rows }, null, 2) : drawingSvg(d, { z: 1, clean: true }).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('</svg>', '<style>.paper{fill:#fff}.wire line,.sym path,.sym circle,.sym rect{stroke:#111;fill:none;stroke-width:2}.bg{fill:#fff!important}.lbl{fill:#111;font:11px sans-serif}.bx rect{fill:none;stroke:#e00;stroke-width:2}</style></svg>');
+  const body = k => k === 'csv' ? csv : k === 'json' ? JSON.stringify({ drawing: d.sheet, name: d.name, model: MODEL.n + ' ' + MODEL.v, symbols: rows }, null, 2) : idHtml(drawingSvg(d, { z: 1, clean: true })).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('</svg>', '<style>.paper{fill:#fff}.wire line,.sym path,.sym circle,.sym rect{stroke:#111;fill:none;stroke-width:2}.bg{fill:#fff!important}.lbl{fill:#111;font:11px sans-serif}.bx rect{fill:none;stroke:#e00;stroke-width:2}</style></svg>');
   $('#dlg').onclick = async e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.copyx) { try { await navigator.clipboard.writeText(body(b.dataset.copyx)); toast('Copied.'); } catch (er) { toast('Copying is blocked here. Use Download.'); } }
     if (b.dataset.dlx) { const k = b.dataset.dlx, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body(k)], { type: k === 'svg' ? 'image/svg+xml' : k === 'json' ? 'application/json' : 'text/csv' })); a.download = `${d.sheet}.${k}`; document.body.appendChild(a); a.click(); a.remove(); toast('Download started. If nothing happens here, use Copy.'); } };
 };
@@ -615,9 +706,10 @@ const render = () => {
   if (ws) S.last = r.slice(2);
   document.body.classList.toggle('wsp', ws); $('#view').classList.toggle('ws', ws);
   $('#view').innerHTML = r === 'analyzer' ? analyzer() : r === 'symbols' ? symbols() : r.startsWith('d-') ? review(r.slice(2)) : drawings();
-  labelCells(); save(); pos.forEach(([q, t, l]) => { const e = $(q); if (e) { e.scrollTop = t; e.scrollLeft = l; } });
+  idKini(); labelCells(); save(); pos.forEach(([q, t, l]) => { const e = $(q); if (e) { e.scrollTop = t; e.scrollLeft = l; } });
 };
-const safe = () => { try { render(); } catch (e) { $('#view').innerHTML = `<div class="note d">Something went wrong: ${esc(e.message)} <button class="link" data-act="reset">Reset demo data</button></div>`; console.error(e); } };
+const safe = () => { try { render(); } catch (e) { $('#view').innerHTML = `<div class="note d">Something went wrong. <small translate="no">${esc(e.message)}</small> <button class="link" data-act="reset">Reset demo data</button></div>`; console.error(e); } };
+const TITLE = document.title, setLang = b => { BHS = b === 'en' ? 'en' : 'id'; document.documentElement.lang = BHS; document.title = TITLE; pop = null; $('#toast').hidden = true; if ($('#dlg').open) $('#dlg').close(); safe(); };
 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
@@ -627,6 +719,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   if (b.hasAttribute('data-x')) { e.preventDefault(); $('#dlg').close(); return; }
   if (d.pop) { pop = pop === d.pop ? null : d.pop; return safe(); }
+  if (d.bhs) { try { localStorage.setItem('tb-lang', d.bhs); } catch (e) { } setLang(d.bhs); return $(`[data-bhs=${d.bhs}]`).focus(); }
   if (d.me) { S.me = d.me; pop = null; return safe(); }
   if (d.theme != null) { S.theme = d.theme; pop = null; return safe(); }
   if (d.go && b.tagName !== 'A') { location.hash = d.go; return; }
@@ -665,10 +758,11 @@ document.addEventListener('keydown', e => {
   if (k === 'j' || k === 'k') { e.preventDefault(); const n = l[k === 'j' ? Math.min(l.length - 1, i + 1) : Math.max(0, i - 1)]; if (n) { sel = n.id; picker = null; safe(); focusSel(); } }
   if (sel && k === 'a') decide(sel, 'accepted'); if (sel && k === 'r') decide(sel, 'rejected'); if (sel && k === 'c') { picker = sel; safe(); $('.picker button')?.focus(); }
 });
+addEventListener('storage', e => { if (e.key === 'tb-lang') setLang(e.newValue); }); // chosen in another tab or frame
 addEventListener('hashchange', () => { pop = null; picker = null; adding = false; sel = null; if ($('#dlg').open) $('#dlg').close(); const r = route(); if (r.startsWith('d-') && DR(r.slice(2)) && S.fs === 'open' && !dets(r.slice(2)).some(x => x.st === 'pending' && shown(r.slice(2), x))) S.fs = 'all'; safe(); scrollTo?.(0, 0); const pn = $('.pn'); if (pn) pn.scrollTop = 0; });
 new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch (e) { }
-safe();
+document.title = TITLE; safe(); // set again so the translator sees it
 }
 
 </script>
