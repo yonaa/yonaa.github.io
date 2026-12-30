@@ -1032,15 +1032,17 @@ const doConfirm = (o, wh, m) => {
   }
   if (m === 'partial' && o.lines.some(l => l.cut)) log(o, 'Short lines cut', o.lines.filter(l => l.cut).map(l => P(l.p).sku).join(', '));
 };
+// what the order is about, kept in view while a form about it is open
+const about = (o, cust) => { const c = CU(o.cust); return `<p>${cust ? '' : `<b class="strong">${esc(c.name)}</b><br>`}<span class="s muted">${esc(outN(c, o.outlet))} · ${t('Delivery date')} ${fW(o.date)} · <span class="num">${rp(ordVal(o))}</span></span></p>`; };
 const shipDlg = o => {
   const ds = DRIVERS.filter(d => d.wh === o.wh);
-  dlg(`<h2>${t('Ship')} <span class="num">${esc(o.no)}</span></h2>${fld('drv', t('Driver and vehicle'), 0, { select: ds.map((d, i) => [i, `${d.n} · ${d.plate}`]) })}${fld('eta', t('Arrival window'), ETAS[2], { select: ETAS.map(e => [e, e]) })}<p class="s muted">${t('Stock leaves')} ${esc(WH[o.wh])} ${t('now; the reservation becomes a shipment.')}</p>${dlgBtns(t('Ship now'))}`,
+  dlg(`<h2>${t('Ship')} <span class="num">${esc(o.no)}</span></h2>${about(o)}${fld('drv', t('Driver and vehicle'), 0, { select: ds.map((d, i) => [i, `${d.n} · ${d.plate}`]) })}${fld('eta', t('Arrival window'), ETAS[2], { select: ETAS.map(e => [e, e]) })}<p class="s muted">${t('Stock leaves')} ${esc(WH[o.wh])} ${t('now; the reservation becomes a shipment.')}</p>${dlgBtns(t('Ship now'))}`,
     f => { const d = ds[+f.querySelector('#f-drv').value]; snap(); o.ship = { drv: d.n, plate: d.plate, eta: f.querySelector('#f-eta').value, t: TD, tm: hm(NOW_MIN) }; o.lines.forEach(l => S.stock[l.p][o.wh] -= l.res || 0); o.st = 'shipped'; log(o, 'Shipped', `${d.n} · ${d.plate}`, o.wh === 'CKR' ? 'w1' : 'w2'); save(); toast(`${o.no} ${t('shipped')} · ${d.n}`, 1); reR(); });
 };
 const SHORTW = ['Damaged in delivery', 'Refused by customer', 'Loaded short'];
 const deliverDlg = o => {
   const c = CU(o.cust);
-  dlg(`<h2>${t('Record delivery')}</h2><p class="s muted">${t('Enter what the customer accepted. Refused items go back to stock.')}</p>
+  dlg(`<h2>${t('Record delivery')} <span class="num">${esc(o.no)}</span></h2>${about(o)}<p class="s muted">${t('Enter what the customer accepted. Refused items go back to stock.')}</p>
   <table class="tbl"><thead><tr><th>${t('Product')}</th><th class="r">${t('Shipped')}</th><th class="r">${t('Accepted')}</th></tr></thead><tbody>${o.lines.map((l, i) => `<tr><td class="s">${esc(pn(l.p))}</td><td class="num r">${l.res}</td><td class="r"><input class="q" id="dq-${i}" inputmode="numeric" value="${l.res}" aria-label="${t('Accepted')} ${esc(pn(l.p))}"></td></tr>`).join('')}</tbody></table>
   ${fld('why', t('Reason if short'), SHORTW[0], { select: SHORTW.map(x => [x, t(x)]) })}${fld('rcv', t('Received by'), c.pic[0].n)}<p class="s muted">${t('Proof of delivery photo')}: POD_${esc(o.no)}.jpg (${t('Demo')})</p>
   ${c.terms === 'COD' ? `<label class="chk"><input type="checkbox" id="codok" checked> ${t('Driver collected the COD payment')}</label>` : ''}<p class="em d-t s" id="dqerr" hidden>${t('Accepted quantity must be between 0 and the shipped quantity.')}</p>${dlgBtns(t('Save delivery'))}`, f => {
@@ -1074,11 +1076,11 @@ const verifyDlg = o => dlg(`<h2>${t('Verify transfer')}</h2><div class="note a">
   snap(); o.pay.ok = { who: 'f2', t: TD }; if (o.st === 'confirmed') o.st = 'paid'; log(o, 'Payment verified against bank mutation', '', 'f2'); save(); toast(`${o.no} · ${t('Paid')}`, 1); reR();
 });
 const CANCELW = ['Customer request', 'Duplicate order', 'Credit not approved', 'Out of stock', 'Other'];
-const cancelDlg = (o, cust) => dlg(`<h2>${t('Cancel order')} <span class="num">${esc(o.no)}</span></h2>${fld('cw', t('Reason'), CANCELW[0], { select: CANCELW.map(x => [x, t(x)]) })}${fld('cn', t('Note'), '', { opt: 1 })}${['confirmed', 'paid', 'packed'].includes(o.st) ? `<p class="s muted">${t('Reserved stock goes back to available.')}</p>` : ''}${o.pay?.ok && !o.pay.cod ? `<div class="note w">${I.warn}<span class="s">${t('The customer already paid. Arrange a refund with finance.')}</span></div>` : ''}${dlgBtns(t('Cancel order'), 'dg')}`, f => {
+const cancelDlg = (o, cust) => dlg(`<h2>${t('Cancel order')} <span class="num">${esc(o.no)}</span></h2>${about(o, cust)}${fld('cw', t('Reason'), CANCELW[0], { select: CANCELW.map(x => [x, t(x)]) })}${fld('cn', t('Note'), '', { opt: 1 })}${['confirmed', 'paid', 'packed'].includes(o.st) ? `<p class="s muted">${t('Reserved stock goes back to available.')}</p>` : ''}${o.pay?.ok && !o.pay.cod ? `<div class="note w">${I.warn}<span class="s">${t('The customer already paid. Arrange a refund with finance.')}</span></div>` : ''}${dlgBtns(t('Cancel order'), 'dg')}`, f => {
   snap(); const why = f.querySelector('#f-cw').value; o.st = 'cancelled'; o.cancel = { why, note: f.querySelector('#f-cn').value.trim(), who: cust ? CU(o.cust).pic[0].n : ME, t: TD }; log(o, 'Cancelled', why, o.cancel.who); save(); toast(`${o.no} ${t('cancelled')}`, 1); reR();
 });
 const RETW = ['Damaged in delivery', 'Wrong item', 'Expired or near expiry', 'Quality issue'];
-const retDlg = o => dlg(`<h2>${t('Report a problem')}</h2><p class="s muted">${t('Tell us which items and how many. We reply within one working day.')}</p>
+const retDlg = o => dlg(`<h2>${t('Report a problem')} <span class="num">${esc(o.no)}</span></h2><p class="s muted">${t('Tell us which items and how many. We reply within one working day.')}</p>
   <table class="tbl"><thead><tr><th>${t('Product')}</th><th class="r">${t('Received')}</th><th class="r">${t('Problem qty')}</th></tr></thead><tbody>${o.lines.map((l, i) => `<tr><td class="s">${esc(pn(l.p))}</td><td class="num r">${l.dl ?? 0}</td><td class="r"><input class="q" id="rq-${i}" inputmode="numeric" value="${i ? 0 : Math.min(1, l.dl || 0)}" aria-label="${t('Problem qty')} ${esc(pn(l.p))}"></td></tr>`).join('')}</tbody></table>
   ${fld('rw', t('What happened'), RETW[0], { select: RETW.map(x => [x, t(x)]) })}${fld('rn', t('Details'), t('One carton arrived dented and leaking.'), { area: 1 })}<p class="s muted">${t('Photo')}: damaged_item.jpg (${t('Demo')})</p><p class="em d-t s" id="rqerr" hidden>${t('Enter at least one item, up to the received quantity.')}</p>${dlgBtns(t('Send request'))}`, f => {
   const ls = o.lines.map((l, i) => ({ p: l.p, q: +f.querySelector('#rq-' + i).value || 0, max: l.dl || 0 }));
