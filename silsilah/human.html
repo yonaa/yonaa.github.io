@@ -59,6 +59,12 @@ details{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}summar
 .n.me circle:not(.t){fill:var(--accent-g)}.n.me text{fill:var(--accent);font-weight:600}
 @media(max-width:860px){.sw{order:4;width:100%}.sw button{flex:1}}
 
+figure{margin:14px 0 4px}figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--surface)}figcaption{color:var(--muted);font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+#tc{position:absolute;left:16px;bottom:16px;width:min(620px,calc(100% - 32px));display:flex;gap:16px;background:var(--surface);border:1px solid var(--line2);border-radius:12px;padding:16px;cursor:auto}
+#tc>div{flex:1;min-width:0}#tc img{width:150px;height:150px;object-fit:cover;border-radius:8px;flex:none}#tc h2{margin:2px 0 6px;font-size:18px;color:var(--strong)}#tc p{margin:0}.tb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}#tc .b:disabled{opacity:.4;cursor:default}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line2);border-radius:14px;padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:rgba(0,0,0,.55)}dialog h2{margin:0 0 8px;font-size:20px;color:var(--strong)}dialog .b{margin-top:16px}dialog b{color:var(--strong)}
+@media(max-width:860px){#tc{left:10px;bottom:10px;width:calc(100% - 20px);padding:12px;gap:12px}#tc img{width:72px;height:72px}#tc .b{padding:0 11px}}
+
 #st{cursor:crosshair;touch-action:pan-y}#top{position:absolute;left:16px;right:16px;top:10px;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;pointer-events:none}#top b{color:var(--strong);font-size:17px}
 .g{stroke:var(--line)}.ax{fill:var(--muted);font-size:13px}.r{cursor:pointer}.r:focus{outline:none}.r rect.bar{fill:var(--dot)}.r.on rect.bar{fill:var(--accent-g)}.r.one rect.bar{fill:var(--canvas);stroke:var(--dot);stroke-width:2}.r.one.on rect.bar{stroke:var(--accent-g)}
 .r text{fill:var(--muted);font-size:13px;paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}.r .nm{fill:var(--text);font-weight:600}.r.s .nm,.r.on .nm{fill:var(--strong)}.r.s rect.bar{stroke:var(--strong);stroke-width:2}.r:focus-visible .nm{text-decoration:underline}.r .t{fill:transparent}
