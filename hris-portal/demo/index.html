@@ -405,7 +405,7 @@ DEPTS.forEach((dept, di) => {
 });
 EMP.forEach(e => { if (!e.lead) e.sup = EMP.find(x => x.dept === e.dept && x.lead).id; else e.sup = e.dept === 'People & Culture' ? null : EMP.find(x => x.dept === 'People & Culture' && x.lead).id; });
 const EM = id => EMP.find(e => e.id === id);
-const ME = 'E02', BOSS = EM(ME).sup; // demo employee and her supervisor
+const ME = 'E02', BOSS = EM(ME).sup, HRD = EMP.find(e => e.dept === 'People & Culture' && e.lead).id; // demo employee, the supervisor, and the head of HR
 
 /* Attendance: last 45 calendar days for everyone; today partly filled (it is 08:41) */
 const DAYS = []; for (let i = 44; i >= 0; i--) DAYS.push(addDays(TODAY_S, -i));
@@ -425,6 +425,8 @@ EMP.forEach((e, ei) => {
 ATT[ME] = ATT[ME].filter(a => a.d !== TODAY_S).concat({ d: TODAY_S, kind: 'none' }); // the demo user has not clocked in yet
 ATT[ME].filter(a => a.kind === 'in' && a.d < TODAY_S).slice(-9).filter((a, i) => i % 4 === 1).forEach((a, i) => { a.inM = 8 * 60 + 30 + [14, 27, 9][i]; }); // a few late days for the demo user
 const todayOf = id => ATT[id].find(a => a.d === TODAY_S) || { kind: 'none' };
+EMP.map(e => todayOf(e.id)).filter(a => a.kind === 'in').forEach((a, i) => { if (i === 6 || i === 25) a.health = 'Unwell'; }); // two people came in unwell today
+{ const a = todayOf('E06'); Object.assign(a, { kind: 'in', type: 'Field', zone: 'Outside' }); ATT.E30[ATT.E30.length - 1] = { d: TODAY_S, kind: 'sick', note: 'Sick (letter attached)' }; } // one customer visit and one person off sick today
 ['E05', 'E23', 'E41'].forEach(id => { const a = todayOf(id); a.kind = 'leave'; a.note = 'Annual leave'; });
 
 /* Leave policy and balances (days). Annual leave is 12 days a year; up to 6 carry over until March. */
@@ -499,7 +501,7 @@ let BHS = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') BHS = 'en'; 
 const ID = {
   // shell
   'Kalandra People · HRIS demo': 'Kalandra People · demo HRIS', 'Main': 'Utama', 'Demo controls': 'Pengaturan demo', 'People': 'Karyawan', 'Request': 'Pengajuan', 'Inbox': 'Inbox', 'Account': 'Akun', 'Viewing as': 'Dilihat sebagai', 'Employee view': 'Tampilan karyawan', 'Supervisor view': 'Tampilan atasan',
-  'View the demo as': 'Lihat demo sebagai', 'approves the team': 'menyetujui pengajuan tim', 'Theme': 'Tema', 'Follow system': 'Ikuti sistem', 'Dark': 'Gelap', 'Light': 'Terang', 'About this demo': 'Tentang demo ini', 'Reset demo data': 'Kembalikan data demo', 'Can be undone for 6 seconds': 'Bisa diurungkan selama 6 detik', 'Undo': 'Urungkan', 'Close': 'Tutup', 'Back': 'Kembali', 'Done': 'Selesai',
+  'View the demo as': 'Lihat demo sebagai', 'approves the team': 'menyetujui pengajuan tim', 'Theme': 'Tema', 'Follow system': 'Ikuti sistem', 'Dark': 'Gelap', 'Light': 'Terang', 'About this demo': 'Tentang demo ini', 'Reset demo data': 'Kembalikan data demo', 'Can be undone for 10 seconds': 'Bisa diurungkan selama 10 detik', 'Company view': 'Tampilan perusahaan', 'Who is where, attendance and people': 'Posisi, kehadiran, dan data karyawan', 'Undo': 'Urungkan', 'Close': 'Tutup', 'Back': 'Kembali', 'Done': 'Selesai',
   'Demo data.': 'Data demo.', 'Kalandra, its people, ID numbers, places and amounts are fictional.': 'Kalandra, karyawan, nomor identitas, tempat, dan angkanya fiktif.', 'A phone app for HR self-service. Everything you change stays in this browser; nothing is sent anywhere.': 'Aplikasi HP untuk urusan HR sendiri. Semua yang kamu ubah tersimpan di browser ini saja, tidak dikirim ke mana-mana.', 'Not found': 'Tidak ditemukan',
   // home
   'Good morning,': 'Selamat pagi,', 'Switch view from the picture above.': 'Ganti tampilan lewat gambar di atas.', 'Clocked in': 'Sudah masuk', 'Clock in': 'Absen masuk', 'Clock out': 'Absen pulang', 'Clocked out': 'Sudah pulang', 'Clock in first': 'Absen masuk dulu', 'In at': 'Masuk', '· out at': '· pulang', 'Shortcuts': 'Pintasan',
@@ -696,7 +698,7 @@ const DAYST = a => { if (!a) return ['', '', '']; if (a.kind === 'leave') return
 
 /* ---------- helpers ---------- */
 let tT;
-const toast = (msg, undo) => { const el = $('#toast'); el.hidden = false; el.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button class="link" id="undo">Undo</button>' : ''}`; if (undo) $('#undo').onclick = () => { if (undoSnap) S = JSON.parse(undoSnap); undoSnap = null; save(); el.hidden = true; safe(); }; clearTimeout(tT); tT = setTimeout(() => el.hidden = true, 6000); };
+const toast = (msg, undo) => { const el = $('#toast'); el.hidden = false; el.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button class="link" id="undo">Undo</button>' : ''}`; if (undo) $('#undo').onclick = () => { if (undoSnap) S = JSON.parse(undoSnap); undoSnap = null; save(); el.hidden = true; safe(); }; clearTimeout(tT); tT = setTimeout(() => el.hidden = true, undo ? 10000 : 6000); };
 const dlg = html => { const d = $('#dlg'); d.innerHTML = html; if (!d.open) d.showModal(); };
 const closeX = '<button type="button" class="ghost" data-x aria-label="Close">✕</button>';
 const applyTheme = () => { const th = S.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); document.body.classList.toggle('light', th === 'light'); };
@@ -749,7 +751,7 @@ const shell = r => { applyDens(); const cur = tabOf(r), n = unread();
 /* demo-only controls: beside the phone on wide screens, behind the picture on Home and the sliders icon on Account everywhere */
 const ctl = () => `<div class="over">View the demo as</div>${[ME, BOSS].map(id => `<button role="menuitemradio" aria-checked="${S.as === id}" data-as="${id}">${esc(EM(id).n)}<small>${esc(EM(id).title)}${id === BOSS ? ' · approves the team' : ''}</small></button>`).join('')}
   ${densMenu()}<div class="over">Theme</div>${[['', 'Follow system'], ['dark', 'Dark'], ['light', 'Light']].map(([k, l]) => `<button role="menuitemradio" aria-checked="${S.theme === k}" data-theme="${k}">${l}</button>`).join('')}
-  <button role="menuitem" data-act="about">About this demo</button><button role="menuitem" data-act="reset">Reset demo data<small>Can be undone for 6 seconds</small></button>`;
+  <button role="menuitem" data-act="world">Company view<small>Who is where, attendance and people</small></button><button role="menuitem" data-act="about">About this demo</button><button role="menuitem" data-act="reset">Reset demo data<small>Can be undone for 10 seconds</small></button>`;
 const ctlPop = face => `<div class="ddw"><button class="face" data-pop="as" aria-haspopup="true" aria-expanded="${pop === 'as'}" aria-label="Demo controls, viewing as ${esc(me().n)}">${face}${CHEV}</button>${pop === 'as' ? `<div class="pop" role="menu">${route() === 'home' ? '' : langSw()}${ctl()}</div>` : ''}</div>`;
 
 /* ---------- Home ---------- */
@@ -993,6 +995,7 @@ document.addEventListener('click', e => {
   if (a === 'srch') { flt.s = !(flt.s || flt.q); if (!flt.s) flt.q = ''; safe(); return $('[data-in=q]')?.focus(); }
   if (a === 'popx') { pop = null; safe(); return $('[data-pop=flt]')?.focus(); }
   if (a === 'hist') { hist = !hist; return safe(); }
+  if (a === 'world') { location.href = 'world/index.html'; return; }
   if (a === 'about') { pop = null; safe(); return dlg(`<div class="head"><h2>About this demo</h2>${closeX}</div><p>${DEMO}</p><p class="muted">A phone app for HR self-service. Everything you change stays in this browser; nothing is sent anywhere.</p><div class="row"><button class="btn q" data-x>Close</button></div>`); }
   if (a === 'clearppl') { flt = { q: '', dept: '', st: '', office: '' }; return safe(); }
   if (a === 'reveal') { S.show = !S.show; return safe(); }
