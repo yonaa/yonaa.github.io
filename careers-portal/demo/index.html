@@ -717,6 +717,8 @@ function sampleDraft() {
     edu: [{ lvl: 'D4/S1', sch: 'Universitas Trisakti', major: 'Management', yr: '2020', gpa: '3.41' }],
     sal: { min: '11', max: '13', cur: '9.5' }, notice: '1 month', reloc: 'yes', mode: 'yes', li: 'linkedin.com/in/ariefkurniawan', pf: '', src: 'Career site', consent: true, pool: true };
 }
+// a typed address becomes a named link; the scheme is always https, so nothing else can run
+const situs = (u, l) => `<a class="link" href="https://${esc(u.replace(/^\w+:\/*/, ''))}" target="_blank" rel="noopener">${l}</a>`;
 const blankDraft = () => ({ job: '', step: 0, tried: {}, ans: {}, ...sampleDraft() });
 const prepDraft = jid => { const d = S.draft, j = J(jid); if (j && d.job !== jid) { d.job = jid; d.step = 0; d.tried = {}; d.ans = defAns(j); } };
 const reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, rePhone = /^(\+62|62|0)8\d{8,11}$/;
@@ -1002,7 +1004,7 @@ const appView = id => {
   ${a.stage === 'rejected' || a.stage === 'withdrawn' ? `<div class="note d">${I.info}<span>${esc((a.reason || STAGE[a.stage].n).split(': ').map(t).join(': '))}</span></div>` : ''}
   <div class="rv"><div class="col" style="gap:15px">
   <section class="card"><div class="head"><h2>CV</h2><span class="s muted">${I.file} ${esc(a.cv?.name || `CV_${c.name.replace(/\W+/g, '_')}.pdf`)}</span></div>
-    <div style="background:var(--canvas);border:1px solid var(--line2);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px"><div><div class="strong" style="font-size:18px">${esc(c.name)}</div><div class="s muted">${esc(c.city)} · ${esc(c.email)} · <span class="num">${esc(c.phone)}</span>${c.links?.li ? ` · ${esc(c.links.li)}` : ''}${c.links?.pf ? ` · ${esc(c.links.pf)}` : ''}</div></div>
+    <div style="background:var(--canvas);border:1px solid var(--line2);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px"><div><div class="strong" style="font-size:18px">${esc(c.name)}</div><div class="s muted">${esc(c.city)} · ${esc(c.email)} · <span class="num">${esc(c.phone)}</span>${c.links?.li ? ` · ${situs(c.links.li, 'LinkedIn')}` : ''}${c.links?.pf ? ` · ${situs(c.links.pf, t('Portfolio or GitHub'))}` : ''}</div></div>
     <div><div class="over">${t('Experience')} · <span class="num">${yr}</span> ${t('years')}</div>${c.exp.length ? c.exp.map(x => `<div class="s"><span class="strong">${esc(x.role)}</span>, ${esc(x.co)} <span class="muted num">${esc(x.from)} – ${esc(x.to || t('now'))}</span></div>`).join('') : `<div class="s muted">—</div>`}</div>
     <div><div class="over">${t('Education')}</div>${c.edu.map(x => `<div class="s"><span class="strong">${esc(x.lvl)} ${esc(x.major || '')}</span>, ${esc(x.sch)} <span class="muted num">${esc(x.yr)}${x.gpa ? ' · GPA ' + esc(x.gpa) : ''}</span></div>`).join('')}</div>
     <p class="s muted">${t('CV preview placeholder: the original file opens here in the real system.')}</p></div></section>

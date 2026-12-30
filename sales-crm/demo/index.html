@@ -1261,7 +1261,7 @@ function profile(c){
  const impl=d?2+Math.round(d.val/100):0,start=d?addD(d.close,14):null,days=d?dd(d.close,TODAY):0,{p}=d?probOf(d):{p:0};
  const ov=`<div class="ov">${[
   ['LinkedIn',liA(c)],['Email',mailW(c)],['Phone / WA',phoneW(c)],
-  ['Instagram',`<a href="#" class="link sm" data-social="Instagram">${e(c.instagram)}</a>`],['X',`<a href="#" class="link sm" data-social="X">${e(c.x)}</a>`],['Facebook',`<a href="#" class="link sm" data-social="Facebook">${e(c.facebook)}</a>`],
+  ['Instagram',`<a href="#" class="link sm" data-social="Instagram">${e(c.instagram)}</a>`],['X',`<a href="#" class="link sm" data-social="X">${e(c.x)}</a>`],['Facebook',`<a href="#" class="link sm" data-social="Facebook">Facebook profile</a>`],
   ['Location',e(c.location)],['Known since',c.since]].map(([k,v])=>fld(k,v)).join('')}<div class="span">${fld('Relationship origin',`${e(c.origin.how)} (${c.origin.via.contact?'introduced by':'handled by'} ${via(c.origin)})`)}</div></div>`;
  const left=[
   `<div class="phead"><div class="head" style="align-items:flex-start"><div class="row"><span class="av" style="width:48px;height:48px;font-size:15px">${e(ini(c.name))}</span><h2 style="font-size:24px;margin:0;color:var(--strong)">${e(c.name)}</h2>${favB('contact',c.id,c.name)}</div><span class="row wrap" style="gap:4px">${reachPop(c,'phones',svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',18)+'Call')}<button class="link" data-log data-lc="${e(c.id)}" style="padding:0 6px">${svg(I.plus,18)}Log</button><button class="link" data-tpl="${d?d.id:(D[0]?D[0].id:'')}" data-tc="${e(c.id)}" style="padding:0 6px">${svg(I.msg,18)}Message</button><button class="btn" data-cedit>${svg(I.edit,18)}Edit</button></span></div>
@@ -1445,7 +1445,7 @@ const reachPop=(c,k,label)=>{const L=k==='phones'?phSort(c):c.emails.map((m,i)=>
 const phoneW=c=>c.phone?`${telA(c.phone)}${reachPop(c,'phones')}`:'<span class="muted">Not captured yet</span>';
 const mailW=c=>c.email?`${mailA(c.email)}${reachPop(c,'emails')}`:'<span class="muted">Not captured yet</span>';
 const telA=n=>{const w=String(n).replace(/\D/g,'');return `<span class="cpw"><a class="link sm" href="tel:+${e(w)}">${e(n)}</a>${cpB(n,'phone number')}</span> · <a class="link sm" href="https://wa.me/${e(w)}" target="_blank" rel="noopener">WhatsApp</a>`};
-const liA=c=>c.linkedinUrl?`<a class="link sm" href="${e(c.linkedinUrl)}" target="_blank" rel="noopener">${e(c.linkedinUrl.replace(/^https?:\/\/(www\.)?/,''))}</a>`:'<span class="muted">Not set</span>';
+const liA=c=>c.linkedinUrl?`<a class="link sm" href="${e(c.linkedinUrl)}" target="_blank" rel="noopener">LinkedIn profile</a>`:'<span class="muted">Not set</span>';
 const actLine=a=>`<li>${avL(a.ownerId)}<span class="grow">${badge(KLABEL[a.kind]||a.kind,a.kind==='visit'?'Accent':'Neutral')} <button class="lk m" data-act="${a.id}" style="text-align:left">${e(a.title)}</button>${a.dealId!=null?` · ${dL(deal(a.dealId),'m s')}`:''} ${geoB(a)}${a.pending?' '+badge('Pending sync','Warning'):''}<span class="s muted" style="display:block">${a.done?ago(a.date):'Planned '+fs(a.date)+', '+hm(a.date)}${a.location?' · '+e(a.location.name):''}${a.contactIds.length?' · with '+a.contactIds.map(k=>ctL(k,'m s')).join(', '):''}</span></span></li>`;
 const SCOL=i=>['color-mix(in srgb,var(--accent-g) 30%,var(--track))','color-mix(in srgb,var(--accent-g) 58%,var(--track))','color-mix(in srgb,var(--accent-g) 85%,var(--track))','var(--accent-g)','color-mix(in srgb,var(--accent-g) 72%,var(--strong))','color-mix(in srgb,var(--accent-g) 48%,var(--strong))','color-mix(in srgb,var(--accent-g) 30%,var(--strong))'][Math.min(i,6)]; // sequential ramp (stages are ordered): track -> accent -> text colour
 function stageStack(D,own){
@@ -2419,7 +2419,7 @@ R2C.push((t,D)=>{
  if(D.spgo){const tg=D.spgo;closeAll();st.itab='Deal speed';top('Insights');const f=()=>{const el=$(tg);if(el){el.scrollIntoView({block:'start'});el.focus({preventScroll:true})}};f();setTimeout(f,700);return 1}
  if(D.mapadd){mapForm(deal(D.mapadd));return 1}
  if(D.mapedit){const[id,s]=D.mapedit.split('|'),d=deal(id);mapForm(d,d.map.find(x=>x.id===s));return 1}
- if(D.mapshare){const d=deal(D.mapshare),u=`https://salescrm.example/share/map/${d.id}-${slug(co(d.co).name).join('-')}`;try{navigator.clipboard?.writeText(u).catch(()=>{})}catch(z){}toast('Demo: share link copied · '+u);return 1}
+ if(D.mapshare){const d=deal(D.mapshare),u=`https://salescrm.example/share/map/${d.id}-${slug(co(d.co).name).join('-')}`;try{navigator.clipboard?.writeText(u).catch(()=>{})}catch(z){}toast('Demo: share link copied');return 1}
  return 0});
 
 /* ---------- Round 3.3: totals (aggregates) + group-by ---------- */
