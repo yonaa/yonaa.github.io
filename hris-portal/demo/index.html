@@ -455,6 +455,9 @@ const REQ = [
  ['E03', 'leave', { type: 'sick', from: '2026-12-21', to: '2026-12-21', part: 'full', days: 1, reason: 'Fever', letter: '' }],
  ['E08', 'advance', { amount: 3000000, months: 3, reason: 'School fees' }],
 ].forEach(([by, kind, x], i) => REQ.push({ id: 'RQ-26' + (50 + i), kind, by, at: addDays(TODAY_S, -1 - (i % 3)), ...x, status: 'pending', log: [[addDays(TODAY_S, -1 - (i % 3)), 'Sent']] }));
+// leave in other teams, decided by their own supervisors; the company view lists it
+[['E12', 'approved', 'annual', '2026-12-28', '2026-12-30', 3], ['E31', 'approved', 'annual', '2026-12-28', '2026-12-31', 4], ['E40', 'pending', 'annual', '2027-01-04', '2027-01-05', 2], ['E21', 'pending', 'marriage', '2027-01-06', '2027-01-08', 3],
+].forEach(([by, status, type, from, to, n], i) => REQ.push({ id: 'RQ-26' + (60 + i), kind: 'leave', by, at: '2026-12-17', type, from, to, part: 'full', days: n, reason: 'Family event', status, log: [['2026-12-17', 'Sent'], ...(status === 'approved' ? [['2026-12-18', `Approved by ${EM(EM(by).sup).n}`]] : [])] }));
 
 const EXP_CATS = { 'Fuel & toll': 1500000, Travel: 5000000, Meals: 250000, 'Client entertainment': 1000000, 'Phone & data': 300000, Parking: 200000 };
 const CARE = { limit: 15000000, cats: ['Outpatient', 'Dental', 'Glasses', 'Lab tests', 'Maternity'], used: 2825000 };
