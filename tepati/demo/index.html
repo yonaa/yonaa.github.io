@@ -188,7 +188,7 @@ const akibat = x => { const o = []; if (x.type === 'mundur') return t('Jadwal ti
 const sebab = id => { const c = cause(st, S, id); if (!c) return t('Waktu pengerjaannya lebih panjang daripada sisa waktu sampai tanggal janji.', 'The work itself takes longer than the time left before the promised date.');
   const by = c.by.slice(-3).map(pes), a = t(`Menunggu ${kerja(c.wait)} di ${mn(c.j.m)}`, `It waits ${kerja(c.wait)} for ${mn(c.j.m)}`);
   return a + (c.down ? t(', karena mesin itu sedang berhenti', ', because that machine is down') + (by.length ? t(` dan ${dan(by)} masuk lebih dulu.`, ` and ${dan(by)} ${by.length > 1 ? 'go' : 'goes'} first.`) : '.') : by.length ? t(`, karena ${dan(by)} masuk lebih dulu.`, `, because ${dan(by)} ${by.length > 1 ? 'go' : 'goes'} first.`) : '.'); };
-const simpan = () => ls.set(KEY, JSON.stringify({ st, undo: undo.slice(-20) })), kabar = s => { const e = $('#toast'); e.textContent = s; e.hidden = false; clearTimeout(kabar.t); kabar.t = setTimeout(() => e.hidden = true, 3500); };
+const simpan = () => ls.set(KEY, JSON.stringify({ st, undo: undo.slice(-20) })), kabar = s => { const e = $('#toast'); e.textContent = s; e.hidden = false; clearTimeout(kabar.t); kabar.t = setTimeout(() => e.hidden = true, 6000); };
 function ubah(n, log) { undo.push(copy(st)); st = copy(n); st.log.push(log); pilih = null; opsi = 0; memo = {}; simpan(); gambar(); }
 
 function jalur(list, a, n, P, { prev, focus } = {}) { // P = plan to draw, prev = plan before the change (dashed)

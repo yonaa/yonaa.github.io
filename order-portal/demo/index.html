@@ -746,7 +746,7 @@ const toast = (msg, undo) => {
   const el = toastEl(); el.hidden = false;
   el.innerHTML = `<span>${esc(msg)}</span>${undo ? `<button class="link" id="undo">${t('Undo')}</button>` : ''}`;
   if (undo) $('#undo').onclick = () => { if (undoSnap) Object.assign(S, JSON.parse(undoSnap)); undoSnap = null; save(); el.hidden = true; reR(); };
-  clearTimeout(tT); tT = setTimeout(() => el.hidden = true, 6000);
+  clearTimeout(tT); tT = setTimeout(() => el.hidden = true, undo ? 10000 : 6000);
 };
 const dlg = (html, onOk, onClick) => {
   const d = $('#dlg'); d.innerHTML = `<form method="dialog">${html}</form>`;

@@ -1,0 +1,1 @@
+import{d as t,c as a,e as n,S as s,t as i,a as o}from"./index-WLml7dkC.js";const c=["title"],p=t({__name:"AbbreviationHint",props:{text:{},meaning:{}},setup(e){return(r,m)=>(o(),a("abbr",{class:"ab",title:n(s)(e.meaning)},i(e.text),9,c))}});export{p as _};
