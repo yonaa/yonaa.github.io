@@ -1,0 +1,1 @@
+import{d as a,c as o,H as t,t as r,k as n,a as l,I as p}from"./index-FnqijRB4.js";const _=a({__name:"ScoreBadge",props:{score:{}},setup(e){const s=e,c=n(()=>p(s.score));return(m,i)=>(l(),o("span",{class:"sc",style:t({"--c":c.value.c})},r(e.score),5))}});export{_};
