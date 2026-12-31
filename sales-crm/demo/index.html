@@ -354,6 +354,9 @@ tr.bon td{background:var(--nsoft)}
 .compact .spd,.compact .mev,.compact .agi,.compact .att,.compact .drow,.compact .trr,.compact .fcr{padding:6px 0}.compact .nitem{padding:8px 14px}
 .compact .tl{gap:10px}.compact .dl{gap:6px 12px}.compact .cald{min-height:88px}
 .compact .drwb{padding:15px 15px 20px;gap:12px}.compact .drwb h2{font-size:20px}.compact .mbox{padding:18px;gap:12px}
+#form .bhs{align-self:flex-end}.bhs{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:9px;flex:none;align-self:center}.bhs button{min-width:38px;min-height:34px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 13px inherit;font-family:inherit;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}
+@media(min-width:721px){header>.row{min-width:0}header>.row>.gs{flex:0 1 280px;min-width:140px}header .search{width:auto}header h1{flex:none;max-width:45%}}@media(min-width:721px) and (max-width:1400px){.askb span:first-of-type{display:none}}
+#userMenu .bhs{display:none;margin:6px 14px}@media(max-width:1100px){header>.row>.bhs{display:none}#userMenu .bhs{display:flex}.bhs button{min-height:44px;min-width:48px}#userMenu .bhs button{flex:1}}
 </style>
 </head>
 <body>
@@ -365,6 +368,7 @@ tr.bon td{background:var(--nsoft)}
   <div class="s muted">© 2026 Kalandra · Jakarta</div>
  </div>
  <form id="form">
+  <div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia">ID</button></div>
   <div><svg class="logo" role="img" aria-label="SalesCRM" viewBox="0 0 1177 183" style="display:block;height:28px;width:auto;margin-bottom:28px"><use href="#rc-logo"/></svg><div style="font-size:24px;font-weight:600;color:var(--strong)">Sign in</div><div class="muted">Use your work email to continue.</div></div>
   <label class="field">Work email<input id="email" type="email" value="megasari@kalandra.example" autocomplete="username"></label>
   <label class="field">Password<input id="pw" type="password" value="demo2026" autocomplete="current-password"></label>
@@ -390,6 +394,7 @@ tr.bon td{background:var(--nsoft)}
     <div class="gs" id="gs"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="hq" type="search" role="combobox" aria-expanded="false" aria-controls="gsPop" aria-autocomplete="list" aria-label="Search deals, contacts, companies and team" placeholder="Search everything" autocomplete="off"><button type="button" class="kbd" id="cmdkBtn" data-cmdk aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /" aria-label="Open command menu">⌘K</button><button type="button" class="ghost ph" id="gsX" aria-label="Close search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></label><div class="pop" id="gsPop" role="listbox" aria-label="Search results" hidden></div></div>
     <button class="ghost ph" id="gsBtn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
     <button class="askb" id="askBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Ask SalesCRM"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>Ask SalesCRM</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button>
+    <div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia">ID</button></div>
     <span id="net"></span>
     <button class="ghost bell" id="bellBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="nbadge" id="bellN" hidden>0</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <button class="btn dk" id="logBtn" data-log><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Log activity</button>
@@ -406,6 +411,7 @@ tr.bon td{background:var(--nsoft)}
     <div class="head" style="padding:10px"><div><b style="color:var(--strong)">Megasari Lubis</b><div class="s muted">megasari@kalandra.example</div></div><button class="ghost" data-close aria-label="Close menu" style="width:32px;height:32px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <hr><button class="item" data-member="ML">My profile</button><button class="item" data-page="Insights">Insights</button><button class="item" data-page="Team">Team</button><button class="item" data-page="Settings">Notification settings</button>
     <button class="item" id="themeBtn" role="menuitemcheckbox" style="justify-content:space-between">Dark mode<span id="sw" class="sw"><i></i></span></button>
+    <div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia">ID</button></div>
     <hr><button class="item" id="signOut" style="color:var(--danger)">Sign out</button>
    </div>
   </header>
@@ -3549,6 +3555,2437 @@ document.addEventListener('focusout',x=>{if(x.target.id==='hq'&&x.relatedTarget&
 $('#moreList').innerHTML=`<button class="item" data-cmdk>${svg(I.search)}Search and commands</button><section id="moreFav" class="favs" aria-label="Favorites" style="margin:6px 0"></section>`+MORE.map(p=>`<button class="item" data-page="${p}">${svg(icons[p])}${p}</button>`).join('')+`<hr style="border:0;height:1px;background:var(--line2);margin:3px 0;width:100%"><button class="item" data-signout style="color:var(--danger)">${svg(I.out)}Sign out</button>`;
 $('#askSug').innerHTML=ASK.map(a=>`<button class="item s" data-ask="${e(a.q)}" style="font-size:13px;min-height:40px">${e(a.q)}</button>`).join('');
 render();
+
+/* ---------- Indonesian ----------
+   The app is written in English. In Indonesian mode every text that reaches the page is looked up in KAMUS (English|Indonesian).
+   # number  $ money  @ date  ~ name (person, company, deal, solution)  ^ any text, kept  * part that is translated too  _ same, lower case  {2} second part  = unchanged.
+   BELUM collects texts without a translation; bahasa.mjs fails on them. Original texts are kept, so switching back needs no reload. */
+let BHS='id';try{if(localStorage.getItem('tb-lang')==='en')BHS='en'}catch(x){}
+const KAMUS=`"auto" items tick themselves from deal data|Butir "otomatis" tercentang sendiri dari data deal
+# account(s)|# akun
+# activity synced|# aktivitas tersinkron
+# activities synced|# aktivitas tersinkron
+# approval(s) pending|# persetujuan tertunda
+# automation(s) ran|# otomatisasi berjalan
+# average-sized deal(s)|# deal ukuran rata-rata
+# BDVs|# BDV
+# branches|# cabang
+# breach|# pelanggaran
+# breaches|# pelanggaran
+# breaches incl. quotes sent late|# pelanggaran, termasuk penawaran yang terlambat dikirim
+# close-date slip(s)|# tanggal closing mundur
+# closed|# selesai
+# closed deal(s)|# deal selesai
+# companies|# perusahaan
+# company|# perusahaan
+# contact(s)|# kontak
+# d|# hr
+# d after the expected close|# hr setelah perkiraan closing
+# d late|terlambat # hr
+# d quiet|sepi # hr
+# d to close|# hr sampai closing
+# day(s)|# hari
+# day(s) ago|# hari lalu
+# day(s) faster|# hari lebih cepat
+# day(s) slower|# hari lebih lambat
+# day(s) left|sisa # hari
+# days on average|rata-rata # hari
+# day(s) so far|# hari sejauh ini
+# deal(s)|# deal
+# deal(s) ($)|# deal ($)
+# deals need attention|# deal perlu perhatian
+# deal needs attention|# deal perlu perhatian
+# deals quiet, closing, without a next task or stuck|# deal sepi, segera closing, tanpa tugas berikutnya, atau macet
+# document(s)|# dokumen
+# done this year|# selesai tahun ini
+# email from excluded domains hidden|# email dari domain yang dikecualikan disembunyikan
+# emails from excluded domains hidden|# email dari domain yang dikecualikan disembunyikan
+# internal email(s) hidden|# email internal disembunyikan
+# employees|# karyawan
+#+ employees|#+ karyawan
+#–# employees|#–# karyawan
+#–# days|#–# hari
+# events, newest first|# kejadian, terbaru dulu
+# file(s)|# berkas
+# in Contacts|# di Kontak
+# invoice(s)|# faktur
+# item(s)|# butir
+# items from # leads in this view.|# butir dari # prospek di tampilan ini.
+# km|# km
+# m|# m
+# km from the head office|# km dari kantor pusat
+# m from the head office|# m dari kantor pusat
+from the head office|dari kantor pusat
+# lead(s)|# prospek
+# lead(s) moved to *|# prospek dipindah ke *
+# lead(s) moved to trash|# prospek dipindah ke tempat sampah
+# lead(s) reassigned to ~|# prospek dialihkan ke ~
+# line(s)|# baris
+# logged|# tercatat
+# lost|# kalah
+# meetings and calls|# rapat dan telepon
+# member(s)|# anggota
+# merge into existing|# digabung ke yang ada
+# message(s)|# pesan
+# min|# mnt
+~# min|~# mnt
+# month(s)|# bulan
+# more|# lagi
+# new|# baru
+# new company|# perusahaan baru
+# of #|# dari #
+# of # checklist items done|# dari # butir daftar periksa selesai
+# of # done|# dari # selesai
+# of # projects late|# dari # proyek terlambat
+# of # roles|# dari # peran
+# open|# terbuka
+# open breachs|# pelanggaran terbuka
+# open breach|# pelanggaran terbuka
+# open deal(s)|# deal terbuka
+# open deal in progress.|# deal terbuka sedang berjalan.
+# open deals in progress.|# deal terbuka sedang berjalan.
+# open deals have had no activity for #+ days or are past their close date.|# deal terbuka tanpa aktivitas selama #+ hari atau sudah lewat tanggal closing.
+# open projects with # BDVs: align before contacting.|# proyek terbuka dengan # BDV: selaraskan dulu sebelum menghubungi.
+# overdue invoice(s)|# faktur lewat jatuh tempo
+# owner(s)|# penanggung jawab
+# pending|# tertunda
+# people|# orang
+# people will get it.|# orang akan menerimanya.
+# person will get it.|# orang akan menerimanya.
+# person under # logins|# orang di bawah # login
+# people under # logins|# orang di bawah # login
+# planned|# direncanakan
+# possible duplicate(s)|# kemungkinan ganda
+# project(s)|# proyek
+# project(s) with a go-live plan|# proyek dengan rencana go-live
+# quote(s)|# penawaran
+# recorded|# tercatat
+# requirement still open.|# syarat belum terpenuhi.
+# requirements still open.|# syarat belum terpenuhi.
+# rows.|# baris.
+# selected|# dipilih
+# skipped|# dilewati
+# skipped, no permission.|# dilewati, tanpa izin.
+# slip(s)|# kali mundur
+# stakeholders engaged at ~|# pemangku kepentingan terlibat di ~
+# steps so far|# langkah sejauh ini
+# step so far|# langkah sejauh ini
+# stop(s)|# perhentian
+# task(s)|# tugas
+# task(s) due or overdue|# tugas jatuh tempo atau terlambat
+# total|total #
+# verified on-site|# terverifikasi di lokasi
+# waiting now|# sedang menunggu
+# wd|# hk
+# won|# menang
+# won deals since Jan #|# deal menang sejak Jan {2}
+# won deals, created to signed|# deal menang, dari dibuat sampai ditandatangani
+# won in all|total # menang
+# won of # closed|# menang dari # selesai
+# won of # closed this quarter|# menang dari # selesai kuartal ini
+# won of # closed this quarter.|# menang dari # selesai kuartal ini.
+# working days left|sisa # hari kerja
+# working day left|sisa # hari kerja
+# year(s)|# tahun
+#% ext|#% eks
+#% int|#% int
+#% margin|margin #%
+#% of $ goal (#× Q# target)|#% dari sasaran $ (#× target Q#)
+#% of $ quota|#% dari kuota $
+#% of $ target|#% dari target $
+#% of $ target for this quarter|#% dari target $ kuartal ini
+#% of $ target per working day|#% dari target $ per hari kerja
+#% of previous|#% dari sebelumnya
+#% of the team’s won value|#% dari nilai menang tim
+#% on time|#% tepat waktu
+#% probability|peluang #%
+#% probability to close|peluang closing #%
+#+ contacts engaged|#+ kontak terlibat
+#+ contacts mapped|#+ kontak dipetakan
+#+ days|#+ hari
+#-year price lock waiting on pricing approval|Kunci harga # tahun menunggu persetujuan harga
+$ / day|$ / hari
+$ / year|$ / tahun
+$ a year|$ per tahun
+$ open|$ terbuka
+$ per effort-day|$ per hari kerja tim
+$ won|$ menang
+# average $)|# rata-rata $)
+(# average $)|(# rata-rata $)
+(# report(s))|(# bawahan)
+(BDV): # deals visible, # hidden.|(BDV): # deal terlihat, # tersembunyi.
+(Sub-lead): # deals visible, # hidden.|(Wakil ketua): # deal terlihat, # tersembunyi.
+(Sales lead): # deals visible, # hidden.|(Ketua sales): # deal terlihat, # tersembunyi.
+(Demo)|(Demo)
+(existing, matched by name)|(sudah ada, nama cocok)
+(no name)|(tanpa nama)
+(required when lost to a competitor)|(wajib kalau kalah dari pesaing)
+: no champion yet|: belum ada pendukung
+: no decision maker mapped|: pengambil keputusan belum dipetakan
+: single-threaded: only one contact mapped|: hanya satu kontak yang dipetakan
+< # days|< # hari
+@ (weekend)|@ (akhir pekan)
+@, no more emails|@, tidak ada email lagi
+A CSV export from Excel, Google Sheets or another CRM.|Ekspor CSV dari Excel, Google Sheets, atau CRM lain.
+A deal counts when it starts within # days of a campaign’s first email to one of its contacts.|Deal dihitung kalau dimulai dalam # hari setelah email pertama kampanye ke salah satu kontaknya.
+A geotag within # m of the company’s head office or a branch marks the visit as verified on-site.|Geotag dalam # m dari kantor pusat atau cabang menandai kunjungan sebagai terverifikasi di lokasi.
+A task is overdue|Ada tugas terlambat
+A to Z|A ke Z
+Z to A|Z ke A
+A withdrawal turns off WhatsApp, email, calls and campaigns.|Pencabutan izin mematikan WhatsApp, email, telepon, dan kampanye.
+about # min driving|sekitar # mnt berkendara
+Accept|Terima
+Account|Akun
+Account owner|Penanggung jawab akun
+Account synopsis|Ringkasan akun
+Account team|Tim akun
+Accounts|Akun
+Accounts not visited in # days|Akun yang tidak dikunjungi # hari
+accuracy ± # m|akurasi ± # m
+± # m|± # m
+Action|Tindakan
+Actions|Tindakan
+Active|Aktif
+Active projects|Proyek aktif
+Activities|Aktivitas
+Activities logged offline sync when you go back online.|Aktivitas yang dicatat saat luring tersinkron begitu Anda daring lagi.
+Activity|Aktivitas
+Activity (#)|Aktivitas (#)
+Activity during the wait|Aktivitas selama menunggu
+activity logged during each wait|aktivitas yang tercatat selama tiap masa tunggu
+Activity preview|Pratinjau aktivitas
+Add a KPI, bar, line, funnel, bullet or text widget.|Tambah widget KPI, batang, garis, corong, bullet, atau teks.
+Add address|Tambah alamat
+Add condition|Tambah syarat
+Add contact|Tambah kontak
+Add email|Tambah email
+Add line|Tambah baris
+Add mutual action plan step|Tambah langkah rencana bersama
+Add next task|Tambah tugas berikutnya
+Add one|Tambah
+Add one in Contacts|Tambah di Kontak
+Add phone number|Tambah nomor telepon
+Add step|Tambah langkah
+Add task to ~|Tambah tugas ke ~
+Add the steps you and the client agree on, from today to signature.|Tambahkan langkah yang disepakati dengan klien, dari hari ini sampai tanda tangan.
+Add the widgets you want to watch.|Tambahkan widget yang ingin dipantau.
+Add to buying center|Tambah ke tim pembeli
+Add to buying center: # more at ~|Tambah ke tim pembeli: # lagi di ~
+Add to favorites|Tambah ke favorit
+Add widget|Tambah widget
+added a note about ~: *|menambah catatan tentang ~: *
+Additional Info|Info tambahan
+Address|Alamat
+Addresses|Alamat
+Adjacent value|Nilai serumpun
+Advance on overdue|Majukan kalau terlambat
+Age|Umur
+Age # d|Umur # hr
+Age total|Total umur
+Agree final contract terms with ~|Sepakati syarat akhir kontrak dengan ~
+Agree this plan with ~|Sepakati rencana ini dengan ~
+Agreed by email|Setuju lewat email
+Agreed in person|Setuju saat bertemu
+Agreed on a call|Setuju lewat telepon
+Agreed on WhatsApp|Setuju lewat WhatsApp
+Agreed: ~ sends * by @.|Disepakati: ~ mengirim * paling lambat @.
+a requirements checklist|daftar periksa kebutuhan
+a revised timeline|jadwal yang direvisi
+a rough budget range|perkiraan kisaran anggaran
+the updated payment terms|syarat pembayaran terbaru
+Agriculture|Pertanian
+*: # other account(s) in the pipeline|*: # akun lain di pipeline
+*: #% win rate, # closed|*: tingkat menang #%, # selesai
+*: too few closed deals, # closed|*: deal selesai terlalu sedikit, # selesai
+AI suggestions|Saran AI
+AI suggestions for|Saran AI untuk
+AI suggestions for ~|Saran AI untuk ~
+AI summary|Ringkasan AI
+Akta|=
+Align before contacting.|Selaraskan dulu sebelum menghubungi.
+All|Semua
+All (#)|Semua (#)
+All campaigns|Semua kampanye
+All conditions (AND)|Semua syarat (DAN)
+All contacts|Semua kontak
+All deals|Semua deal
+All deals in the BDV team|Semua deal di tim BDV
+All emails for ~|Semua email ~
+All fields are required.|Semua kolom wajib diisi.
+All leads|Semua prospek
+All phone numbers for ~|Semua nomor telepon ~
+All requirements are met.|Semua syarat terpenuhi.
+All sectors|Semua sektor
+All stages|Semua tahap
+All tasks on this deal|Semua tugas di deal ini
+All time|Sepanjang waktu
+Allowed|Diizinkan
+Allowed: *|Diizinkan: *
+Already in SalesCRM|Sudah ada di SalesCRM
+Also in|Juga di
+Alternate|Alternatif
+Amount|Jumlah
+An existing company or contact with the same name is reused.|Perusahaan atau kontak dengan nama yang sama dipakai ulang.
+An overdue follow-up is slowing the deal|Tindak lanjut yang terlambat memperlambat deal
+An unsubscribe link is added to every email.|Setiap email diberi tautan berhenti berlangganan.
+And|Dan
+Answer IT questionnaire|Jawab kuesioner TI
+Any condition (OR)|Salah satu syarat (ATAU)
+Any deal|Deal apa pun
+any industry|industri apa pun
+any relationship|hubungan apa pun
+Any value|Nilai apa pun
+Anyone|Siapa saja
+Appearance|Tampilan
+Apply filter|Terapkan filter
+Approval|Persetujuan
+Approval: # late projects, # days late in total|Persetujuan: # proyek terlambat, total # hari
+*: # late project(s), # day(s) late in total|*: # proyek terlambat, total # hari
+Approve the #-year price lock for ~|Setujui kunci harga # tahun untuk ~
+Approve the pending pricing today (waiting # days)|Setujui harga yang tertunda hari ini (sudah menunggu # hari)
+Ask|Tanya
+Ask about your pipeline|Tanya soal pipeline Anda
+Ask for an introduction to the budget owner|Minta diperkenalkan ke pemegang anggaran
+Ask Sales|Tanya Sales
+Ask SalesCRM|Tanya SalesCRM
+Ask SalesCRM below, or try a company, person, deal, city or page name.|Tanya SalesCRM di bawah, atau coba nama perusahaan, orang, deal, kota, atau halaman.
+Ask SalesCRM: “^”|Tanya SalesCRM: “^”
+Ask your workspace admin for an invite.|Minta undangan ke admin ruang kerja Anda.
+Ask ~ (champion) for an intro to the decision maker|Minta ~ (pendukung) memperkenalkan ke pengambil keputusan
+Ask ~ to introduce the budget owner at ~|Minta ~ memperkenalkan pemegang anggaran di ~
+Asked by email|Diminta lewat email
+Asked in person|Diminta saat bertemu
+Asked on a call|Diminta lewat telepon
+Asked on WhatsApp|Diminta lewat WhatsApp
+Asked to call back later|Minta ditelepon lagi nanti
+Assign to|Tugaskan ke
+Assign to…|Tugaskan ke…
+Assigned by|Ditugaskan oleh
+Assigned to me (#)|Ditugaskan ke saya (#)
+Assignee|Pelaksana
+Assistant|Asisten
+at|di
+at least|minimal
+at most|maksimal
+at ~|di ~
+Attention|Perhatian
+auto|otomatis
+automation “^”: *|otomatisasi “^”: *
+Notified ~|Memberi tahu ~
+Email “Proposal sent” to ~, sends #|Email “Proposal terkirim” ke ~, dikirim #
+Email “Proposal sent” to ~|Email “Proposal terkirim” ke ~
+Posted in #delivery-handover; *|Diposting di #delivery-handover; *
+Posted in #delivery-handover|Diposting di #delivery-handover
+Delivery project created in Kick-off|Proyek pengiriman dibuat di Kick-off
+Task for ~: *|Tugas untuk ~: *
+Automations|Otomatisasi
+Automations, gates, import|Otomatisasi, gerbang, impor
+Average|Rata-rata
+Average age (days)|Rata-rata umur (hari)
+average days|rata-rata hari
+Average deal size|Rata-rata nilai deal
+Average logins per person, # days|Rata-rata login per orang, # hari
+Average margin, won|Rata-rata margin, menang
+Average time to close|Rata-rata waktu closing
+Average value|Rata-rata nilai
+Average value of *: –.|Rata-rata nilai *: –.
+Average value of *: $.|Rata-rata nilai *: $.
+Average win score|Rata-rata skor menang
+Average win score of *: –.|Rata-rata skor menang *: –.
+Average win score of *: Win #.|Rata-rata skor menang *: Menang #.
+Back|Kembali
+Back in favorites|Kembali ke favorit
+Back online|Daring lagi
+Back to ~|Kembali ke ~
+Back to filtered leads|Kembali ke prospek yang disaring
+Back to live data|Kembali ke data langsung
+Back to mapping|Kembali ke pemetaan
+Back to previous preview|Kembali ke pratinjau sebelumnya
+Back to your own access|Kembali ke akses Anda sendiri
+Back to *|Kembali ke *
+Bank|=
+Banking|Perbankan
+Banking and finance deals over $|Deal perbankan dan keuangan di atas $
+Banking sector|Sektor perbankan
+Bar chart|Diagram batang
+BDV team|Tim BDV
+before today|sebelum hari ini
+Best case|Terbaik
+Best case $|Terbaik $
+Best profit per effort-day|Laba terbaik per hari kerja tim
+Big deals ≥ Rp#M|Deal besar ≥ Rp#jt
+billing and delivery|penagihan dan pengiriman
+Board|Papan
+Book a presales slot this week; escalate to ~ if none is free|Pesan jadwal presales minggu ini; eskalasi ke ~ kalau penuh
+Book a qualification call with ~|Jadwalkan telepon kualifikasi dengan ~
+Book first meeting|Jadwalkan pertemuan pertama
+Bottleneck|Hambatan
+bottleneck|hambatan
+bottleneck highlighted|hambatan disorot
+Bottleneck stage|Tahap penghambat
+Branch|Cabang
+Branch companies|Perusahaan cabang
+Branch sales, lead routing and SLA tracking|Penjualan cabang, pembagian prospek, dan pemantauan SLA
+Branch visit: loan process walkthrough|Kunjungan cabang: peninjauan proses kredit
+Branches|Cabang
+Budget confirmed by the client|Anggaran dikonfirmasi klien
+Budget cut or moved|Anggaran dipotong atau dialihkan
+*: # lost, $|*: # kalah, $
+Budget owner|Pemegang anggaran
+Budget range known|Kisaran anggaran diketahui
+Build a demo dataset for the data workshop|Siapkan data demo untuk lokakarya data
+Bulk actions|Tindakan massal
+Bulk change undone|Perubahan massal dibatalkan
+Bullet vs target|Bullet vs target
+Business need captured|Kebutuhan bisnis tercatat
+Busy|Sibuk
+Buying center|Tim pembeli
+Buying center: # of # roles mapped|Tim pembeli: # dari # peran dipetakan
+Buying role|Peran pembelian
+by|oleh
+By|Oleh
+By lead source|Menurut sumber prospek
+By lost reason|Menurut alasan kalah
+By owner|Menurut penanggung jawab
+By sector|Menurut sektor
+By solution|Menurut solusi
+By stage|Menurut tahap
+by ~|oleh ~
+by ~ (you)|oleh ~ (Anda)
+Café POS demo|Demo Café POS
+Calendar|Kalender
+Call|Telepon
+Call logged on ~|Telepon tercatat di ~
+Call ~ today to close the overdue step: *|Telepon ~ hari ini untuk menyelesaikan langkah yang terlambat: *
+Call, meeting, visit or email|Telepon, rapat, kunjungan, atau email
+Calls, emails, meetings and visits|Telepon, email, rapat, dan kunjungan
+Campaign|Kampanye
+Campaigns|Kampanye
+Campaigns only go to people who allowed them.|Kampanye hanya dikirim ke orang yang mengizinkan.
+Campaigns to deal value|Dari kampanye ke nilai deal
+Can move to trash|Boleh memindah ke tempat sampah
+Can reassign|Boleh mengalihkan
+Can receive campaigns.|Boleh menerima kampanye.
+Can you send it by @?|Bisa dikirim paling lambat @?
+Cancel|Batal
+Cancelled|Dibatalkan
+Canned rules for this prototype, built from ~’s tasks, risks and stakeholders.|Aturan tetap untuk prototipe ini, disusun dari tugas, risiko, dan pemangku kepentingan ~.
+Canned rules for this prototype; no model is called.|Aturan tetap untuk prototipe ini; tidak memanggil model AI.
+Can’t move to * yet|Belum bisa pindah ke *
+Case study potential|Berpotensi jadi studi kasus
+Champion|Pendukung
+Champion identified|Pendukung ditemukan
+Champion identified in the buying center|Pendukung ditemukan di tim pembeli
+Champion mapped|Pendukung dipetakan
+Champion on our side|Pendukung di pihak kita
+Change|Ubah
+Change the lines to change the value.|Ubah barisnya untuk mengubah nilainya.
+Change view|Ganti tampilan
+changed @|diubah @
+Changes since @ (last week and this week).|Perubahan sejak @ (minggu lalu dan minggu ini).
+Channel|Saluran
+Check discount approval for final pricing|Cek persetujuan diskon untuk harga akhir
+Check POS integration|Cek integrasi POS
+Check-in|=
+Check-in call|Telepon sapa
+check-in call|telepon sapa
+Check-in on a quiet deal|Menyapa deal yang sepi
+Check-in time|Waktu check-in
+Checked automatically|Diperiksa otomatis
+Checks daily at #|Diperiksa tiap hari pukul #
+Choose a reason|Pilih alasan
+Choose how they asked.|Pilih cara mereka meminta.
+Choose how they agreed.|Pilih cara mereka setuju.
+Choose one|Pilih satu
+Choose the company’s city|Pilih kota perusahaan
+Choose which column holds the name.|Pilih kolom yang berisi nama.
+Chose an in-house build|Memilih membangun sendiri
+City|Kota
+Clear all|Hapus semua
+Clear filter: *|Hapus filter: *
+with|dengan
+without|tanpa
+With|Dengan
+Without|Tanpa
+Close month: @|Bulan closing: @
+Decision maker on a deal|Pengambil keputusan di sebuah deal
+Delivery late|Pengiriman terlambat
+Expected close this quarter|Perkiraan closing kuartal ini
+Group: *|Grup: *
+Lost to *|Kalah dari *
+Moved back since @|Mundur sejak @
+Need attention: quiet, closing, no next task or stuck|Perlu perhatian: sepi, segera closing, tanpa tugas, atau macet
+No contact in #+ days|Tanpa kontak #+ hari
+Open > # months (#+ days)|Terbuka > # bulan (#+ hari)
+Open > # months|Terbuka > # bulan
+Open, closing in @|Terbuka, closing @
+Open, no activity for #+ days|Terbuka, tanpa aktivitas #+ hari
+Owner is ~ and Value at least #|Penanggung jawab adalah ~ dan Nilai minimal #
+Owner is ~ or Value at least #|Penanggung jawab adalah ~ atau Nilai minimal #
+Passed through *|Melewati *
+Open (any stage)|Terbuka (tahap apa pun)
+Stuck: over #× stage median or no touch in #+ days|Macet: lebih dari #× median tahap atau tanpa kontak #+ hari
+over #× stage median or no touch in #+ days|lebih dari #× median tahap atau tanpa kontak #+ hari
+Value ≥ $|Nilai ≥ $
+Waited in *|Menunggu di *
+Won by ~|Dimenangkan ~
+Clear overdue tasks or reschedule them|Selesaikan atau jadwalkan ulang tugas yang terlambat
+Clear search and filters|Hapus pencarian dan filter
+Clear selection|Batalkan pilihan
+Client|Klien
+Client budget committee meets monthly|Komite anggaran klien bertemu tiap bulan
+Client confirmed they received the proposal|Klien mengonfirmasi sudah menerima proposal
+Client data readiness|Kesiapan data klien
+Client emails and calendar meetings from the team’s connected work accounts show here automatically.|Email klien dan rapat kalender dari akun kerja tim yang tersambung tampil otomatis di sini.
+Client emails and meetings sync from each BDV’s work account and show on contact, company and deal pages.|Email dan rapat klien tersinkron dari akun kerja tiap BDV dan tampil di halaman kontak, perusahaan, dan deal.
+Client IT security review|Tinjauan keamanan TI klien
+Client legal|Legal klien
+Client legal reviewing the contract and data processing addendum|Legal klien meninjau kontrak dan adendum pemrosesan data
+*: # deal(s), # day(s) waiting|*: # deal, menunggu # hari
+Client not available|Klien tidak tersedia
+Client procurement|Pengadaan klien
+Client question: *|Pertanyaan klien: *
+how many sites need to go live in the first phase|berapa lokasi yang harus go-live di fase pertama
+payment terms and the price lock|syarat pembayaran dan kunci harga
+the implementation timeline in the proposal|jadwal implementasi di proposal
+whether the budget is approved for next year|apakah anggaran tahun depan sudah disetujui
+Our main question is *.|Pertanyaan utama kami: *.
+Client restructuring, project paused|Restrukturisasi klien, proyek dihentikan sementara
+Close|Tutup
+close @|closing @
+Close as won|Tutup sebagai menang
+Close command menu|Tutup menu perintah
+Close date|Tanggal closing
+Close date has passed|Tanggal closing sudah lewat
+Close date slipped|Tanggal closing mundur
+*: # deal(s), $|*: # deal, $
+Close date slips|Kemunduran tanggal closing
+Close menu|Tutup menu
+Close month|Bulan closing
+Close preview|Tutup pratinjau
+Close reason|Alasan penutupan
+Close search|Tutup pencarian
+Close status|Status penutupan
+Closed|Selesai
+closed the deal as won at $|menutup deal sebagai menang senilai $
+closed the deal – contract signed|menutup deal – kontrak ditandatangani
+Closed – Won|Menang
+Closed – Won…|Menang…
+Closed – Lost|Kalah
+Closes in # day(s)|Closing dalam # hari
+Closing|Closing
+closing|segera closing
+Closing this month|Closing bulan ini
+Closing this quarter|Closing kuartal ini
+Coffee meeting near the ^ office|Temu kopi dekat kantor ^
+Cold call|Telepon dingin
+Cold call (handled by|Telepon dingin (ditangani
+Collapse group, *|Lipat grup, *
+Expand group, *|Buka grup, *
+Column in file|Kolom di berkas
+Column total|Total kolom
+Column total: *|Total kolom: *
+average value|rata-rata nilai
+average win score|rata-rata skor menang
+weighted (value × win score)|tertimbang (nilai × skor menang)
+Weighted (value × win score)|Tertimbang (nilai × skor menang)
+Weighted (value × win score) of *: $.|Tertimbang (nilai × skor menang) *: $.
+Combine conditions.|Gabungkan syarat.
+Comfort|Lega
+Comma or semicolon separated, first row = column names.|Dipisah koma atau titik koma, baris pertama = nama kolom.
+Command menu|Menu perintah
+Comments|Komentar
+Comments (#)|Komentar (#)
+Commercial terms agreed|Syarat komersial disepakati
+Commit|Komitmen
+Commit $|Komitmen $
+Commit = won + commit; best case adds best-case deals; pipeline adds the rest.|Komitmen = menang + komitmen; terbaik menambah deal terbaik; pipeline menambah sisanya.
+Compact|Rapat
+Compact fits more rows on screen.|Mode Rapat memuat lebih banyak baris di layar.
+Companies|Perusahaan
+Company|Perusahaan
+Company documents|Dokumen perusahaan
+Company group|Grup perusahaan
+Company preview|Pratinjau perusahaan
+Company profile|Profil perusahaan
+Competing option on this deal|Pesaing di deal ini
+Competing option: *|Pilihan pesaing: *
+Competitor: *|Pesaing: *
+Competitors noted|Pesaing tercatat
+HubSpot|=
+Salesforce|=
+Zoho CRM|=
+Odoo|=
+SAP Business One|=
+Microsoft Dynamics #|=
+Microsoft #|=
+In-house build|Bangun sendiri
+Local system integrator|Integrator sistem lokal
+Salesforce (via a local integrator)|Salesforce (lewat integrator lokal)
+Not captured yet|Belum tercatat
+Condition|Syarat
+Condition #|Syarat #
+Confirm budget|Konfirmasi anggaran
+Confirm *|Konfirmasi *
+Confirmed by the deal owner|Dikonfirmasi penanggung jawab deal
+Confirmed the meeting time|Mengonfirmasi waktu rapat
+confirmed: budget confirmed by the client|mengonfirmasi: anggaran dikonfirmasi klien
+connected on LinkedIn and saved the contact|terhubung di LinkedIn dan menyimpan kontak
+Connected: needs follow-up|Tersambung: perlu tindak lanjut
+Connected: positive|Tersambung: positif
+Connection|Koneksi
+Connection and sync|Koneksi dan sinkronisasi
+Contact|Kontak
+Contact in the last # days|Kontak dalam # hari terakhir
+Contact note|Catatan kontak
+Contact overview|Ringkasan kontak
+Contact overview saved|Ringkasan kontak disimpan
+Contact preview|Pratinjau kontak
+Contact profile|Profil kontak
+Contact to keep|Kontak yang dipertahankan
+Contacts|Kontak
+Contacts and companies stay shared across the team, so anyone can find an existing client before adding a duplicate.|Kontak dan perusahaan dipakai bersama satu tim, jadi siapa pun bisa menemukan klien yang sudah ada sebelum menambah data ganda.
+Contacts views|Tampilan kontak
+Contract review with legal|Tinjauan kontrak dengan legal
+Contract signature|Tanda tangan kontrak
+Coordinates|Koordinat
+Copied ^|^ disalin
+Copy|Salin
+Copy email ^|Salin email ^
+Copy phone number ^|Salin nomor telepon ^
+Copy share link (Demo)|Salin tautan berbagi (Demo)
+Correlation in past deals, not proof of cause.|Korelasi di deal lampau, bukan bukti sebab.
+Create|Buat
+Create a follow-up task|Buat tugas tindak lanjut
+Create a lead to start a playbook.|Buat prospek untuk memulai panduan.
+Create a task|Buat tugas
+Create as a new contact|Buat sebagai kontak baru
+Create lead|Buat prospek
+Create quotation|Buat penawaran
+Create quotation for ~|Buat penawaran untuk ~
+Create rule|Buat aturan
+Create task|Buat tugas
+Create the delivery project in Kick-off|Buat proyek pengiriman di Kick-off
+Created|Dibuat
+Created in *|Dibuat di *
+created quotation ^ ($)|membuat penawaran ^ ($)
+created the lead (source: *)|membuat prospek (sumber: *)
+manual entry|entri manual
+Manual entry|Entri manual
+Outbound email|Email keluar
+referral at Jakarta FinTech Week|rujukan di Jakarta FinTech Week
+Referral|Rujukan
+Website form|Formulir situs
+Existing client|Klien lama
+Event: ^|Acara: ^
+LinkedIn|=
+CSV file|Berkas CSV
+Cumulative value closed|Nilai closing kumulatif
+Current|Saat ini
+Current company|Perusahaan saat ini
+Current project opportunity|Peluang proyek saat ini
+Current role|Peran saat ini
+current waits by party|yang ditunggu saat ini menurut pihak
+Custom deliverables|Hasil kerja khusus
+Custom tabs reset|Tab khusus dikembalikan
+Customer|Pelanggan
+Cycle time by BDV|Waktu siklus menurut BDV
+Cycle time by sector|Waktu siklus menurut sektor
+Cycle time by solution|Waktu siklus menurut solusi
+Daily average income this quarter.|Rata-rata pendapatan harian kuartal ini.
+Daily average income, this quarter|Rata-rata pendapatan harian, kuartal ini
+Dark mode|Mode gelap
+darker = higher|lebih gelap = lebih tinggi
+Dashboard|Dasbor
+Date|Tanggal
+Dates are relative to today, so the filter stays current in a saved view.|Tanggal dihitung dari hari ini, jadi filter tetap berlaku di tampilan tersimpan.
+Days|Hari
+Days after the first email|Hari setelah email pertama
+Days in each stage vs team median|Hari di tiap tahap vs median tim
+days late|hari terlambat
+Days since last visit|Hari sejak kunjungan terakhir
+days waiting|hari menunggu
+Days without activity|Hari tanpa aktivitas
+Days, condition #|Hari, syarat #
+Deal|=
+deal|=
+deals|deal
+Deals|Deal
+Deal age|Umur deal
+Deal aging, open deals|Umur deal, deal terbuka
+Deal is won|Deal dimenangkan
+Deal moves to a stage|Deal pindah ke suatu tahap
+Deal name|Nama deal
+Deal or contact|Deal atau kontak
+Deal owner|Penanggung jawab deal
+Deal preview|Pratinjau deal
+Deal speed|Kecepatan deal
+Deal timeline|Linimasa deal
+Deal value|Nilai deal
+Deal value (Rp)|Nilai deal (Rp)
+deal value, Rp M|nilai deal, Rp jt
+Deal with company and PIC|Deal dengan perusahaan dan PIC
+Deals by stage|Deal menurut tahap
+Deals in their team|Deal di timnya
+Deals moved by teammates|Deal yang dipindah rekan tim
+Deals started|Deal dimulai
+Deals started after this campaign|Deal yang dimulai setelah kampanye ini
+Deals that changed stage|Deal yang pindah tahap
+Deals that need attention|Deal yang perlu perhatian
+Deals waiting now|Deal yang sedang menunggu
+Decision date agreed|Tanggal keputusan disepakati
+Decision maker|Pengambil keputusan
+Decision maker identified|Pengambil keputusan ditemukan
+Decision maker identified in the buying center|Pengambil keputusan ditemukan di tim pembeli
+Decision maker mapped|Pengambil keputusan dipetakan
+Decision maker met before Proposal|Bertemu pengambil keputusan sebelum Proposal
+Decision makers|Pengambil keputusan
+Deeper analysis lives in the Win rate, Sales cycle, Deal speed, Pipeline flow and Forecast tabs.|Analisis lebih dalam ada di tab Tingkat menang, Siklus penjualan, Kecepatan deal, Arus pipeline, dan Prakiraan.
+Default view|Tampilan bawaan
+Delay cause by stage|Penyebab keterlambatan menurut tahap
+Delete|Hapus
+Delete forever|Hapus selamanya
+Delete tab|Hapus tab
+Delete “^” forever?|Hapus “^” selamanya?
+Deleted by ~ on @.|Dihapus ~ pada @.
+deleted by ~, @|dihapus ~, @
+Deleted deals stay here for # days with their activity, tasks and documents, then they are removed for good.|Deal yang dihapus disimpan di sini selama # hari beserta aktivitas, tugas, dan dokumennya, lalu dihapus permanen.
+Deleted tab “^”|Tab “^” dihapus
+Delivery|Pengiriman
+Delivery #% done|Pengiriman #% selesai
+Delivery milestone #%|Tonggak pengiriman #%
+Delivery on time|Pengiriman tepat waktu
+Delivery steering meeting|Rapat pengarah pengiriman
+Delivery team channel|Kanal tim pengiriman
+Delivery: on time vs late|Pengiriman: tepat waktu vs terlambat
+Demo|=
+Demo answers about your pipeline|Jawaban demo tentang pipeline Anda
+demo clock at @|jam demo @
+demo data|data demo
+Demo for the core team|Demo untuk tim inti
+demo for the core team|demo untuk tim inti
+demo location|lokasi demo
+Demo or site visit in the first # days|Demo atau kunjungan lokasi dalam # hari pertama
+Demo: in the real app the file is scanned and filed under Company documents|Demo: di aplikasi asli berkas dipindai dan disimpan di Dokumen perusahaan
+Demo: share link copied|Demo: tautan berbagi disalin
+Demo: showing a simulated location near ~.|Demo: menampilkan lokasi simulasi di dekat ~.
+Derived from # line items.|Dihitung dari # baris.
+Describe the step.|Jelaskan langkahnya.
+Design & prep hours|Jam desain & persiapan
+Detail oriented; reads every clause and asks for references.|Teliti; membaca setiap pasal dan meminta referensi.
+Details|Rincian
+details shared as metadata by ~|rincian dibagikan sebagai metadata oleh ~
+Detected risks|Risiko terdeteksi
+device GPS|GPS perangkat
+Device location|Lokasi perangkat
+Differences under # days or with fewer than # deals on a side are shown as no clear difference.|Selisih di bawah # hari atau dengan kurang dari # deal di salah satu sisi ditampilkan sebagai tidak jelas bedanya.
+Direct reports|Bawahan langsung
+Disc.|Disk.
+Discount %|Diskon %
+Discount above #% waiting on pricing approval|Diskon di atas #% menunggu persetujuan harga
+Discount must be between # and #%.|Diskon harus antara # dan #%.
+Discovery call|Telepon penjajakan
+Discovery call or meeting booked|Telepon atau rapat penjajakan dijadwalkan
+Discovery call with ~|Telepon penjajakan dengan ~
+Discussed * for ~ with ~.|Membahas * untuk ~ dengan ~.
+budget and timeline|anggaran dan jadwal
+pricing and contract terms|harga dan syarat kontrak
+requirements|kebutuhan
+the proposal|proposal
+I wanted to follow up on * for ~.|Saya ingin menindaklanjuti * untuk ~.
+Dismiss|Abaikan
+Distance|Jarak
+Distances are straight-line estimates from company coordinates × # for roads, at # km/h city traffic.|Jarak adalah perkiraan garis lurus dari koordinat perusahaan × # untuk jalan, dengan lalu lintas kota # km/jam.
+Distribution|Distribusi
+Distributor networks and seasonal supply planning|Jaringan distributor dan perencanaan pasokan musiman
+Documents|Dokumen
+Documents unlock after a deal is won|Dokumen terbuka setelah deal dimenangkan
+Domain focus|Fokus bidang
+Domain to exclude|Domain yang dikecualikan
+Done|Selesai
+Don’t import|Jangan impor
+dots, or tap them, to change stage|titiknya, atau ketuk, untuk mengganti tahap
+Down payment #%|Uang muka #%
+Download PDF|Unduh PDF
+Draft|Draf
+Draft the data processing addendum|Susun adendum pemrosesan data
+Drag a card by its|Seret kartu lewat
+Drag a card, or use its move button, to change stage|Seret kartu, atau pakai tombol pindahnya, untuk mengganti tahap
+Drag a widget by its handle, or use its menu to move it.|Seret widget lewat pegangannya, atau pakai menunya untuk memindahkan.
+Drag to reorder|Seret untuk mengurutkan
+Drag to reorder *|Seret untuk mengurutkan *
+Drag, or tap to move|Seret, atau ketuk untuk memindahkan
+Due|Tenggat
+Due @|Tenggat @
+due @|tenggat @
+Due date|Tanggal tenggat
+Due in (days)|Tenggat dalam (hari)
+Duplicate|Gandakan
+Duplicate tab|Gandakan tab
+Duplicated as “^” (only you)|Digandakan sebagai “^” (hanya Anda)
+e.g.|mis.
+Each owner decides how much teammates see.|Setiap penanggung jawab menentukan seberapa banyak yang dilihat rekan tim.
+Earlier|Sebelumnya
+Edit|Ubah
+Edit addresses|Ubah alamat
+Edit contact overview|Ubah ringkasan kontak
+Edit emails|Ubah email
+Edit filter|Ubah filter
+Edit phone numbers|Ubah nomor telepon
+Edit step|Ubah langkah
+Edit widget|Ubah widget
+Education|Pendidikan
+Effort|Usaha
+Email|=
+Email # (leave the subject empty to skip)|Email # (kosongkan subjek untuk melewati)
+Email # on @|Email # pada @
+Email #, sent today|Email #, dikirim hari ini
+Email #|Email #
+Email cancelled|Email dibatalkan
+Email sent|Email terkirim
+emailed ~ (template: Proposal sent, sent by automation)|mengirim email ke ~ (templat: Proposal terkirim, dikirim otomatis)
+emailed ~ (template: *)|mengirim email ke ~ (templat: *)
+emailed ~: *|mengirim email ke ~: *
+sent recap and next steps|mengirim rangkuman dan langkah berikutnya
+shared a case study|membagikan studi kasus
+Emails|Email
+Emails & meetings|Email & rapat
+Emails sent|Email terkirim
+Emails wait # minutes in the run history so they can be cancelled.|Email menunggu # menit di riwayat supaya masih bisa dibatalkan.
+Emails where every participant is on @kalandra.example, or on an excluded domain, never show on client records.|Email yang semua pesertanya di @kalandra.example, atau di domain yang dikecualikan, tidak pernah tampil di data klien.
+Emails with anyone on these domains never sync to records, e.g. a confidential client or personal addresses.|Email dengan siapa pun di domain ini tidak pernah tersinkron, misalnya klien rahasia atau alamat pribadi.
+Emails with ^ are hidden from records|Email dengan ^ disembunyikan
+End-user lead|Ketua pengguna akhir
+Energy|Energi
+Enter|=
+Enter a domain like example.co.id|Isi domain seperti example.co.id
+Enter a number for condition #.|Isi angka untuk syarat #.
+Enter a valid email, like name@company.co.id.|Isi email yang benar, misalnya name@company.co.id.
+Enter *|Masuk *
+Esc|=
+Estimated revenue|Perkiraan pendapatan
+Estimated value (Rp million)|Perkiraan nilai (Rp juta)
+Event|Acara
+Event registration|Pendaftaran acara
+Every channel is off|Semua saluran mati
+Every contact at ~ is mapped.|Semua kontak di ~ sudah dipetakan.
+Every deal has recent activity and a next step.|Setiap deal punya aktivitas terbaru dan langkah berikutnya.
+Every lead, every deal, one pipeline.|Semua prospek, semua deal, satu pipeline.
+Every run is logged and can be reverted.|Setiap jalan tercatat dan bisa dikembalikan.
+Everything|Semuanya
+Everything you log is saved to the server right away.|Semua yang Anda catat langsung disimpan ke server.
+Exclude domain|Kecualikan domain
+Excluded domains|Domain yang dikecualikan
+Executive sponsor|Sponsor eksekutif
+Existing client (handled by|Klien lama (ditangani
+Exit criterion reopened|Syarat keluar dibuka lagi
+Exit preview|Keluar pratinjau
+Expected close|Perkiraan closing
+Expected close (open deals)|Perkiraan closing (deal terbuka)
+Expected close @ is under # days away|Perkiraan closing @ kurang dari # hari lagi
+Expected close @|Perkiraan closing @
+External|Eksternal
+External (client side)|Eksternal (pihak klien)
+External delay|Keterlambatan eksternal
+F&B|=
+Facebook|=
+Facebook profile|Profil Facebook
+Favorites|Favorit
+Favours clear, data-driven tools the team adopts without training|Menyukai alat yang jelas dan berbasis data, yang bisa dipakai tim tanpa pelatihan
+Field, condition #|Kolom, syarat #
+Filter|=
+Filter activities by kind|Saring aktivitas menurut jenis
+Filter by owner|Saring menurut penanggung jawab
+Filter by sector|Saring menurut sektor
+Filter by stage|Saring menurut tahap
+Filter leads|Saring prospek
+Final pricing approval|Persetujuan harga akhir
+Final pricing call|Telepon harga akhir
+Final value (Rp M)|Nilai akhir (Rp jt)
+Finance|Keuangan
+Financial services|Jasa keuangan
+*: median # day(s) to close, # won|*: median # hari sampai closing, # menang
+Finish it to move the deal.|Selesaikan untuk memindahkan deal.
+Finish them to move the deal.|Selesaikan semuanya untuk memindahkan deal.
+Finished|Selesai
+First Meet|Temu Awal
+First meet|Temu awal
+* deals close about #% of the time in this pipeline|Deal di * berakhir closing sekitar #% di pipeline ini
+* playbook|Panduan *
+* session – ~|Sesi * – ~
+*: # days on average, # deal(s)|*: rata-rata # hari, # deal
+*: # days on average, # deal(s), bottleneck|*: rata-rata # hari, # deal, hambatan
+*: # day(s) so far, team median #|*: # hari sejauh ini, median tim #
+*: # day(s) so far, team median #, over median|*: # hari sejauh ini, median tim #, di atas median
+*: # day(s), team median #|*: # hari, median tim #
+*: # day(s), team median #, over median|*: # hari, median tim #, di atas median
+*: # internal and # external waiting days|*: # hari tunggu internal dan # eksternal
+First meeting held and logged|Pertemuan pertama terlaksana dan tercatat
+First meeting recap|Rangkuman pertemuan pertama
+First pain point heard|Masalah pertama terdengar
+First value|Nilai pertama
+Focus this week: move Proposal Sent deals with a decision maker into Negotiation.|Fokus minggu ini: pindahkan deal Proposal Terkirim yang punya pengambil keputusan ke Negosiasi.
+Follow up|Tindak lanjuti
+Follow up on proposal|Tindak lanjuti proposal
+Follow up with the PIC|Tindak lanjuti dengan PIC
+Follow up: no activity for # days|Tindak lanjuti: tanpa aktivitas # hari
+Follow up: no activity for N days|Tindak lanjuti: tanpa aktivitas N hari
+Follow-up after a meeting|Tindak lanjut setelah rapat
+Follow-up call on open questions|Telepon lanjutan soal pertanyaan terbuka
+Follow-up call with procurement|Telepon lanjutan dengan pengadaan
+Follow-up call – ~|Telepon lanjutan – ~
+for ~|untuk ~
+Forecast|Prakiraan
+Forecast category|Kategori prakiraan
+Forecast quarter|Kuartal prakiraan
+Forgot password?|Lupa kata sandi?
+Founded|Berdiri
+from|dari
+from # line items|dari # baris
+From activity|Dari aktivitas
+from delivery|dari pengiriman
+From team medians: time left in * plus each later stage.|Dari median tim: sisa waktu di * ditambah tiap tahap berikutnya.
+full list on My day|daftar lengkap di Hari saya
+Full playbook|Panduan lengkap
+Full width|Lebar penuh
+Funnel (bars)|Corong (batang)
+FY# budget must be committed before @|Anggaran FY# harus dikunci sebelum @
+Gap|Selisih
+Gatekeeper|Penjaga gerbang
+Generate account brief|Buat ringkasan akun
+Geotag|=
+Give a date, today or earlier.|Isi tanggal, hari ini atau sebelumnya.
+Give the campaign a name.|Beri nama kampanye.
+Give the rule a name.|Beri nama aturan.
+Give the widget a title.|Beri judul widget.
+Go|Buka
+Go offline|Luring
+Go online|Daring
+Go online and sync #|Daring dan sinkronkan #
+Go-live #%|Go-live #%
+Go-live @|Go-live @
+gone|hilang
+Gone quiet (#)|Menjadi sepi (#)
+Good morning ~, it’s ~ from Kalandra.|Selamat pagi ~, saya ~ dari Kalandra.
+Good morning, ~|Selamat pagi, ~
+Google Meet|=
+Google Workspace|=
+Microsoft Teams|=
+WhatsApp|=
+Instagram|=
+Great, thank you.|Baik, terima kasih.
+grey = fewer than # closed deals|abu-abu = kurang dari # deal selesai
+Gross margin on won deals|Margin kotor deal yang dimenangkan
+Group by|Kelompokkan
+Group roll-up|Rekap grup
+Part of the|Bagian dari grup
+group.|.
+Grouped by buying role|Dikelompokkan menurut peran pembelian
+Grouped by close month|Dikelompokkan menurut bulan closing
+Grouped by company|Dikelompokkan menurut perusahaan
+Grouped by forecast category|Dikelompokkan menurut kategori prakiraan
+Grouped by owner|Dikelompokkan menurut penanggung jawab
+Grouped by sector|Dikelompokkan menurut sektor
+Grouped by solution|Dikelompokkan menurut solusi
+Grouped by stage|Dikelompokkan menurut tahap
+Hand over to delivery: scope, PICs and signed contract|Serahkan ke tim pengiriman: ruang lingkup, PIC, dan kontrak
+Handover to delivery|Serah terima ke pengiriman
+Handover to delivery: kick-off|Serah terima ke pengiriman: kick-off
+has # open deal worth $, the largest|punya # deal terbuka senilai $, yang terbesar
+has # open deals worth $, the largest|punya # deal terbuka senilai $, yang terbesar
+has bought before|pernah membeli
+has no open deals, and $ won to date.|tidak punya deal terbuka, dan $ dimenangkan sampai hari ini.
+has not bought yet|belum pernah membeli
+have|punya
+Head office|Kantor pusat
+Head office only.|Hanya kantor pusat.
+Health, education & public|Kesehatan, pendidikan & publik
+Healthcare|Kesehatan
+held the first meeting at ~ HQ with ~ and the IT team|mengadakan pertemuan pertama di kantor pusat ~ dengan ~ dan tim TI
+held the first meeting with ~|mengadakan pertemuan pertama dengan ~
+Held: needs internal discussion|Terlaksana: perlu dibahas di internal
+Held: next step agreed|Terlaksana: langkah berikutnya disepakati
+^ is now the primary email|^ sekarang email utama
+Hide internal emails (only @kalandra.example participants)|Sembunyikan email internal (hanya peserta @kalandra.example)
+High|Tinggi
+High priority|Prioritas tinggi
+Medium priority|Prioritas sedang
+Low priority|Prioritas rendah
+High priority with activity in the last # days|Prioritas tinggi dengan aktivitas dalam # hari terakhir
+High to low|Tinggi ke rendah
+Low to high|Rendah ke tinggi
+History (#)|Riwayat (#)
+Hospitality|Perhotelan
+hours|jam
+How they agreed|Cara mereka setuju
+How they asked|Cara mereka meminta
+I can prepare * so your team can review it internally.|Saya bisa menyiapkan * supaya tim Anda bisa meninjaunya di internal.
+I have about fifteen minutes.|Saya punya sekitar lima belas menit.
+Icon (optional)|Ikon (opsional)
+If several campaigns fit, the latest one gets it.|Kalau beberapa kampanye cocok, yang terbaru yang dihitung.
+Impact|Dampak
+Implementation|Implementasi
+Import # contact(s)|Impor # kontak
+Import as|Impor sebagai
+Import contacts|Impor kontak
+Import CSV|Impor CSV
+Import ^ as|Impor ^ sebagai
+Import undone|Impor dibatalkan
+Imported|Diimpor
+Imported: # new contacts, # merged, # new company|Diimpor: # kontak baru, # digabung, # perusahaan baru
+# new contacts, # merged|# kontak baru, # digabung
+In # days|Dalam # hari
+In delivery|Dalam pengiriman
+in *, # project(s) in delivery, and $ won to date.|di *, # proyek dalam pengiriman, dan $ dimenangkan sampai hari ini.
+in *, and $ won to date.|di *, dan $ dimenangkan sampai hari ini.
+In kick-off, delivery or live|Di kick-off, pengiriman, atau live
+in the last … days|dalam … hari terakhir
+in the next … days|dalam … hari ke depan
+more than … days ago|lebih dari … hari lalu
+In trash|Di tempat sampah
+Inbound website form (handled by|Formulir situs masuk (ditangani
+Industrial & property|Industri & properti
+industries grouped into sectors|industri dikelompokkan ke sektor
+Industry|Industri
+Influencer|Pemberi pengaruh
+Infrastructure & logistics|Infrastruktur & logistik
+ing|.
+ing sector|.
+Insights|Wawasan
+Insights sections|Bagian wawasan
+Insights tab|Tab wawasan
+Integration|Integrasi
+Internal|Internal
+Internal (our side)|Internal (pihak kita)
+Internal delay|Keterlambatan internal
+Internal name|Nama internal
+Internal note: buying signals|Catatan internal: sinyal membeli
+Internal note: org chart update|Catatan internal: pembaruan struktur organisasi
+Internal or external delay|Keterlambatan internal atau eksternal
+Internal presales|Presales internal
+Internal pricing/approval|Harga/persetujuan internal
+Internal resource|Sumber daya internal
+Internal roles involved|Peran internal yang terlibat
+Internal SLA by person|SLA internal menurut orang
+Internal: approval diskon ~|=
+Introduction (handled by|Perkenalan (ditangani
+Invoice follow-up|Tindak lanjut faktur
+Invoices|Faktur
+is|adalah
+is empty|kosong
+is not|bukan
+is predicted to close after @ at the team’s usual stage pace.|diperkirakan closing setelah @ dengan kecepatan tahap tim yang biasa.
+Is this still a good time?|Apakah waktunya masih pas?
+issued @|terbit @
+It is now in *.|Sekarang di *.
+It needs a mouse and a wide window, so phones and touch screens always use Comfort.|Mode ini butuh tetikus dan jendela lebar, jadi HP dan layar sentuh selalu memakai Lega.
+IT sign-off|Persetujuan TI
+Item|Butir
+Its activity, tasks and documents go too.|Aktivitas, tugas, dan dokumennya ikut terhapus.
+I’ll copy your ^ as well.|Saya tembuskan juga ke atasan terkait di tim Anda (^).
+Job title|Jabatan
+Join the IT workshop as executive sponsor|Ikut lokakarya TI sebagai sponsor eksekutif
+Keep me signed in|Biarkan saya tetap masuk
+Keep ~|Pertahankan ~
+Kick-off|=
+Kick-off meeting|Rapat kick-off
+Known since|Dikenal sejak
+KPI number|Angka KPI
+Label|=
+Large ticket ($) may slip to the next budget cycle|Nilai besar ($) bisa mundur ke siklus anggaran berikutnya
+last # days|# hari terakhir
+Last # days|# hari terakhir
+Last # months|# bulan terakhir
+Last active|Terakhir aktif
+Last activity|Aktivitas terakhir
+Last contact|Kontak terakhir
+Last contact: none logged yet.|Kontak terakhir: belum ada yang tercatat.
+Last quarter|Kuartal lalu
+last sync @|sinkron terakhir @
+last today, #|terakhir hari ini, #
+last @|terakhir @
+last yesterday|terakhir kemarin
+last never|belum pernah
+Last touch|Kontak terakhir
+Last updated|Terakhir diperbarui
+Last updated by|Terakhir diperbarui oleh
+Last visit|Kunjungan terakhir
+Late|Terlambat
+Late by reason|Terlambat menurut alasan
+Late projects|Proyek terlambat
+Latest first|Terbaru dulu
+latest first|terbaru dulu
+Oldest first|Terlama dulu
+Soonest first|Terdekat dulu
+soonest first|terdekat dulu
+Latitude|Lintang
+Longitude|Bujur
+Layout|Tata letak
+Layout: *|Tata letak: *
+lead|prospek
+Lead|Prospek
+leads|prospek
+Leads|Prospek
+Lead detail|Rincian prospek
+Lead Qualification|Kualifikasi
+Lead source|Sumber prospek
+Lead source captured|Sumber prospek tercatat
+Lead “^” added to *|Prospek “^” ditambahkan ke *
+Leads list filtered by “^”|Daftar prospek disaring menurut “^”
+Leads the BDV team|Memimpin tim BDV
+Leads view|Tampilan prospek
+Leads views|Tampilan prospek
+Legal review booked|Tinjauan legal dijadwalkan
+Legal review completed|Tinjauan legal selesai
+Legal review meeting with ~ and legal team|Rapat tinjauan legal dengan ~ dan tim legal
+Legal review of contract and DPA|Tinjauan legal kontrak dan DPA
+Legal review of the contract|Tinjauan legal kontrak
+Legal review with ~, ~ and the legal team|Tinjauan legal dengan ~, ~, dan tim legal
+Legal template review on our side|Tinjauan templat legal di pihak kita
+Legend|Keterangan
+Lifetime won|Total dimenangkan
+Likelihood|Kemungkinan
+Line items|Baris penawaran
+Line over time|Garis menurut waktu
+LinkedIn profile|Profil LinkedIn
+LinkedIn URL|URL LinkedIn
+Live|=
+live since @|live sejak @
+Loading *|Memuat *
+Location|Lokasi
+Location permission was denied or timed out.|Izin lokasi ditolak atau waktunya habis.
+log|catat
+Log|Catat
+Log as activity|Catat sebagai aktivitas
+Log email|Catat email
+Log meeting|Catat rapat
+Log outcome|Catat hasil
+Log visit|Catat kunjungan
+Log activity|Catat aktivitas
+Log call|Catat telepon
+Logged|Tercatat
+logged a call with ~ on mobile ^: *|mencatat telepon dengan ~ di ponsel ^: *
+logged a call with ~: *|mencatat telepon dengan ~: *
+legal review of the proposal starts @|tinjauan legal proposal dimulai @
+follow-up call on open questions|telepon lanjutan soal pertanyaan terbuka
+pricing call|telepon harga
+logged meeting: * session – ~|mencatat rapat: Sesi * – ~
+Logins, # days|Login, # hari
+Logistics|Logistik
+Longest silence|Sepi terlama
+longest silence # day(s)|sepi terlama # hari
+Lost|Kalah
+Lost @|Kalah @
+Lost by sector|Kalah menurut sektor
+Lost date|Tanggal kalah
+Lost deals|Deal kalah
+Lost reason|Alasan kalah
+Lost to a competitor on features|Kalah dari pesaing soal fitur
+Lost to a competitor on price|Kalah dari pesaing soal harga
+Lost to a competitor on price (Odoo)|Kalah dari pesaing soal harga (Odoo)
+Lost to HubSpot on price|Kalah dari HubSpot soal harga
+Budget moved to a core banking upgrade|Anggaran dialihkan ke pembaruan core banking
+marked the deal lost: *|menandai deal kalah: *
+Low|Rendah
+Medium|Sedang
+Low win score (<#)|Skor menang rendah (<#)
+Mailbox|Kotak surat
+Mailbox & calendar sync|Sinkronisasi kotak surat & kalender
+Manufacturing|Manufaktur
+Map|Peta
+Map columns|Petakan kolom
+Map of Indonesia: ~ head office in ^ and # branches|Peta Indonesia: kantor pusat ~ di ^ dan # cabang
+Map of Indonesia: ~ head office in ^|Peta Indonesia: kantor pusat ~ di ^
+Map the buying center|Petakan tim pembeli
+Mark * done|Tandai selesai: *
+Mark ~ follow-up call done|Tandai selesai: Telepon lanjutan ~
+Mark as accepted|Tandai diterima
+Mark as lost|Tandai kalah
+Mark as lost…|Tandai kalah…
+Mark as sent|Tandai terkirim
+Mark replied|Tandai dibalas
+Reply: ^|Balas: ^
+marked quotation ^ as sent|menandai penawaran ^ sebagai terkirim
+marker = #% for this solution|penanda = #% untuk solusi ini
+marker = median|penanda = median
+marker = SLA # working days|penanda = SLA # hari kerja
+marker = team # d|penanda = tim # hr
+marker = team average #%|penanda = rata-rata tim #%
+Max|Maks
+Max value|Nilai maks
+Measure|Ukuran
+med #|med #
+Median|=
+Median by owner|Median menurut penanggung jawab
+median days to close|median hari sampai closing
+Median value|Nilai median
+Meeting|Rapat
+Meeting logged as activity|Rapat dicatat sebagai aktivitas
+Meetings|Rapat
+Meetings and calls|Rapat dan telepon
+Members|Anggota
+Mentions in comments|Sebutan di komentar
+Merge|Gabungkan
+merge fields are filled in from the deal|kolom gabungan diisi dari deal
+Merge undone|Penggabungan dibatalkan
+Merge: fill blanks, add new numbers|Gabung: isi yang kosong, tambah nomor baru
+Merging keeps the first contact, adds the other one’s numbers, emails and notes, and moves its deals over.|Penggabungan mempertahankan kontak pertama, menambah nomor, email, dan catatan kontak lain, lalu memindahkan deal-nya.
+Message|Pesan
+Message body kept private by ~|Isi pesan dirahasiakan oleh ~
+Message ~|Kirim pesan ke ~
+Met the IT team on site.|Bertemu tim TI di lokasi.
+Met the PIC (meeting, visit or call logged)|Bertemu PIC (rapat, kunjungan, atau telepon tercatat)
+met ~: *|bertemu ~: *
+online requirements session|sesi kebutuhan daring
+steering check-in|pertemuan pengarah
+Steering check-in|Pertemuan pengarah
+Metadata only|Hanya metadata
+Metric|Metrik
+Min|=
+Min value|Nilai min
+Mine|Milik saya
+Minimum value (Rp M)|Nilai minimum (Rp jt)
+Missing|Kurang
+Mitigation|Mitigasi
+Mobile|Ponsel
+Mobile: ^ (unreachable)|Ponsel: ^ (tidak bisa dihubungi)
+Mobile: ^|Ponsel: ^
+Office: ^|Kantor: ^
+More|Lainnya
+More actions for *|Tindakan lain untuk *
+Most profitable for least effort|Paling untung dengan usaha paling kecil
+Move|Pindah
+Move anyway|Tetap pindahkan
+Move ^ work out of spreadsheets and give management one weekly view.|Memindahkan pekerjaan ^ dari spreadsheet dan memberi manajemen satu tampilan mingguan.
+Move deal|Pindahkan deal
+Move deal to trash|Pindahkan deal ke tempat sampah
+Move earlier|Geser lebih awal
+Move later|Geser lebih akhir
+Move selected open leads to stage|Pindahkan prospek terbuka yang dipilih ke tahap
+Move stage|Pindah tahap
+Move the deal forward|Majukan deal
+Move to stage…|Pindah ke tahap…
+Move to trash|Pindah ke tempat sampah
+Move to *|Pindah ke *
+Move ~ to|Pindahkan ~ ke
+Move ~ to another stage|Pindahkan ~ ke tahap lain
+Moved back|Mundur
+Moved back to *|Mundur ke *
+Moved back: * → *|Mundur: * → *
+Moved forward|Maju
+Moved forward to *|Maju ke *
+Moved forward: * → *|Maju: * → *
+moved the deal back to *|memundurkan deal ke *
+moved the deal to *|memindahkan deal ke *
+moved the deal to * (bulk edit)|memindahkan deal ke * (ubah massal)
+Movements|Pergerakan
+Moving back and marking lost are never blocked.|Memundurkan dan menandai kalah tidak pernah diblokir.
+Mutual action plan|Rencana bersama
+Mutual action plan shared|Rencana bersama dibagikan
+My activities|Aktivitas saya
+My day|Hari saya
+My Negotiation deals|Deal Negosiasi saya
+My open deals by stage|Deal terbuka saya menurut tahap
+My open pipeline|Pipeline terbuka saya
+*: $, # open deal(s).|*: $, # deal terbuka.
+My profile|Profil saya
+My quota|Kuota saya
+My tasks|Tugas saya
+My team|Tim saya
+My tickets (#)|Tiket saya (#)
+My win rate|Tingkat menang saya
+*: #%, # won of # closed this quarter.|*: #%, # menang dari # selesai kuartal ini.
+Myself (~, Sales lead)|Saya sendiri (~, Ketua sales)
+n #|n #
+n < #|n < #
+National brand, large staff base|Merek nasional, karyawan banyak
+Need|Kebutuhan
+Need attention|Perlu perhatian
+Need attention: #, of # open deals.|Perlu perhatian: #, dari # deal terbuka.
+Need written down|Kebutuhan ditulis
+Negotiation|Negosiasi
+Never visited|Belum pernah dikunjungi
+New|Baru
+New campaign|Kampanye baru
+New company only.|Hanya untuk perusahaan baru.
+New company: ^|Perusahaan baru: ^
+New custom tab|Tab khusus baru
+New deals|Deal baru
+New Insights tab|Tab wawasan baru
+New playbook|Panduan baru
+New rule|Aturan baru
+New segment|Segmen baru
+Next action|Tindakan berikutnya
+Next best action|Tindakan terbaik berikutnya
+Next meeting|Rapat berikutnya
+Next meeting booked|Rapat berikutnya dijadwalkan
+Next month|Bulan berikutnya
+Next moves & suggested playbook|Langkah berikutnya & panduan yang disarankan
+next quarter|kuartal depan
+Next stage checklist|Daftar periksa tahap berikutnya
+Next stage: *|Tahap berikutnya: *
+Next step|Langkah berikutnya
+Next step for *|Langkah berikutnya untuk *
+Next week|Minggu depan
+Next working day, #|Hari kerja berikutnya, #
+Next: @, #|Berikutnya: @, #
+Next: *|Berikutnya: *
+NPWP, SIUP, NIB and the deed of establishment are collected once ~ signs.|NPWP, SIUP, NIB, dan akta pendirian dikumpulkan setelah ~ menandatangani.
+No|Tidak
+No account yet?|Belum punya akun?
+No activities yet.|Belum ada aktivitas.
+No activity for a number of days|Tanpa aktivitas selama beberapa hari
+No activity logged during this wait.|Tidak ada aktivitas tercatat selama masa tunggu ini.
+No adjacent accounts yet|Belum ada akun serumpun
+No answer, left a message|Tidak diangkat, meninggalkan pesan
+No branches recorded.|Tidak ada cabang tercatat.
+No champion yet|Belum ada pendukung
+No clear difference|Tidak jelas bedanya
+No closed deals|Tidak ada deal selesai
+No closed projects yet.|Belum ada proyek selesai.
+No closed projects.|Tidak ada proyek selesai.
+No contact for # days|Tanpa kontak # hari
+No contact in # days|Tanpa kontak # hari
+No contact logged yet|Belum ada kontak tercatat
+No deals in this stage.|Tidak ada deal di tahap ini.
+No decision / went silent|Tanpa keputusan / menghilang
+No decision maker mapped|Pengambil keputusan belum dipetakan
+No geotag|Tanpa geotag
+No invoices, projects or service contracts yet.|Belum ada faktur, proyek, atau kontrak layanan.
+No leads found|Prospek tidak ditemukan
+No leads match these filters.|Tidak ada prospek yang cocok dengan filter ini.
+No location captured yet.|Lokasi belum diambil.
+No logged activity yet.|Belum ada aktivitas tercatat.
+No logged contact for # days|Tanpa kontak tercatat # hari
+No matches for “^”|Tidak ada yang cocok dengan “^”
+No meetings yet|Belum ada rapat
+No name, skipped|Tanpa nama, dilewati
+No next task|Tanpa tugas berikutnya
+No open opportunity with ~.|Tidak ada peluang terbuka dengan ~.
+No open opportunity, so no live risks.|Tidak ada peluang terbuka, jadi tidak ada risiko.
+No open task.|Tidak ada tugas terbuka.
+No open tasks|Tidak ada tugas terbuka
+No other contacts at this company yet.|Belum ada kontak lain di perusahaan ini.
+No other projects here yet.|Belum ada proyek lain di sini.
+No other stakeholders recorded yet.|Belum ada pemangku kepentingan lain tercatat.
+No plan yet.|Belum ada rencana.
+No risks detected in the linked data.|Tidak ada risiko terdeteksi di data terkait.
+No running projects.|Tidak ada proyek berjalan.
+No synced emails or meetings yet.|Belum ada email atau rapat tersinkron.
+no visits yet|belum ada kunjungan
+No widgets yet|Belum ada widget
+No-show|Tidak hadir
+Non-profit|Nirlaba
+None|Tidak ada
+None booked|Belum ada jadwal
+None or not known|Tidak ada atau belum diketahui
+None yet|Belum ada
+Not asked|Belum ditanya
+Not met yet|Belum bertemu
+Not on a buying center|Tidak di tim pembeli
+Not PIC on any project yet.|Belum menjadi PIC di proyek mana pun.
+not sent yet|belum dikirim
+Not set|Belum diisi
+Not surveyed|Belum disurvei
+Not waiting|Tidak menunggu
+Not waiting on anyone|Tidak menunggu siapa pun
+Note|Catatan
+Note (optional)|Catatan (opsional)
+Notes (optional)|Catatan (opsional)
+Nothing done in this period yet.|Belum ada yang selesai di periode ini.
+Nothing done * yet.|Belum ada yang selesai _.
+Nothing overdue or due today.|Tidak ada yang terlambat atau jatuh tempo hari ini.
+Nothing planned.|Tidak ada rencana.
+Nothing waiting to sync.|Tidak ada yang menunggu sinkronisasi.
+Notification settings|Pengaturan notifikasi
+Notifications|Notifikasi
+Notifications, # unread|Notifikasi, # belum dibaca
+Notify|Beri tahu
+Now|Sekarang
+Number|Nomor
+Number called|Nomor yang ditelepon
+Number of deals|Jumlah deal
+Number, condition #|Angka, syarat #
+of #|dari #
+of # can be emailed|dari # bisa dikirimi email
+of # open deals|dari # deal terbuka
+of # project(s) theirs|dari # proyek miliknya
+of $ quota|dari kuota $
+Off|Mati
+On|Nyala
+Off-site|Di luar lokasi
+On-site|Di lokasi
+Offer a phased roll-out that fits FY# budget|Tawarkan peluncuran bertahap yang muat di anggaran FY#
+Office|Kantor
+Office visit: stakeholder intro|Kunjungan kantor: perkenalan pemangku kepentingan
+office visit: stakeholder intro|kunjungan kantor: perkenalan pemangku kepentingan
+on-site visit: process walkthrough|kunjungan lokasi: peninjauan proses
+Offline|Luring
+Online|Daring
+Offline, # pending sync|Luring, # menunggu sinkronisasi
+old tracker + SalesCRM|pelacak lama + SalesCRM
+Old tracker record|Catatan pelacak lama
+Omitted|Dilewati
+On or before the expected close|Pada atau sebelum perkiraan closing
+On pace|Sesuai laju
+On pace: # days in * (median #) — waiting on * since @.|Sesuai laju: # hari di * (median #) — menunggu * sejak @.
+On pace: # days in * (median #) — waiting on * since @|Sesuai laju: # hari di * (median #) — menunggu * sejak @
+On pace: # day(s) in * (median #)|Sesuai laju: # hari di * (median #)
+On time / on track|Tepat waktu / sesuai rencana
+On time or on track: # projects|Tepat waktu atau sesuai rencana: # proyek
+our pricing approval|persetujuan harga kita
+client procurement|pengadaan klien
+client legal|legal klien
+our presales team|tim presales kita
+the client|klien
+On-site: IT security questionnaire walkthrough|Di lokasi: pembahasan kuesioner keamanan TI
+One customer view for branch staff, lead routing from the mobile banking app, and SLA tracking for loan follow-ups across # branches.|Satu tampilan nasabah untuk staf cabang, pembagian prospek dari aplikasi mobile banking, dan pemantauan SLA tindak lanjut kredit di # cabang.
+Online requirements session|Sesi kebutuhan daring
+Only if (optional)|Hanya jika (opsional)
+Only me|Hanya saya
+Only one stakeholder engaged so far|Baru satu pemangku kepentingan yang terlibat
+Only when they agreed again after withdrawing.|Hanya kalau mereka setuju lagi setelah mencabut izin.
+Only ~ can change this view|Hanya ~ yang bisa mengubah tampilan ini
+Open|Terbuka
+Open # days, created @|Terbuka # hari, dibuat @
+Open all #|Buka semua #
+Open campaigns|Buka kampanye
+Open command menu|Buka menu perintah
+Open deal|Deal terbuka
+Open deals|Deal terbuka
+Open deals by stage|Deal terbuka menurut tahap
+Open deals by stage: New #, Lead Qualification #, First Meet #, Solutions Mapping #, Proposal Sent #, Negotiation #|Deal terbuka menurut tahap: Baru #, Kualifikasi #, Temu Awal #, Pemetaan Solusi #, Proposal Terkirim #, Negosiasi #
+Open full page|Buka halaman penuh
+Open in email app|Buka di aplikasi email
+Open in Google Maps|Buka di Google Maps
+Open in pipeline|Buka di pipeline
+Open items in this period, plus anything overdue|Butir terbuka di periode ini, ditambah yang terlambat
+Open more than # days|Terbuka lebih dari # hari
+Open more than # months|Terbuka lebih dari # bulan
+Open pipeline|Pipeline terbuka
+Open pipeline by owner and stage|Pipeline terbuka menurut penanggung jawab dan tahap
+Open pipeline by sector|Pipeline terbuka menurut sektor
+Open pipeline now|Pipeline terbuka sekarang
+Open pipeline value|Nilai pipeline terbuka
+Open pipeline, your team|Pipeline terbuka, tim Anda
+Open SLA breaches|Pelanggaran SLA terbuka
+Open tasks|Tugas terbuka
+Open template|Buka templat
+Open their board|Buka papannya
+Open value|Nilai terbuka
+Open WhatsApp|Buka WhatsApp
+Operations|Operasional
+Optional|Opsional
+Options|Pilihan
+Or|Atau
+Other|Lainnya
+Other (meals, gifts, hosting)|Lainnya (makan, hadiah, jamuan)
+Other PICs at ~|PIC lain di ~
+Other PICs on this project|PIC lain di proyek ini
+Other projects at this company|Proyek lain di perusahaan ini
+Other projects at ~|Proyek lain di ~
+Our solution|Solusi kita
+Outcome|Hasil
+Outlet operations, loyalty and repeat-visit programmes|Operasional gerai, loyalitas, dan program kunjungan ulang
+outlined = at or above team average|bergaris tepi = sama atau di atas rata-rata tim
+overall # d|keseluruhan # hr
+Overdue|Terlambat
+Overdue and due today|Terlambat dan jatuh tempo hari ini
+Overdue follow-up: *|Tindak lanjut terlambat: *
+Overdue task on this deal|Tugas terlambat di deal ini
+Override as sales lead|Lewati sebagai ketua sales
+overrode the * gate (budget confirmed by the client): ^|melewati gerbang * (anggaran dikonfirmasi klien): ^
+Own deals|Deal sendiri
+Own deals + deals of the people who report to them|Deal sendiri + deal bawahannya
+Own deals only|Hanya deal sendiri
+Owner|Penanggung jawab
+Owner (BDV)|Penanggung jawab (BDV)
+Owner’s supervisor|Atasan penanggung jawab
+Page|Halaman
+Pages|Halaman
+Paid|Lunas
+Pain confirmed by the client|Masalah dikonfirmasi klien
+Parent company|Perusahaan induk
+Password|Kata sandi
+Past collaborations|Kerja sama lampau
+Past meetings|Rapat lampau
+Pause|Jeda
+Pending sync|Menunggu sinkronisasi
+People|Orang
+per # staff|per # staf
+per # vehicles|per # kendaraan
+per branch|per cabang
+per module|per modul
+per plant|per pabrik
+per site|per lokasi
+per team of #|per tim # orang
+Period|Periode
+Permission|Izin
+Permission recorded for ~|Izin ~ tercatat
+Permission to contact|Izin dihubungi
+Permission withdrawn|Izin dicabut
+Person|Orang
+Personal|Pribadi
+Personality notes|Catatan kepribadian
+Pharma|Farmasi
+Phone|Telepon
+Phone / WA|Telepon / WA
+Phone numbers|Nomor telepon
+PIC contact|Kontak PIC
+PIC email|Email PIC
+PIC email and phone captured|Email dan telepon PIC tercatat
+PIC has a phone number or email|PIC punya nomor telepon atau email
+PIC name|Nama PIC
+PIC on|PIC di
+PIC phone|Telepon PIC
+PIC title|Jabatan PIC
+PICs|PIC
+PIC|=
+Pick a deal or contact first to list the people at that company.|Pilih deal atau kontak dulu untuk menampilkan orang di perusahaan itu.
+Pick the competitor who won the deal.|Pilih pesaing yang memenangkan deal.
+Pipeline|=
+Pipeline $|=
+Pipeline flow|Arus pipeline
+Pipeline funnel, deals created in #|Corong pipeline, deal dibuat tahun #
+Pipeline moves this week|Pergerakan pipeline minggu ini
+Pipeline view|Tampilan pipeline
+Pipeline views|Tampilan pipeline
+Planned @|Rencana @
+Planned @ → forecast @|Rencana @ → prakiraan @
+Planned @ → live @|Rencana @ → live @
+Planned account visit|Rencana kunjungan akun
+Planned at ~ office, ^|Rencana di kantor ~, ^
+Planned follow-up call|Rencana telepon lanjutan
+Planned site visit|Rencana kunjungan lokasi
+Plant walk-through|Keliling pabrik
+Play recording|Putar rekaman
+Possible duplicate contacts|Kemungkinan kontak ganda
+Predicted close|Prediksi closing
+Prep|Persiapan
+Prepare demo environment|Siapkan lingkungan demo
+Prepared by|Disiapkan oleh
+Presales|=
+Presales slot pending since @|Jadwal presales tertunda sejak @
+Presales team busy on another bid|Tim presales sibuk di tender lain
+Press Enter to go there.|Tekan Enter untuk ke sana.
+Press Enter to run it.|Tekan Enter untuk menjalankannya.
+Preview|Pratinjau
+Preview as (Demo)|Lihat sebagai (Demo)
+Preview how SalesCRM behaves when the server does not respond.|Lihat perilaku SalesCRM saat server tidak menjawab.
+Preview in drawer|Pratinjau di panel
+Previewing as ~|Melihat sebagai ~
+Previous companies|Perusahaan sebelumnya
+Previous month|Bulan sebelumnya
+Price range|Kisaran harga
+Pricing approval pending since @|Persetujuan harga tertunda sejak @
+Pricing call|Telepon harga
+Pricing call with finance|Telepon harga dengan keuangan
+Primary|Utama
+Primary PIC|PIC utama
+primary: ^|utama: ^
+Printing|Percetakan
+Priority: *|Prioritas: *
+Priority|Prioritas
+Probability to close|Peluang closing
+Professional background|Latar belakang profesional
+Profile|Profil
+Project history with ~|Riwayat proyek dengan ~
+Project name|Nama proyek
+Project put on hold|Proyek ditunda
+Projected start|Perkiraan mulai
+Projects|Proyek
+Projects as PIC|Proyek sebagai PIC
+Property|Properti
+Proposal Sent|Proposal Terkirim
+Proposal sent|Proposal terkirim
+Proposal v# sent and confirmed|Proposal v# terkirim dan dikonfirmasi
+Proposal walk-through held|Pembahasan proposal terlaksana
+Proposal walkthrough|Pembahasan proposal
+Puts it on the map; the street address can be added later.|Menaruhnya di peta; alamat jalan bisa ditambah nanti.
+Q# # forecast: won in the quarter plus open deals closing by @ (overdue included), by forecast category.|Prakiraan Q# #: menang di kuartal ini ditambah deal terbuka yang closing sampai @ (termasuk yang terlambat), menurut kategori prakiraan.
+Q# won vs quota per BDV|Menang Q# vs kuota per BDV
+^ created as draft|^ dibuat sebagai draf
+^ marked as sent|^ ditandai terkirim
+^: requested @, sent @|^: diminta @, dikirim @
+Qty|Jml
+Qualification call|Telepon kualifikasi
+Qualification call or meeting logged|Telepon atau rapat kualifikasi tercatat
+qualified the lead: budget and timeline confirmed|mengualifikasi prospek: anggaran dan jadwal dikonfirmasi
+qualified the lead: FY# budget approved|mengualifikasi prospek: anggaran FY# disetujui
+Quarterly check-in|Pertemuan triwulanan
+Quarterly service review|Tinjauan layanan triwulanan
+Question|Pertanyaan
+Queued|Antre
+Quiet|Sepi
+Quiet # days|Sepi # hari
+Quiet #+ days, past or near the close date, no next task, or stuck over #× the stage median.|Sepi #+ hari, lewat atau dekat tanggal closing, tanpa tugas berikutnya, atau macet lebih dari #× median tahap.
+Quiet for # days: # days in * (median #) — waiting on * since @.|Sepi # hari: # hari di * (median #) — menunggu * sejak @.
+Quiet for # days: # days in * (median #).|Sepi # hari: # hari di * (median #).
+Quota|Kuota
+quota $|kuota $
+Quotation|Penawaran
+Quotation created|Penawaran dibuat
+Quotations|Penawaran
+Quote requested @, not sent yet|Penawaran diminta @, belum dikirim
+Quote sent|Penawaran terkirim
+Quote sent within # working days of request|Penawaran dikirim dalam # hari kerja sejak diminta
+quote turnaround, request → sent|waktu penawaran, diminta → dikirim
+Ran # time(s)|Berjalan # kali
+ran a solution mapping session|mengadakan sesi pemetaan solusi
+ran a solutions mapping workshop: # pilot branches chosen|mengadakan lokakarya pemetaan solusi: # cabang percontohan dipilih
+rate|tingkat
+Re-engage ~: send a recap with one clear next step|Hidupkan lagi ~: kirim rangkuman dengan satu langkah berikutnya yang jelas
+Ready for *.|Siap untuk *.
+Ready for *|Siap untuk *
+Reason (logged on the deal)|Alasan (dicatat di deal)
+Reason (required)|Alasan (wajib)
+reason picked at close|alasan yang dipilih saat ditutup
+Reassign selected leads to|Alihkan prospek yang dipilih ke
+Reassign to…|Alihkan ke…
+Recent|Terbaru
+Recent activity|Aktivitas terbaru
+Recent sales activities|Aktivitas penjualan terbaru
+Recent sales activity|Aktivitas penjualan terbaru
+Recently added|Baru ditambahkan
+Recommended|Disarankan
+Reconnect needed|Perlu disambungkan lagi
+Record new permission|Catat izin baru
+Record permission|Catat izin
+Recorded by|Dicatat oleh
+Recording|Rekaman
+Records updated|Data diperbarui
+Records updated this week|Data diperbarui minggu ini
+Reference call with ~|Telepon referensi dengan ~
+Reference for|Referensi untuk
+Referral (introduced by|Rujukan (diperkenalkan oleh
+Referral (partner event)|Rujukan (acara mitra)
+Regional, strong local network|Regional, jaringan lokal kuat
+Relationship first; expects face-to-face meetings before big steps.|Mengutamakan hubungan; ingin tatap muka sebelum langkah besar.
+Relationship origin|Asal hubungan
+Remind ~|Ingatkan ~
+Remove|Hapus
+Remove ~ from the buying center|Hapus ~ dari tim pembeli
+Remove condition #|Hapus syarat #
+Remove from favorites|Hapus dari favorit
+Remove line|Hapus baris
+Remove this address|Hapus alamat ini
+Remove this email|Hapus email ini
+Remove this phone number|Hapus nomor telepon ini
+Removed for good in # day(s).|Dihapus permanen dalam # hari.
+Removed “*”|“*” dihapus
+Rename|Ganti nama
+Rename tab|Ganti nama tab
+Rename view|Ganti nama tampilan
+Renewal check-in|Pertemuan perpanjangan
+Replied|Dibalas
+Replied: needs follow-up|Dibalas: perlu tindak lanjut
+Replied: positive|Dibalas: positif
+Reply|Balas
+Reporting line|Garis pelaporan
+Reporting lines|Garis pelaporan
+Reports to|Melapor ke
+Reports to you|Melapor ke Anda
+Reports to ~|Melapor ke ~
+Requests you assigned to teammates, with their status|Permintaan yang Anda tugaskan ke rekan tim, beserta statusnya
+Required to move|Wajib untuk pindah
+Requirements a deal must meet before it enters a stage.|Syarat yang harus dipenuhi deal sebelum masuk suatu tahap.
+Requirements for *|Syarat untuk *
+Requirements workshop with IT|Lokakarya kebutuhan dengan TI
+Requirements workshop, part #|Lokakarya kebutuhan, bagian #
+Rescheduled|Dijadwalkan ulang
+Research|Riset
+Reset|Kembalikan
+Reset custom tabs to the default|Kembalikan tab khusus ke bawaan
+Resource investment to date|Investasi sumber daya sampai hari ini
+Restore|Pulihkan
+Restore deal|Pulihkan deal
+restore within # days in Settings|pulihkan dalam # hari di Pengaturan
+restored the deal from the trash|memulihkan deal dari tempat sampah
+Result|Hasil
+Results|Hasil
+Retail|Ritel
+Retail & consumer|Ritel & konsumen
+Revert|Kembalikan
+Reverted|Dikembalikan
+Review|Tinjau
+Review # row(s)|Tinjau # baris
+Review and merge|Tinjau dan gabungkan
+Review import|Tinjau impor
+Review solution map|Tinjau peta solusi
+Review pricing and discount limits|Tinjau harga dan batas diskon
+Review the * exit criteria and agree the next step with ~|Tinjau syarat keluar * dan sepakati langkah berikutnya dengan ~
+Review the IT questionnaire answers|Tinjau jawaban kuesioner TI
+Risks|Risiko
+Risks & uncertainties|Risiko & ketidakpastian
+Role|Peran
+Role in the deal|Peran di deal
+Role on this deal|Peran di deal ini
+Roles and access|Peran dan akses
+Row #|Baris #
+Row #: what to do with the duplicate|Baris #: tindakan untuk data ganda
+Rp M|Rp jt
+Rule|Aturan
+rule adds a task after # quiet days.|menambah tugas setelah # hari sepi.
+Rule name|Nama aturan
+Rule restored|Aturan dipulihkan
+Rule “^” is on|Aturan “^” nyala
+Rule “^” is off|Aturan “^” mati
+Rule “^” deleted|Aturan “^” dihapus
+Rules (#)|Aturan (#)
+Rules do the routine follow-up for the team: when something happens to a deal, SalesCRM creates tasks, sends a template email or notifies people.|Aturan mengerjakan tindak lanjut rutin untuk tim: saat sesuatu terjadi pada deal, SalesCRM membuat tugas, mengirim email templat, atau memberi tahu orang.
+Rules: stage, aging, activity, buying center, competition.|Aturan: tahap, umur, aktivitas, tim pembeli, persaingan.
+Run a solution mapping session with ~’s team|Adakan sesi pemetaan solusi dengan tim ~
+Run history (#)|Riwayat jalan (#)
+Run now|Jalankan sekarang
+Running|Berjalan
+Running projects|Proyek berjalan
+Runs instantly|Langsung berjalan
+Sales & Service|Penjualan & Layanan
+Sales activities this week|Aktivitas penjualan minggu ini
+Sales activity|Aktivitas penjualan
+Sales cycle|Siklus penjualan
+Sales lead|Ketua sales
+Sub-lead|Wakil ketua
+Senior BDV|BDV senior
+SalesCRM|=
+SalesCRM usage|Pemakaian SalesCRM
+SalesCRM with a ^ module, data migration, onboarding for #–# staff and # months of local support|SalesCRM dengan modul ^, migrasi data, pelatihan untuk #–# staf, dan # bulan dukungan lokal
+SalesCRM with a ^ module, data migration, onboarding for # staff and # months of local support|SalesCRM dengan modul ^, migrasi data, pelatihan untuk # staf, dan # bulan dukungan lokal
+Salesperson (BDV)|Tenaga penjual (BDV)
+Same email, phone, or name at the same company.|Email, telepon, atau nama yang sama di perusahaan yang sama.
+Same person as row #, skipped|Orang yang sama dengan baris #, dilewati
+same phone|telepon sama
+same email|email sama
+same name|nama sama
+Save|Simpan
+Save activity|Simpan aktivitas
+Save as new view|Simpan sebagai tampilan baru
+Save changes|Simpan perubahan
+Save current as new view|Simpan yang ini sebagai tampilan baru
+Save lines|Simpan baris
+Save permission|Simpan izin
+Save step|Simpan langkah
+Save view|Simpan tampilan
+Saved view|Tampilan tersimpan
+Saves: *|Menyimpan: *
+Schedule data workshop|Jadwalkan lokakarya data
+Schedule the first meeting with ~|Jadwalkan pertemuan pertama dengan ~
+Scope|Ruang lingkup
+Scope change|Perubahan ruang lingkup
+Search|Cari
+Search and commands|Pencarian dan perintah
+Search contacts|Cari kontak
+Search deal, company, PIC, owner|Cari deal, perusahaan, PIC, penanggung jawab
+Search deals, companies, people, pages or actions|Cari deal, perusahaan, orang, halaman, atau tindakan
+Search deals, contacts, companies and team|Cari deal, kontak, perusahaan, dan tim
+Search everything|Cari apa saja
+Search leads|Cari prospek
+Search name, company, email|Cari nama, perusahaan, email
+Search records, pages and actions|Cari data, halaman, dan tindakan
+Search results|Hasil pencarian
+Second meeting with GM|Pertemuan kedua dengan GM
+Secondary|Kedua
+Sector|Sektor
+Sector leverage|Daya ungkit sektor
+Sector × solution|Sektor × solusi
+Sector: all|Sektor: semua
+Security questionnaire answers|Jawaban kuesioner keamanan
+See all matching leads|Lihat semua prospek yang cocok
+see ERP|lihat ERP
+See what needs attention today, and what is about to close.|Lihat apa yang perlu perhatian hari ini, dan apa yang segera closing.
+See your team’s activities|Lihat aktivitas tim Anda
+Seeing SalesCRM with the access of|Melihat SalesCRM dengan akses
+Sees|Melihat
+Segment|Segmen
+Segments|Segmen
+Segments are open-deal stages, so this widget always counts open deals.|Segmen adalah tahap deal terbuka, jadi widget ini selalu menghitung deal terbuka.
+Select all # lead(s)|Pilih semua # prospek
+Select ~|Pilih ~
+Sell|Jual
+Send a template email to the primary PIC|Kirim email templat ke PIC utama
+Send case study|Kirim studi kasus
+Send contract draft|Kirim draf kontrak
+Send integration scope|Kirim ruang lingkup integrasi
+Send intro deck|Kirim presentasi perkenalan
+Send meeting notes|Kirim catatan rapat
+Send NDA before the data workshop|Kirim NDA sebelum lokakarya data
+Send now|Kirim sekarang
+Send our contract and DPA templates and book a legal review with ~|Kirim templat kontrak dan DPA kita, lalu jadwalkan tinjauan legal dengan ~
+Send pilot scope|Kirim ruang lingkup percontohan
+Send revised proposal|Kirim proposal revisi
+Send revised proposal v#|Kirim proposal revisi v#
+Send security questionnaire answers|Kirim jawaban kuesioner keamanan
+Send the * to ~, due @|Kirim * ke ~, tenggat @
+budget note|catatan anggaran
+payment terms|syarat pembayaran
+revised timeline|jadwal revisi
+checklist|daftar periksa
+Send the checklist to ~|Kirim daftar periksa ke ~
+Send the pilot scope by Friday|Kirim ruang lingkup percontohan paling lambat Jumat
+Send the procurement checklist and book a call with ~ (*)|Kirim daftar periksa pengadaan dan jadwalkan telepon dengan ~ (*)
+Send the proposal to ~|Kirim proposal ke ~
+Send to|Kirim ke
+Send ~ a #-year cost comparison against *|Kirim ke ~ perbandingan biaya # tahun terhadap *
+Sending stops for a person as soon as they reply or unsubscribe.|Pengiriman ke seseorang berhenti begitu ia membalas atau berhenti berlangganan.
+Sent|Terkirim
+Sent a quick update|Mengirim kabar singkat
+sent a WhatsApp message to ~: *|mengirim pesan WhatsApp ke ~: *
+sent a WhatsApp message to ~ (template: *)|mengirim pesan WhatsApp ke ~ (templat: *)
+Sent late|Terlambat dikirim
+Sent recap and next steps|Mengirim rangkuman dan langkah berikutnya
+sent the proposal ($)|mengirim proposal ($)
+sent the proposal v# and moved the deal to *|mengirim proposal v# dan memindahkan deal ke *
+sent the revised proposal v# ($, # branches)|mengirim proposal revisi v# ($, # cabang)
+sent to #|dikirim ke #
+Sentiment: Positive|Sentimen: Positif
+Sentiment: Neutral|Sentimen: Netral
+Sentiment: Negative|Sentimen: Negatif
+Service contracts|Kontrak layanan
+Set as primary|Jadikan utama
+Settings|Pengaturan
+Setup|Penyiapan
+Share a local-support case study and a #-year cost comparison|Bagikan studi kasus dukungan lokal dan perbandingan biaya # tahun
+Share IT and security questionnaire answers|Bagikan jawaban kuesioner TI dan keamanan
+share of waiting days|porsi hari menunggu
+Share pricing for NGOs|Bagikan harga untuk LSM
+Share the ~ addendum template with ~|Bagikan templat adendum ~ ke ~
+Share the ~ case study (~) with ~|Bagikan studi kasus ~ (~) ke ~
+Shared a case study|Membagikan studi kasus
+Shared as metadata by ~|Dibagikan sebagai metadata oleh ~
+shared PIC|PIC sama
+Shared steps to signature with ~|Langkah bersama ~ sampai tanda tangan
+shared with all # people, shows you as creator|dibagikan ke semua # orang, dengan Anda sebagai pembuat
+Shift|=
+Show|Tampilkan
+Show # * deal(s) as a list|Tampilkan # deal * sebagai daftar
+Show as table|Tampilkan sebagai tabel
+Show chart|Tampilkan diagram
+Show deals|Tampilkan deal
+Show deals in Leads|Tampilkan deal di Prospek
+Show deals that need|Tampilkan deal yang perlu
+Show deals won|Tampilkan deal yang menang
+Show in Contacts|Tampilkan di Kontak
+Show leads that match|Tampilkan prospek yang cocok
+show leads with tasks due|tampilkan prospek dengan tugas jatuh tempo
+Show on calendar|Tampilkan di kalender
+Show open deals|Tampilkan deal terbuka
+Show open projects|Tampilkan proyek terbuka
+Show projects in Leads|Tampilkan proyek di Prospek
+Show these deals|Tampilkan deal ini
+Show these deals as a list|Tampilkan deal ini sebagai daftar
+Show why|Tampilkan alasannya
+show won|tampilkan yang menang
+Show won and lost deals|Tampilkan deal menang dan kalah
+Sign in|Masuk
+Sign out|Keluar
+Signatory (decision maker) mapped|Penanda tangan (pengambil keputusan) dipetakan
+Signed contract (optional)|Kontrak yang ditandatangani (opsional)
+Signed PO or contract received|PO atau kontrak bertanda tangan diterima
+Simulate a connection error on Leads|Simulasikan gangguan koneksi di Prospek
+Simulate a dead zone to try offline visit reports.|Simulasikan daerah tanpa sinyal untuk mencoba laporan kunjungan luring.
+Simulate a dead zone; activities wait in the sync queue|Simulasikan daerah tanpa sinyal; aktivitas menunggu di antrean sinkronisasi
+since @|sejak @
+Single solution (vs multi-solution)|Satu solusi (vs banyak solusi)
+Single-threaded deal past First Meet|Deal dengan satu kontak setelah Temu Awal
+Single-threaded: ~ is our only contact at ~|Satu kontak saja: ~ satu-satunya kontak kita di ~
+Site|Lokasi
+Site check before tomorrow’s demo: outlet network|Cek lokasi sebelum demo besok: jaringan gerai
+Site visit with the operations team|Kunjungan lokasi dengan tim operasional
+Site visit: next step agreed|Kunjungan lokasi: langkah berikutnya disepakati
+Size|Ukuran
+Skip this row|Lewati baris ini
+Skip to email #, @|Lompat ke email #, @
+skipped # already there|melewati # yang sudah ada
+SLA breaches|Pelanggaran SLA
+Small|Kecil
+Snooze|Tunda
+Snooze # day(s)|Tunda # hari
+Snooze until|Tunda sampai
+Snooze *|Tunda *
+Solution|Solusi
+Solution demo for the core team|Demo solusi untuk tim inti
+Solution design waiting for a presales slot|Desain solusi menunggu jadwal presales
+Solution fit agreed|Kecocokan solusi disepakati
+Solution map shared|Peta solusi dibagikan
+Solution mapping follow-up|Tindak lanjut pemetaan solusi
+Solution selected|Solusi dipilih
+Solutions|Solusi
+Solutions Mapping|Pemetaan Solusi
+Solutions master data.|Data induk solusi.
+Sort by|Urutkan menurut
+Sort by * next|Urutkan menurut * berikutnya
+Sort by *|Urutkan menurut *
+Expected close, *|Perkiraan closing, *
+Owner, a to z|Penanggung jawab, a ke z
+Owner, z to a|Penanggung jawab, z ke a
+a to z|a ke z
+z to a|z ke a
+high to low|tinggi ke rendah
+low to high|rendah ke tinggi
+Sort direction: *|Arah urutan: *
+Sort: *|Urut: *
+Source|Sumber
+Spacing|Kerapatan
+speed|kecepatan
+Speed analysis uses # won deals since Jan # (old tracker + SalesCRM).|Analisis kecepatan memakai # deal menang sejak Jan # (pelacak lama + SalesCRM).
+Spend to date|Biaya sampai hari ini
+Stacked bar|Batang bertumpuk
+Stage|Tahap
+Stage gates|Gerbang tahap
+Stage gates still apply: a blocked move is logged with what is missing.|Gerbang tahap tetap berlaku: pemindahan yang diblokir dicatat beserta yang kurang.
+Stage playbook|Panduan tahap
+Stage timeline|Linimasa tahap
+Stage: open (any)|Tahap: terbuka (apa pun)
+Stakeholder|Pemangku kepentingan
+Stakeholders|Pemangku kepentingan
+Stale > # days|Basi > # hari
+Start|Mulai
+Start campaign|Mulai kampanye
+started @|dimulai @
+started negotiation on contract terms|memulai negosiasi syarat kontrak
+Starting point|Titik awal
+Starts empty.|Mulai dari kosong.
+Starts when a project goes live.|Dimulai saat proyek live.
+Status|=
+Step|Langkah
+Strategic fit & value|Kecocokan & nilai strategis
+Strong competitor: *|Pesaing kuat: *
+Stuck|Macet
+Stuck # days in *, #× the median.|Macet # hari di *, #× median.
+Stuck # days in *, #× the median — waiting on * since @, no touch for # days.|Macet # hari di *, #× median — menunggu * sejak @, tanpa kontak # hari.
+Stuck # days in *, #× the median — waiting on * since @.|Macet # hari di *, #× median — menunggu * sejak @.
+Stuck #× stage median|Macet #× median tahap
+Stuck deals|Deal macet
+Subject|Subjek
+Subject and metadata|Subjek dan metadata
+Subject not shared|Subjek tidak dibagikan
+Subtotal|=
+Suggested questions|Contoh pertanyaan
+Sum|Jumlah
+Sum of value|Jumlah nilai
+Sum of value $|Jumlah nilai $
+Sum of value of *: $.|Jumlah nilai *: $.
+Support|Dukungan
+Support renewal call|Telepon perpanjangan dukungan
+Sure, you’ll have it by @.|Baik, akan Anda terima paling lambat @.
+Swimlanes by owner|Jalur menurut penanggung jawab
+Switch direction|Balik arah
+Switch to dark theme|Ganti ke tema gelap
+Switch to light|Ganti ke terang
+Switch to dark|Ganti ke gelap
+Switch to light theme|Ganti ke tema terang
+Sync queue|Antrean sinkronisasi
+Sync queue is empty.|Antrean sinkronisasi kosong.
+Sync settings|Pengaturan sinkronisasi
+Synced|Tersinkron
+synced from ERP|tersinkron dari ERP
+synced today, #|tersinkron hari ini, #
+Tab|=
+Tab options|Pilihan tab
+Tab “^” added to Insights|Tab “^” ditambahkan ke Wawasan
+Table|Tabel
+Tap a solution for its deals.|Ketuk solusi untuk melihat deal-nya.
+Tap a tile or bar to open the deals.|Ketuk ubin atau batang untuk membuka deal-nya.
+Tap an item to preview it.|Ketuk butir untuk pratinjau.
+Tap any bar for the deals behind it.|Ketuk batang mana pun untuk melihat deal di baliknya.
+Tap any bar, segment or point to open the matching deals.|Ketuk batang, segmen, atau titik mana pun untuk membuka deal yang cocok.
+target #%|target #%
+Task|Tugas
+Task added|Tugas ditambahkan
+Task added to ~, due tomorrow|Tugas ditambahkan ke ~, tenggat besok
+Task due reminders|Pengingat tenggat tugas
+Task marked done|Tugas ditandai selesai
+Task preview|Pratinjau tugas
+Task removed|Tugas dihapus
+Tasks|Tugas
+Tasks (#)|Tugas (#)
+Tasks due by @|Tugas dengan tenggat sampai @
+Tasks you own, including those a teammate assigned to you|Tugas milik Anda, termasuk yang ditugaskan rekan tim
+team|tim
+Team|Tim
+Team activities|Aktivitas tim
+Team forecast vs Q# # quota|Prakiraan tim vs kuota Q# #
+Team forecast vs quota $|Prakiraan tim vs kuota $
+Team member preview|Pratinjau anggota tim
+Team total|Total tim
+Team win rate (benchmark)|Tingkat menang tim (pembanding)
+Teammates see only people and dates|Rekan tim hanya melihat orang dan tanggal
+Teammates see subject and message body|Rekan tim melihat subjek dan isi pesan
+Teammates see subject, people and dates; body stays private|Rekan tim melihat subjek, orang, dan tanggal; isi tetap rahasia
+Technical evaluator|Penilai teknis
+Telecom|Telekomunikasi
+Template|Templat
+^ started for # people|^ dimulai untuk # orang
+Text|Teks
+Thank you after winning|Terima kasih setelah menang
+Thanks.|Terima kasih.
+That helps.|Itu membantu.
+The|Aturan
+The client wrote last and nobody has answered for # days or more.|Klien menulis terakhir dan belum dijawab selama # hari atau lebih.
+The date is before the last record, @.|Tanggalnya sebelum catatan terakhir, @.
+The deal can’t move until the required items are done.|Deal tidak bisa pindah sampai butir wajib selesai.
+The deal value is the sum of these lines.|Nilai deal adalah jumlah baris ini.
+The line marks the quota.|Garis menandai kuota.
+The sales lead can override with a logged reason.|Ketua sales bisa melewatinya dengan alasan tercatat.
+Their contacts|Kontaknya
+theme|tema
+Then|Lalu
+There is already a Leads view called “^”.|Sudah ada tampilan Prospek bernama “^”.
+They start once a deal is won.|Dimulai setelah deal dimenangkan.
+This adds the deal to won revenue and the Q# target.|Ini menambah deal ke pendapatan menang dan target Q#.
+This browser cannot share its location.|Browser ini tidak bisa membagikan lokasi.
+This can’t be undone.|Ini tidak bisa dibatalkan.
+This demo does not send real emails.|Demo ini tidak mengirim email sungguhan.
+This month|Bulan ini
+This quarter|Kuartal ini
+This week|Minggu ini
+This year|Tahun ini
+This removes $ from the open pipeline and forecast.|Ini mengurangi $ dari pipeline terbuka dan prakiraan.
+This shows timing, not proof that the email caused the deal.|Ini menunjukkan waktu, bukan bukti bahwa email menyebabkan deal.
+This turns off WhatsApp, email, calls and campaigns.|Ini mematikan WhatsApp, email, telepon, dan kampanye.
+this week is @ – @|minggu ini @ – @
+Thursday, @|Kamis, @
+Monday, @|Senin, @
+Tuesday, @|Selasa, @
+Wednesday, @|Rabu, @
+Friday, @|Jumat, @
+Saturday, @|Sabtu, @
+Sunday, @|Minggu, @
+Tick at least one person you met.|Centang minimal satu orang yang Anda temui.
+Ticked from deal data|Dicentang dari data deal
+Time in stage|Waktu di tahap
+Time range|Rentang waktu
+Time spent|Waktu terpakai
+Time zone|Zona waktu
+Timeline|Linimasa
+Timeline confirmed|Jadwal dikonfirmasi
+Timeline constraint|Batasan jadwal
+Title|Judul
+Title / role|Jabatan / peran
+to|ke
+To close the gap|Untuk menutup selisih
+To stage|Ke tahap
+To: ^ on WhatsApp|Ke: ^ di WhatsApp
+To: ^|Ke: ^
+Today|Hari ini
+Today, #|Hari ini, #
+Today's agenda|Agenda hari ini
+Today's visits|Kunjungan hari ini
+Today’s agenda and quota stay on|Agenda hari ini dan kuota tetap di
+Tomorrow|Besok
+Yesterday|Kemarin
+Too few deals to compare (n #)|Deal terlalu sedikit untuk dibandingkan (n #)
+Total|=
+Total duration|Total durasi
+Total engagements|Total interaksi
+Total spend-to-date|Total biaya sampai hari ini
+Totals follow your filters|Total mengikuti filter Anda
+Totals for # lead(s)|Total untuk # prospek
+Totals: *, *, *|Total: *, *, *
+value average|nilai rata-rata
+value max|nilai maks
+value min|nilai min
+value median|nilai median
+value total|nilai total
+win score average|skor menang rata-rata
+win score min|skor menang min
+win score max|skor menang maks
+age average|umur rata-rata
+Track leads from first call to signed contract.|Pantau prospek dari telepon pertama sampai kontrak ditandatangani.
+Training session|Sesi pelatihan
+Transcript|Transkrip
+Trash|Tempat sampah
+Trash is empty.|Tempat sampah kosong.
+Travel|Perjalanan
+Travel & hospitality|Perjalanan & perhotelan
+Trends, pipeline by stage and team performance live in|Tren, pipeline menurut tahap, dan kinerja tim ada di
+Trigger|Pemicu
+Troubleshooting|Pemecahan masalah
+Try other number|Coba nomor lain
+Type|Jenis
+Type to search deals and contacts|Ketik untuk mencari deal dan kontak
+typical effort # days|usaha umumnya # hari
+UAT sign-off with ~|Persetujuan UAT dengan ~
+UI Design|Desain UI
+Understood.|Mengerti.
+Undo|Urungkan
+Undo is available right after.|Bisa diurungkan sesaat setelahnya.
+Undone|Diurungkan
+Unit price|Harga satuan
+Unit price (Rp M)|Harga satuan (Rp jt)
+Unit prices start from the solutions master list price.|Harga satuan mulai dari daftar harga induk solusi.
+Unknown|Tidak diketahui
+Unlock after a deal is won|Terbuka setelah deal dimenangkan
+unlocked by|dibuka oleh
+Unreachable since @|Tidak bisa dihubungi sejak @
+Unreachable: number not active|Tidak terhubung: nomor tidak aktif
+Unsaved changes|Perubahan belum disimpan
+Unsubscribe|Berhenti berlangganan
+Unsubscribe link|Tautan berhenti berlangganan
+Unsubscribed|Berhenti berlangganan
+Upcoming meetings|Rapat mendatang
+Updated @, #|Diperbarui @, #
+Upload|Unggah
+Urgency|Urgensi
+usage comes from SalesCRM sign-ins|pemakaian dihitung dari login SalesCRM
+Use a sample file (Demo)|Pakai berkas contoh (Demo)
+Use current location|Pakai lokasi saat ini
+Use your work email to continue.|Pakai email kerja Anda untuk melanjutkan.
+Use ~ to add one.|Pakai ~ untuk menambah.
+User|Pengguna
+Utilities|Utilitas
+Valid until|Berlaku sampai
+valid until @|berlaku sampai @
+Value|Nilai
+Value (Rp M)|Nilai (Rp jt)
+Value by movement|Nilai menurut pergerakan
+Value total|Total nilai
+Value, condition #|Nilai, syarat #
+Vendor registration and procurement review|Pendaftaran vendor dan tinjauan pengadaan
+Verified on-site|Terverifikasi di lokasi
+View my profile|Lihat profil saya
+View restored|Tampilan dipulihkan
+View “*” saved|Tampilan “*” disimpan
+View: *.|Tampilan: *.
+View: *|Tampilan: *
+Views|Tampilan
+Visibility|Visibilitas
+Visibility of your mailbox|Visibilitas kotak surat Anda
+Visit|Kunjungan
+Visit details|Rincian kunjungan
+Visit logged on ~|Kunjungan tercatat di ~
+Visit report|Laporan kunjungan
+Visit reports and activities you log stay on this device and sync when you are back online.|Laporan kunjungan dan aktivitas disimpan di perangkat ini dan tersinkron saat Anda daring lagi.
+visited ~: *|mengunjungi ~: *
+Held: next step agreed – ^|Terlaksana: langkah berikutnya disepakati – ^
+Visits|Kunjungan
+Visits: today’s route and accounts not visited lately|Kunjungan: rute hari ini dan akun yang lama tidak dikunjungi
+Waited @ – @|Menunggu @ – @
+Waiting|Menunggu
+Waiting for the client to confirm scope and timeline|Menunggu klien mengonfirmasi ruang lingkup dan jadwal
+* (external)|* (eksternal)
+* (internal)|* (internal)
+* (copy)|* (salinan)
+Waiting for them|Menunggu mereka
+Waiting for us|Menunggu kita
+Waiting on|Menunggu
+Waiting since @|Menunggu sejak @
+Waits|Masa tunggu
+Walk ~ through the proposal with procurement|Bahas proposal dengan ~ bersama pengadaan
+Wants proof from a pilot before committing budget|Ingin bukti dari percontohan sebelum mengunci anggaran
+We guessed from the column names; change anything that’s wrong.|Kami menebak dari nama kolom; ubah yang salah.
+We wrote last and heard nothing for # days or more.|Kita menulis terakhir dan tidak ada kabar selama # hari atau lebih.
+Weekly pipeline digest by email|Ringkasan pipeline mingguan lewat email
+weighted $|tertimbang $
+What happened|Apa yang terjadi
+What is expected to close this month?|Apa yang diperkirakan closing bulan ini?
+What makes deals close faster|Apa yang membuat deal lebih cepat closing
+What was discussed, what was agreed|Apa yang dibahas, apa yang disepakati
+What's next|Selanjutnya
+What’s next|Selanjutnya
+WhatsApp, email, calls and campaigns are off for this person.|WhatsApp, email, telepon, dan kampanye mati untuk orang ini.
+WhatsApp, email, calls and campaigns are off.|WhatsApp, email, telepon, dan kampanye mati.
+WhatsApp, email, calls and campaigns open again.|WhatsApp, email, telepon, dan kampanye terbuka lagi.
+When|Saat
+When a deal is won, post in #delivery-handover, then create a task “Hand over to delivery: scope, PICs and signed contract” for the deal owner, due in # days, then create the delivery project in Kick-off.|Saat deal dimenangkan, posting di #delivery-handover, lalu buat tugas “Serahkan ke tim pengiriman: ruang lingkup, PIC, dan kontrak” untuk penanggung jawab deal, tenggat # hari, lalu buat proyek pengiriman di Kick-off.
+When a deal moves to Negotiation and the value is at least $, notify the sales lead, then create a task “Review pricing and discount limits” for the sales lead, due in # days.|Saat deal pindah ke Negosiasi dan nilainya minimal $, beri tahu ketua sales, lalu buat tugas “Tinjau harga dan batas diskon” untuk ketua sales, tenggat # hari.
+When a deal moves to Negotiation, notify the sales lead.|Saat deal pindah ke Negosiasi, beri tahu ketua sales.
+When a deal moves to Proposal Sent, send the “Proposal sent” email to the primary PIC (#-minute undo window).|Saat deal pindah ke Proposal Terkirim, kirim email “Proposal terkirim” ke PIC utama (bisa diurungkan # menit).
+When an open deal has a task past its due date, move the deal to Solutions Mapping (stage gate applies).|Saat deal terbuka punya tugas lewat tenggat, pindahkan deal ke Pemetaan Solusi (gerbang tahap berlaku).
+When an open deal has a task past its due date, notify the owner’s supervisor, then create a task “Clear overdue tasks or reschedule them” for the deal owner, due today.|Saat deal terbuka punya tugas lewat tenggat, beri tahu atasan penanggung jawab, lalu buat tugas “Selesaikan atau jadwalkan ulang tugas yang terlambat” untuk penanggung jawab deal, tenggat hari ini.
+When an open deal has no activity for # days, create a task “Follow up: no activity for N days” for the deal owner, due in # day, then notify the deal owner.|Saat deal terbuka tanpa aktivitas # hari, buat tugas “Tindak lanjuti: tanpa aktivitas N hari” untuk penanggung jawab deal, tenggat # hari, lalu beri tahu penanggung jawab deal.
+When an open deal passes its close date, create a task “Update the close date or mark the deal lost” for the deal owner, due today, then notify the owner’s supervisor.|Saat deal terbuka melewati tanggal closing, buat tugas “Perbarui tanggal closing atau tandai deal kalah” untuk penanggung jawab deal, tenggat hari ini, lalu beri tahu atasannya.
+Where|Di mana
+Where open deals wait|Di mana deal terbuka menunggu
+Where open deals wait now|Di mana deal terbuka menunggu sekarang
+which|yang
+Which accounts cost more than they returned?|Akun mana yang biayanya melebihi hasilnya?
+Which competitor, what changed…|Pesaing mana, apa yang berubah…
+Which deals have gone quiet for #+ days?|Deal mana yang sepi #+ hari?
+Who|Siapa
+Who beat us|Siapa yang mengalahkan kita
+Who can see it|Siapa yang bisa melihat
+Who did you meet|Siapa yang Anda temui
+Who did you meet?|Siapa yang Anda temui?
+Who has the most open pipeline?|Siapa yang punya pipeline terbuka terbesar?
+Who sees and changes which deals.|Siapa melihat dan mengubah deal mana.
+Who was met|Siapa yang ditemui
+Whose deals|Deal milik siapa
+Why deals take long and what makes them close faster.|Kenapa deal lama dan apa yang membuatnya lebih cepat closing.
+Why is this slow?|Kenapa ini lambat?
+Why is ~ slow?|Kenapa ~ lambat?
+Why this win score|Kenapa skor menang ini
+Why we lose|Kenapa kita kalah
+Why we lost, this quarter|Kenapa kita kalah, kuartal ini
+Widget added|Widget ditambahkan
+Widget options|Pilihan widget
+Widget restored|Widget dipulihkan
+Win|Menang
+win|menang
+Win #|Menang #
+Win rate|Tingkat menang
+win rate #%|tingkat menang #%
+Win rate = won ÷ closed deals|Tingkat menang = menang ÷ deal selesai
+Win rate and won value include closed deals from the old tracker (Jan # onward).|Tingkat menang dan nilai menang mencakup deal selesai dari pelacak lama (mulai Jan #).
+Win rate by industry|Tingkat menang menurut industri
+Win rate by solution|Tingkat menang menurut solusi
+Win rate this quarter: #%.|Tingkat menang kuartal ini: #%.
+Win records|Catatan menang
+Win score|Skor menang
+Win score # / #|Skor menang # / #
+Win score # of #.|Skor menang # dari #.
+Win score (open deals)|Skor menang (deal terbuka)
+Win score total|Total skor menang
+Winning competitor|Pesaing yang menang
+winning competitor, competitive losses|pesaing yang menang, kalah bersaing
+with ~|dengan ~
+With: median # days, without: # days|Dengan: median # hari, tanpa: # hari
+Withdraw permission|Cabut izin
+Withdrawn|Dicabut
+Withdrawn: *, @, recorded by|Dicabut: *, @, dicatat oleh
+Without: # d|Tanpa: # hr
+Won|Menang
+Won $|Menang $
+Won $ of $ quota|Menang $ dari kuota $
+Won @|Menang @
+won @|menang @
+Won and lost need a reason, so close those one at a time.|Menang dan kalah butuh alasan, jadi tutup satu per satu.
+Won date|Tanggal menang
+Won deal in a similar account|Deal menang di akun serupa
+Won deals|Deal menang
+Won deals by lead source, this quarter|Deal menang menurut sumber prospek, kuartal ini
+Won deals tracked here|Deal menang yang dilacak di sini
+Won this quarter|Menang kuartal ini
+Won value|Nilai menang
+Won value by month, #|Nilai menang per bulan, #
+Won value vs Q# target|Nilai menang vs target Q#
+won value × margin ÷ effort days, per solution|nilai menang × margin ÷ hari kerja tim, per solusi
+Work|Kerja
+Work email|Email kerja
+Work offline (simulate a dead zone)|Kerja luring (simulasi tanpa sinyal)
+Work offline (simulate)|Kerja luring (simulasi)
+Work the Need attention list on My day.|Kerjakan daftar Perlu perhatian di Hari saya.
+Working offline|Bekerja luring
+Workshop with IT|Lokakarya dengan TI
+Workspace|Ruang kerja
+Write why the gate is skipped (at least # characters).|Tulis alasan gerbang dilewati (minimal # huruf).
+Yes|Ya
+Yes, go ahead.|Ya, silakan.
+You can still log it when they contact you.|Anda tetap bisa mencatat saat mereka menghubungi Anda.
+You can still write one to one to people who were not asked yet.|Anda tetap bisa menulis langsung ke orang yang belum ditanya.
+You cannot message ~|Anda tidak bisa mengirim pesan ke ~
+You lead # person(s)|Anda memimpin # orang
+you see your whole team|Anda melihat seluruh tim
+Your accounts: you own the account or run a project there|Akun Anda: Anda penanggung jawab akun atau menjalankan proyek di sana
+Your logged activities, your tasks and the tasks you assigned to others|Aktivitas Anda, tugas Anda, dan tugas yang Anda berikan ke orang lain
+Your mailbox is now shared as “*”|Kotak surat Anda sekarang dibagikan sebagai “*”
+{first_name}, {company} and {owner} are filled in.|{first_name}, {company}, dan {owner} terisi otomatis.
+~ (Kalandra)|~ (Kalandra)
+~ (me)|~ (saya)
+~ (*)|~ (*)
+~ branch, ^|Cabang ~, ^
+~ by solution|~ menurut solusi
+~ closed as won|~ ditutup sebagai menang
+~ follow-up call|Telepon lanjutan ~
+~ follow-up: legal review timeline|Tindak lanjut ~: jadwal tinjauan legal
+~ forecast vs quota $|Prakiraan ~ vs kuota $
+~ group|Grup ~
+~ in *: #% win rate, # closed|~ di *: tingkat menang #%, # selesai
+~ is now * on ~|~ sekarang * di ~
+~ is off|~ mati
+~ is on|~ nyala
+~ marked as lost|~ ditandai kalah
+~ moved to *|~ dipindah ke *
+~ office, ^|Kantor ~, ^
+~ on|~ di
+~ on ~|~ di ~
+~ profile|Profil ~
+~, profile|~, profil
+~ reviewing proposal v#; legal review booked for @|~ meninjau proposal v#; tinjauan legal dijadwalkan @
+~ steps known|~ langkah diketahui
+~ swimlane|Jalur ~
+~ to ~|~ ke ~
+~ withdrew permission on @ (*).|~ mencabut izin pada @ (*).
+~ withdrew permission.|~ mencabut izin.
+asked by email|diminta lewat email
+asked on a call|diminta lewat telepon
+asked in person|diminta saat bertemu
+asked on WhatsApp|diminta lewat WhatsApp
+~ – * (#–#)|~ – * (#–#)
+~: # day(s) to close, # won|~: # hari sampai closing, # menang
+~: # * deal(s)|~: # deal *
+~: $ gross profit per effort-day|~: laba kotor $ per hari kerja tim
+~: median # working days, # breaches, # approvals pending|~: median # hari kerja, # pelanggaran, # persetujuan tertunda
+~: won $ of $ quota.|~: menang $ dari kuota $.
+OEE and shop-floor reporting|laporan OEE dan lantai produksi
+© # Kalandra|=
+“^” deleted for good|“^” dihapus permanen
+“^” moved to trash|“^” dipindah ke tempat sampah
+“^” restored|“^” dipulihkan
+★ Primary|★ Utama
+calendar|kalender
+Account Manager|Manajer Akun
+Business Analyst|Analis Bisnis
+Product Lead|Ketua Produk
+Senior Business Analyst|Analis Bisnis Senior
+Senior Finance Manager|Manajer Keuangan Senior
+Senior Project Manager|Manajer Proyek Senior
+Chairman|Ketua
+Chief Operating Officer|Direktur Operasional Utama
+Clinic Manager|Manajer Klinik
+Commercial Director|Direktur Komersial
+Customer Care Manager|Manajer Layanan Pelanggan
+Customer Service Head|Kepala Layanan Pelanggan
+Data Analyst|Analis Data
+Director|Direktur
+Finance Director|Direktur Keuangan
+Finance Manager|Manajer Keuangan
+Fleet Director|Direktur Armada
+Fleet Manager|Manajer Armada
+General Manager|Manajer Umum
+Head of Admissions|Kepala Penerimaan Mahasiswa
+Head of Agronomy|Kepala Agronomi
+Head of Branch Network|Kepala Jaringan Cabang
+Head of IT|Kepala TI
+Head of Retail Ops|Kepala Operasional Ritel
+IT Manager|Manajer TI
+Legal Counsel|Penasihat Hukum
+Logistics Manager|Manajer Logistik
+Maintenance Supervisor|Supervisor Pemeliharaan
+Marketing Director|Direktur Pemasaran
+Marketing Manager|Manajer Pemasaran
+Medical Director|Direktur Medis
+National Sales Manager|Manajer Penjualan Nasional
+Operations Director|Direktur Operasional
+Operations Manager|Manajer Operasional
+Partnership Manager|Manajer Kemitraan
+Plant Manager|Manajer Pabrik
+Port Operations Manager|Manajer Operasional Pelabuhan
+Program Director|Direktur Program
+Project Director|Direktur Proyek
+Property Manager|Manajer Properti
+Procurement Manager|Manajer Pengadaan
+Sales Director|Direktur Penjualan
+Sales Manager|Manajer Penjualan
+Supply Chain Lead|Ketua Rantai Pasok
+Warehouse Lead|Ketua Gudang
+Travel Manager|Manajer Perjalanan
+# project(s) · # BDV(s)|# proyek · # BDV
+Online meeting|Rapat daring
+# budget planning for customers|Perencanaan anggaran # untuk pelanggan
+# KB|# KB
+# MB|# MB
+Add to favorites: *|Tambah ke favorit: *
+Add to favorites: ~|Tambah ke favorit: ~
+Whole team|Seluruh tim
+All owners|Semua penanggung jawab
+All prospects|Semua calon pelanggan
+~ HQ|Kantor pusat ~
+~ HQ, ^|Kantor pusat ~, ^
+Name|Nama
+name|nama
+Customers|Pelanggan
+Escalate overdue tasks|Eskalasi tugas terlambat
+Flag deals past their close date|Tandai deal yang lewat tanggal closing
+Follow up quiet deals|Tindak lanjuti deal yang sepi
+Hand won deals to delivery|Serahkan deal menang ke pengiriman
+Lead review before negotiating big deals|Tinjauan ketua sebelum negosiasi deal besar
+Send the proposal email on Proposal Sent|Kirim email proposal saat Proposal Terkirim
+* on|* nyala
+* off|* mati
+Field work without paper|Kerja lapangan tanpa kertas
+Internal SLA breaches|Pelanggaran SLA internal
+Log activity on ~|Catat aktivitas di ~
+Logistics companies|Perusahaan logistik
+Mandala|=
+My pipeline|Pipeline saya
+My pipeline by solution|Pipeline saya menurut solusi
+New lead|Prospek baru
+Notes for Monday review|Catatan untuk tinjauan Senin
+No activities yet. Use Log activity to add one.|Belum ada aktivitas. Pakai Catat aktivitas untuk menambah.
+On pace: # day(s) in * (median #).|Sesuai laju: # hari di * (median #).
+Overview|Ringkasan
+PPN #%|=
+Plan visit|Rencanakan kunjungan
+Plan visit to ~|Rencanakan kunjungan ke ~
+Prospects not contacted for # days|Calon pelanggan yang tidak dihubungi # hari
+Show deals that need attention|Tampilkan deal yang perlu perhatian
+Stage playbook and exit criteria|Panduan tahap dan syarat keluar
+Start of year offer|Penawaran awal tahun
+Tab options: *|Pilihan tab: *
+Tab options: ^|Pilihan tab: ^
+Widget options: *|Pilihan widget: *
+More actions for ^|Tindakan lain untuk ^
+Drag to reorder ^|Seret untuk mengurutkan ^
+View: ^. Change view|Tampilan: ^. Ganti tampilan
+Test <b>|=
+any industry|industri apa pun
+no contact for # days|tanpa kontak # hari
+go-live @|go-live @
+Ctrl K|=
+from the head office, ^|dari kantor pusat, ^
+# km from the head office, ^|# km dari kantor pusat, ^
+# m from the head office, ^|# m dari kantor pusat, ^
+logged a call with ~ on mobile ^: Connected: positive|mencatat telepon dengan ~ di ponsel ^: Tersambung: positif
+logged a call with ~ on mobile ^: Unreachable: number not active|mencatat telepon dengan ~ di ponsel ^: Tidak terhubung: nomor tidak aktif
+Demo location|Lokasi demo
+Mark ~ done|Tandai selesai: ~
+Add to favorites: ^|Tambah ke favorit: ^
+Remove from favorites: ^|Hapus dari favorit: ^
+Kalandra|=
+Demo data|Data demo
+* is on|* nyala
+* is off|* mati
+Median days to close|Median hari sampai closing
+Reference call with PT Arunika|Telepon referensi dengan PT Arunika
+Kalandra office, ^|Kantor Kalandra, ^
+Ping lead on Negotiation|Beri tahu ketua saat Negosiasi
+Board meeting|Rapat dewan
+Nothing open in this period. You are all caught up.|Tidak ada yang terbuka di periode ini. Semuanya sudah beres.`;
+const MOI={May:'Mei',Aug:'Agu',Oct:'Okt',Dec:'Des'},WDI={Sun:'Min',Mon:'Sen',Tue:'Sel',Wed:'Rab',Thu:'Kam',Fri:'Jum',Sat:'Sab'},HRI={today:'hari ini',yesterday:'kemarin',tomorrow:'besok'};
+const mre='(?:'+MO.join('|')+')',wre='(?:'+WD.join('|')+')';
+const RX={'#':'(\\d[\\d.,:]*\\d|\\d)','$':'(Rp ?[\\d.,]*\\d(?:[–-][\\d.,]*\\d)?(?: ?[MB](?![a-z]))?)','@':`((?:${wre},? )?\\d{1,2} ${mre}(?: \\d{4})?(?:, \\d\\d:\\d\\d)?|${mre} \\d{4}|${mre}|${wre}(?:,? \\d{1,2})?|today|yesterday|tomorrow)`,'~':'(.+?)','^':'(.+)','*':'(.+?)'};
+const angka=s=>s.replace(/(\d)([.,])(?=\d)/g,(_,a,c)=>a+(c==='.'?',':'.')),kecil=t=>/^[A-Z]{2}/.test(t)?t:t[0].toLowerCase()+t.slice(1),besar=t=>t[0].toUpperCase()+t.slice(1);
+const uang=s=>angka(s).replace(/ ?M$/,' jt').replace(/ ?B$/,' mlr'),tgl=s=>s.replace(/[A-Za-z]+/g,w=>MOI[w]||WDI[w]||HRI[w]||w);
+const nama=s=>[TEAM,COMPANIES,CONTACTS,DEALS,SOLUTIONS].some(L=>L.some(x=>x.name===s||x.name.split(' ')[0]===s))||s.split(/ & | and |, /).length>1&&s.split(/ & | and |, /).every(nama);
+const tetap=s=>nama(s)||/^([A-Z]{1,5}|[A-Z]+\d+|Q\d( \d{4})?|QT-[\d-]+|@?[\w.+-]+@[\w.-]+|@\w[\w.]*|[\w.-]+\.(pdf|csv|pptx|xlsx|example)|.+ – .+\.(pdf|pptx)|(INV|SC|RB|PO)[-/][\d/-]+|[\w-]+(\.[\w-]+)+|https?:\S+|(Jl|Jend)\..+|(SIUP|NPWP|NIB|Akta) – .+|[\d/]+\/SIUP\/\d+)$/.test(s)||KOTA.test(s);
+const KOTA=/^(Jakarta( Selatan)?|Surabaya|Bandung|Medan|Denpasar|Semarang|Makassar|Palembang|Pekanbaru|Tangerang|Balikpapan|Yogyakarta|Asia\/Jakarta \(WIB\))$/,INDO=/\b(untuk|kami|kebutuhan|jadwal|vendor –|workshop & solution|Revisi|Klik|Pengingat|Mulai|Masih|Salam|Terima)\b/; // cities and the demo's Indonesian emails stay
+const TEPAT=new Map(),POLA=[],GAGAL={};
+const K=s=>{const x=coba(s);if(x==null)throw GAGAL;return x};
+for(const l of KAMUS.replace(/#(?=delivery)/g,'\x01').replace(/@(?=kalandra|company)/g,'\x02').split('\n')){const i=l.indexOf('|'),a=l.slice(0,i),b=l.slice(i+1),pul=t=>t.replace(/\x01/g,'#').replace(/\x02/g,'@');if(i<1)continue;
+ if(!/[#$@~^*]|\(s\)/.test(a)){TEPAT.set(pul(a),b==='='?pul(a):pul(b));continue}
+ const G=[];const r=a.replace(/\(s\)|[\s\S]/g,c=>c==='(s)'?'s?':RX[c]?(G.push(c),RX[c]):c.replace(/[.?+()[\]{}|\\/]/g,'\\$&'));
+ POLA.push([new RegExp('^'+pul(r)+'$'),(...m)=>{if(b==='=')return m[0];const V=G.map((c,j)=>({c,v:m[j+1]}));
+  const isi=(o,k)=>{o.u=1;if(o.c==='#')return angka(o.v);if(o.c==='$')return uang(o.v);if(o.c==='@')return tgl(o.v);if(o.c==='^')return o.v;if(o.c==='~'){if(!nama(o.v))throw GAGAL;return o.v}const x=K(o.v);return k?kecil(x):x};
+  return b.replace(/[\x01\x02]|\{(\d)\}|[#$@~^*_]/g,(c,n)=>{if(n)return isi(V[n-1]);if(c<' ')return pul(c);const o=V.find(o=>!o.u&&o.c===(c==='_'?'*':c));return o?isi(o,c==='_'):c})}])}
+const rangkai=(s,re,z)=>{const L=s.split(re),R=[];if(L.length<2)return null;for(let i=0;i<L.length;){let j=L.length,x=null;for(;j>i;j--){if(j-i===L.length)continue;if((x=coba(L.slice(i,j).join(z)))!=null)break}if(x==null)return null;R.push(x);i=j}return R.join(z)};
+const INGAT=new Map(),coba=s=>{if(!INGAT.has(s)){if(INGAT.size>20000)INGAT.clear();INGAT.set(s,null);INGAT.set(s,cari(s))}return INGAT.get(s)};
+const cari=s=>{
+ if(!s)return null;if(TEPAT.has(s))return TEPAT.get(s);if(tetap(s))return s;
+ if(!/[a-z]/i.test(s))return angka(s);
+ if(new RegExp('^'+RX['@']+'$').test(s))return tgl(s);if(new RegExp('^'+RX.$+'$').test(s))return uang(s);
+ let m=/^([·,→←+✓✕×≥–(“★-]+ ?|~(?=\d))(.+)$/s.exec(s),x;if(m&&(x=coba(m[2]))!=null)return m[1]+x;
+ for(const[r,f]of POLA){const g=r.exec(s);if(g)try{return f(...g)}catch(z){if(z!==GAGAL)throw z}}
+ const B=besar(s);if(B!==s&&TEPAT.has(B))return kecil(TEPAT.get(B));
+ if((m=/^(.+?)( ?[.,:·…)”?]+)$/s.exec(s))&&(x=coba(m[1]))!=null)return x+m[2];
+ for(const[re,z]of[[/(?<=[.?!]) +/,' '],[/ · /,' · '],[/\n+/,'\n'],[/; /,'; '],[/ → /,' → '],[/, /,', '],[/ – /,' – ']])if((x=rangkai(s,re,z))!=null)return x;
+ for(let i=s.indexOf(': ');i>0;i=s.indexOf(': ',i+1)){const a=coba(s.slice(0,i)),b=a!=null?coba(s.slice(i+2)):null;if(b!=null)return a+': '+b}
+ if((m=/^(.+) \((.+)\)$/s.exec(s))&&(x=coba(m[1]))!=null){const b=coba(m[2]);if(b!=null)return`${x} (${b})`}
+ return INDO.test(s)?s:null};
+const BELUM=new Set(),HASIL=new Set(),tj=s=>{const x=coba(s);if(x==null){if(!HASIL.has(s))BELUM.add(s);return s}HASIL.add(x);return x};
+const LEWAT='.bhs,script,style,title,textarea,[translate=no]',ASLI=new WeakMap(),ATR=['aria-label','placeholder','title','data-l'];
+const balik=(o,k,v)=>{let m=ASLI.get(o);if(!m)ASLI.set(o,m={});const a=m[k];
+ if(BHS==='en')return a&&a.id===v?a.en:v;if(a&&a.id===v)return v;
+ const t=v.trim().replace(/\s+/g,' ');if(!t)return v;const id=v.replace(v.trim(),()=>tj(t));m[k]={en:v,id};return id};
+const idSimpul=n=>{
+ if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(LEWAT))return;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);const v=balik(n,'t',n.data);if(v!==n.data)n.data=v;return}
+ if(n.nodeType!==1||n.matches('.bhs,script,style,[translate=no]'))return;
+ for(const a of ATR)if(n.hasAttribute(a)){const o=n.getAttribute(a),v=balik(n,a,o);if(v!==o)n.setAttribute(a,v)}
+ n.childNodes.forEach(idSimpul)};
+const idOlah=L=>{if(BHS==='id')for(const x of L){if(x.type==='attributes'){const o=x.target.getAttribute(x.attributeName);if(o&&!x.target.closest('.bhs,[translate=no]')){const v=balik(x.target,x.attributeName,o);if(v!==o)x.target.setAttribute(x.attributeName,v)}}else x.addedNodes.forEach(n=>{if(n.isConnected)idSimpul(n)})}};
+const setBhs=b=>{BHS=b;document.documentElement.lang=b;document.querySelectorAll('.bhs button').forEach(x=>x.setAttribute('aria-pressed',x.lang===b));idSimpul(document.body)};
+document.addEventListener('click',v=>{const b=v.target.closest?.('.bhs button');if(b){v.stopPropagation();try{localStorage.setItem('tb-lang',b.lang)}catch(x){}setBhs(b.lang)}},true);
+setBhs(BHS);new MutationObserver(idOlah).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:ATR});
 }
 </script>
 </body>

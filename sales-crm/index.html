@@ -55,10 +55,12 @@ ol.g{list-style:none;padding:0;counter-reset:n}ol .c{counter-increment:n}ol .c::
 .end p{max-width:60ch;margin-top:14px}
 footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 @media(max-width:800px){.f,.g{grid-template-columns:1fr}.f{gap:20px}.hero .btn{width:100%}}
-#th{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}
+#th{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:2px;margin-left:auto;border:1px solid var(--line);border-radius:10px}.bhs button{min-width:40px;min-height:38px;border:0;border-radius:7px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.bhs button[aria-pressed=true]{color:var(--accent);background:var(--surface)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}
+@media(max-width:480px){.bhs button{min-width:34px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -85,12 +87,12 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg width="26" height="24" viewBox="0 0 200 183" aria-hidden="true"><path fill="none" stroke="var(--accent-g)" stroke-width="20" stroke-linecap="round" d="M26 150V104M76 150V72M126 150V96M176 150V30"/></svg>SalesCRM</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg width="26" height="24" viewBox="0 0 200 183" aria-hidden="true"><path fill="none" stroke="var(--accent-g)" stroke-width="20" stroke-linecap="round" d="M26 150V104M76 150V72M126 150V96M176 150V30"/></svg>SalesCRM</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Tahu deal mana yang mulai dingin, selagi masih bisa diselamatkan</h1>
   <p class="lead">Untuk tim sales B2B. Prospek, kunjungan, tugas lanjutan, dan target ada di satu tempat, jadi tidak ada deal yang diam tanpa ketahuan.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Tekan Sign in saja, isiannya sudah ada. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Tekan Masuk saja, isiannya sudah ada. Demo tersedia dalam bahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Halaman utama: agenda hari ini, tugas yang terlambat, deal yang perlu perhatian, dan pencapaian target"></picture>
 </div>
 <section class="w">
@@ -111,13 +113,25 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 <section class="w">
   <h2>Coba ini di demo</h2>
   <ol class="g"><li class="c"><h3>Geser satu kartu di Pipeline</h3><p>Pindahkan deal ke tahap berikutnya dan lihat total kolomnya berubah. Di HP, ketuk tombol enam titik di kartunya.</p></li>
-  <li class="c"><h3>Buka satu deal</h3><p>Paling atas terlihat apa yang menahannya dan langkah berikutnya. Di bagian bawah ada &ldquo;Why is this slow?&rdquo;, alasan deal itu lambat.</p></li>
-  <li class="c"><h3>Buka Visits</h3><p>Lihat akun yang lama tidak dikunjungi, lalu rencanakan kunjungan. Di HP, Visits ada di More.</p></li></ol>
+  <li class="c"><h3>Buka satu deal</h3><p>Paling atas terlihat apa yang menahannya dan langkah berikutnya. Di bagian bawah ada &ldquo;Kenapa ini lambat?&rdquo;, alasan deal itu lambat.</p></li>
+  <li class="c"><h3>Buka Kunjungan</h3><p>Lihat akun yang lama tidak dikunjungi, lalu rencanakan kunjungan. Di HP, Kunjungan ada di Lainnya.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk tim sales Anda?</h2>
   <p>Ini demo konsep. Tahap penjualan, target, dan otomatisasinya bisa disesuaikan dengan cara kerja tim Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+// Indonesian is in the page; English is swapped in from this list. The choice is shared with the demo.
+(() => { const EN = new Map([["Buka demo","Open the demo"],["Tahu deal mana yang mulai dingin, selagi masih bisa diselamatkan","Know which deals are going cold while you can still save them"],["Untuk tim sales B2B. Prospek, kunjungan, tugas lanjutan, dan target ada di satu tempat, jadi tidak ada deal yang diam tanpa ketahuan.","For B2B sales teams. Leads, visits, follow-ups and targets live in one place, so no deal goes quiet unnoticed."],["Tekan Masuk saja, isiannya sudah ada. Demo tersedia dalam bahasa Indonesia dan Inggris.","Just press Sign in, the fields are already filled. The demo is in Indonesian and English."],["Halaman utama: agenda hari ini, tugas yang terlambat, deal yang perlu perhatian, dan pencapaian target","Home page: today’s agenda, overdue tasks, deals that need attention and progress to target"],["Tiga hal yang sering lolos dari tim sales","Three things sales teams often miss"],["Setiap orang punya catatan sendiri","Everyone keeps their own notes"],["Semua deal ada di satu papan, lengkap dengan nilai, umur, dan langkah berikutnya. Kalau seorang sales pindah, riwayat pelanggannya tetap ada.","Every deal is on one board with its value, age and next step. When a salesperson leaves, the customer history stays."],["Papan pipeline: kartu deal per tahap dengan nilai dan langkah berikutnya","Pipeline board: deal cards per stage with value and next step"],["Pelanggan penting lama tidak dikunjungi","Important customers go unvisited"],["Akun yang belum dikunjungi 30, 60, atau 90 hari muncul di daftar. Kunjungan hari ini diurutkan dengan perkiraan jarak dan waktu.","Accounts not visited for 30, 60 or 90 days appear in a list. Today’s visits are put in order with estimated distance and time."],["Halaman kunjungan: rute hari ini dan akun yang belum dikunjungi 60 hari","Visits page: today’s route and accounts not visited for 60 days"],["Target meleset baru terasa di akhir kuartal","Missed targets only show at the end of the quarter"],["Pencapaian tiap orang dibandingkan dengan targetnya sepanjang kuartal. Terlihat juga di tahap mana deal paling banyak berhenti.","Each person’s results are compared with their target all quarter long. You also see at which stage most deals stop."],["Halaman analisis: corong pipeline dan pencapaian target tiap orang","Insights page: pipeline funnel and each person’s progress to target"],["Setiap orang melihat yang ia butuhkan","Everyone sees what they need"],["Kepala sales","Sales lead"],["Kondisi seluruh pipeline, pencapaian tim, dan deal yang perlu dibantu.","The state of the whole pipeline, team results and deals that need help."],["Tim sales","Sales team"],["Agenda hari ini, tugas lanjutan, dan langkah berikutnya untuk tiap deal.","Today’s agenda, follow-ups and the next step for each deal."],["Manajemen","Management"],["Nilai pipeline, tingkat kemenangan, dan perkiraan penjualan.","Pipeline value, win rate and sales forecast."],["Coba ini di demo","Try this in the demo"],["Geser satu kartu di Pipeline","Move a card in Pipeline"],["Pindahkan deal ke tahap berikutnya dan lihat total kolomnya berubah. Di HP, ketuk tombol enam titik di kartunya.","Move a deal to the next stage and watch the column totals change. On a phone, tap the six-dot button on the card."],["Buka satu deal","Open a deal"],["Paling atas terlihat apa yang menahannya dan langkah berikutnya. Di bagian bawah ada “Kenapa ini lambat?”, alasan deal itu lambat.","At the top you see what holds it back and the next step. Further down, “Why is this slow?” gives the reasons."],["Buka Kunjungan","Open Visits"],["Lihat akun yang lama tidak dikunjungi, lalu rencanakan kunjungan. Di HP, Kunjungan ada di Lainnya.","See accounts that have gone unvisited, then plan a visit. On a phone, Visits is under More."],["Cocok untuk tim sales Anda?","A fit for your sales team?"],["Ini demo konsep. Tahap penjualan, target, dan otomatisasinya bisa disesuaikan dengan cara kerja tim Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.","This is a concept demo. Sales stages, targets and automations can be adapted to how your team works. If something appeals or does not fit, reply to the person who sent you this link."],["Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.","Companies, people and all figures on this page and in the demo are fictional."]]), P = [];
+  const w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const n = w.currentNode, t = n.data.trim(); if (EN.has(t)) P.push([n, 'data', n.data, EN.get(t)]); }
+  document.querySelectorAll('main img').forEach(i => P.push([i, 'alt', i.alt, EN.get(i.alt)]));
+  document.querySelectorAll('main img').forEach(i => P.push([i, 'src', i.getAttribute('src'), i.getAttribute('src').replace('.webp', '-en.webp')]));
+  document.querySelectorAll('main source').forEach(i => P.push([i, 'srcset', i.getAttribute('srcset'), i.getAttribute('srcset').replace('.webp', '-en.webp')]));
+  const judul = document.title, set = b => { document.documentElement.lang = b; P.forEach(([o, k, id, en]) => { o[k] = b === 'en' ? en : id; }); document.title = b === 'en' ? 'SalesCRM: Know which deals are going cold while you can still save them' : judul; document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.lang === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.closest('button'); if (!x) return; try { localStorage.setItem('tb-lang', x.lang); } catch { } set(x.lang); };
+})();
+</script>
 </body>
 </html>
