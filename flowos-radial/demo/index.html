@@ -261,6 +261,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .rb-y{display:flex;flex-direction:column;justify-content:space-between;margin:-8px 0;font-size:12px;line-height:16px;color:var(--muted);text-align:right}
 @container (max-width:600px){.rb-t.x{display:none}.rb-p{height:min(var(--rb-h,200px),170px)}}
 @media(prefers-reduced-motion:reduce){.rb-n b{animation:none!important}}
+.bhs{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:10px}.bhs button{min-width:40px;min-height:38px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}.bhs button:hover{color:var(--text)}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.compact .bhs button{min-height:30px}
+.ctr b,.ctr span{text-wrap:balance}
+.brand{flex:none}.ctl{flex:1 1 980px;justify-content:flex-end}#q{flex:1 1 110px;min-width:0;max-width:240px}@media(min-width:901px) and (max-width:1120px){#q{flex-basis:60px}.ctl{gap:8px}}
+@media(max-width:900px){.brand{flex:1 1 100%;box-sizing:border-box;padding-right:105px;min-height:44px}.brand small{display:inline-block;margin-left:5px}.ctl{flex:1 1 100%;justify-content:flex-start}#q{flex:1 1 150px;min-width:150px;max-width:none}.bhs{position:absolute;top:10px;right:15px}}
+@media(max-width:520px){#q{min-width:120px;flex-basis:120px}.brand small{display:block;margin-left:0}}
 </style>
 </head>
 <body>
@@ -275,6 +280,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <div class="ddw"><button class="dd" id="cmp" type="button" aria-haspopup="listbox" aria-expanded="false"><small>Compare with</small><span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="pop" role="listbox" aria-label="Compare with" hidden></div></div>
   <input id="q" list="all" type="search" placeholder="Search…" aria-label="Search and focus">
   <datalist id="all"></datalist>
+  <div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" data-bhs="en" lang="en" aria-label="English">EN</button><button type="button" data-bhs="id" lang="id" aria-label="Bahasa Indonesia">ID</button></div>
   <button class="ghost" id="dns" type="button" aria-label="Compact spacing"></button>
   <button class="ghost" id="thm" type="button"></button>
  </div>
@@ -293,6 +299,1175 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
  </div>
 </main>
 <dialog id="lockd" aria-label="No access"></dialog>
+<script>
+/* ---------- two languages ----------
+   The data and all calculations stay in English. ID holds whole texts and sentences with places {0}, {1}; say() translates and fills the places.
+   BELUM collects texts without a translation (bahasa.mjs fails on them). Names of people, companies, places and systems (SAMA) are the same in both. */
+let BHS='id';try{if(localStorage.getItem('tb-lang')==='en')BHS='en'}catch(e){}document.documentElement.lang=BHS; // one choice for every demo
+const ID={
+"Map": "Peta",
+"Bars": "Batang",
+"Show causes as": "Tampilkan penyebab sebagai",
+"Causes as ranked bars": "Penyebab sebagai batang berurutan",
+"Drag": "Geser",
+"= move the map": "= pindahkan peta",
+"Scroll": "Gulir",
+"= zoom": "= perbesar",
+"Pinch": "Cubit",
+"Causes of {0}, largest first": "Penyebab {0}, dari yang terbesar",
+"Share of the gap, {0}. Choose a cause to make it the focus.": "Porsi selisih, {0}. Pilih satu penyebab untuk menelusurinya.",
+"Share of the gap to {0}, {1}. Choose a cause to make it the focus.": "Porsi selisih terhadap {0}, {1}. Pilih satu penyebab untuk menelusurinya.",
+"None of these adds to the gap.": "Tidak ada yang menambah selisih.",
+"Net revenue": "Pendapatan bersih",
+"Sales after returns, discounts and trade terms, booked in the month.": "Penjualan setelah retur, potongan, dan insentif dagang, dicatat di bulan berjalan.",
+"Gross sales − returns − discounts − trade terms": "Penjualan kotor − retur − potongan − insentif dagang",
+"Gross margin": "Margin kotor",
+"Share of net revenue left after the cost of goods sold.": "Bagian pendapatan bersih yang tersisa setelah harga pokok penjualan.",
+"(Net revenue − cost of goods sold) ÷ net revenue": "(Pendapatan bersih − harga pokok penjualan) ÷ pendapatan bersih",
+"Earnings before interest, tax, depreciation and amortisation.": "Laba sebelum bunga, pajak, penyusutan, dan amortisasi.",
+"Gross profit − selling, general and admin costs": "Laba kotor − biaya penjualan, umum, dan administrasi",
+"Net margin": "Margin bersih",
+"Net profit margin": "Margin laba bersih",
+"Profit after all costs, interest and tax, as a share of revenue.": "Laba setelah semua biaya, bunga, dan pajak, sebagai bagian dari pendapatan.",
+"Net profit ÷ net revenue": "Laba bersih ÷ pendapatan bersih",
+"Op. cash flow": "Arus kas operasi",
+"Operating cash flow": "Arus kas operasi",
+"Cash generated by operations after working-capital movements.": "Kas dari kegiatan operasi setelah perubahan modal kerja.",
+"EBITDA − tax paid ± change in working capital": "EBITDA − pajak dibayar ± perubahan modal kerja",
+"Net debt/EBITDA": "Utang bersih/ EBITDA",
+"Net debt to EBITDA": "Utang bersih terhadap EBITDA",
+"Leverage: years of EBITDA needed to repay net debt.": "Berapa tahun EBITDA yang dibutuhkan untuk melunasi utang bersih.",
+"(Borrowings − cash) ÷ last-12-month EBITDA": "(Pinjaman − kas) ÷ EBITDA 12 bulan terakhir",
+"Volume sold": "Volume penjualan",
+"Cases shipped to customers, all brands and pack sizes.": "Karton yang dikirim ke pelanggan, semua merek dan ukuran.",
+"Σ cases invoiced": "Σ karton yang ditagih",
+"Market share": "Pangsa pasar",
+"Value market share": "Pangsa pasar (nilai)",
+"Our share of category sales value in the markets we serve.": "Bagian kita dari nilai penjualan kategori di pasar yang kita layani.",
+"Our retail sales value ÷ category sales value": "Nilai penjualan ritel kita ÷ nilai penjualan kategori",
+"Distribution": "Jangkauan outlet",
+"Numeric distribution": "Jangkauan outlet",
+"Outlets that bought at least once in the last 3 months.": "Outlet yang membeli minimal sekali dalam 3 bulan terakhir.",
+"Count of active selling outlets": "Jumlah outlet yang aktif membeli",
+"Price realisation": "Realisasi harga",
+"Average net price achieved as a share of list price.": "Harga bersih rata-rata yang didapat dibanding harga daftar.",
+"Net price per case ÷ list price per case": "Harga bersih per karton ÷ harga daftar per karton",
+"NPD share": "Produk baru",
+"New product revenue share": "Porsi pendapatan produk baru",
+"Revenue from products launched in the last 24 months.": "Pendapatan dari produk yang diluncurkan dalam 24 bulan terakhir.",
+"Revenue of SKUs < 24 months old ÷ net revenue": "Pendapatan SKU berumur < 24 bulan ÷ pendapatan bersih",
+"Trade spend": "Biaya promo dagang",
+"Promotions, listing fees and rebates as a share of gross sales.": "Promosi, biaya listing, dan rabat sebagai bagian dari penjualan kotor.",
+"Trade investment ÷ gross sales": "Biaya promo dagang ÷ penjualan kotor",
+"Trade NPS": "NPS mitra",
+"Net promoter score from trade partners": "Net promoter score dari mitra dagang",
+"How likely shop owners and buyers are to recommend us.": "Seberapa besar kemungkinan pemilik toko dan pembeli merekomendasikan kita.",
+"% promoters − % detractors": "% promotor − % detraktor",
+"Customer OTIF": "OTIF pelanggan",
+"On time in full to customers": "Kiriman tepat waktu dan lengkap ke pelanggan",
+"Orders delivered on the agreed day with every line complete.": "Pesanan yang tiba di hari yang disepakati dengan semua barang lengkap.",
+"Orders on time and in full ÷ all orders": "Pesanan tepat waktu dan lengkap ÷ semua pesanan",
+"Complaints": "Keluhan",
+"Customer complaints": "Keluhan pelanggan",
+"Valid quality complaints for each million cases sold.": "Keluhan mutu yang sah untuk setiap satu juta karton terjual.",
+"Valid complaints ÷ m cases sold": "Keluhan sah ÷ juta karton terjual",
+"KA retention": "Retensi pelanggan",
+"Key account retention": "Retensi pelanggan utama",
+"Key accounts still buying compared with a year ago.": "Pelanggan utama yang masih membeli dibanding setahun lalu.",
+"Key accounts active now ÷ key accounts active 12 months ago": "Pelanggan utama yang aktif sekarang ÷ yang aktif 12 bulan lalu",
+"Days sales outstanding": "Umur piutang (DSO)",
+"How long customers take to pay, in days.": "Berapa hari pelanggan butuh untuk membayar.",
+"Trade receivables ÷ net revenue × days": "Piutang usaha ÷ pendapatan bersih × hari",
+"Top-10 share": "Porsi 10 besar",
+"Top-10 customer share": "Porsi 10 pelanggan terbesar",
+"Share of revenue from the ten largest customers.": "Bagian pendapatan dari sepuluh pelanggan terbesar.",
+"Revenue of top 10 customers ÷ net revenue": "Pendapatan 10 pelanggan terbesar ÷ pendapatan bersih",
+"Overall equipment effectiveness": "Efektivitas mesin (OEE)",
+"How much of planned production time makes good product at full speed.": "Seberapa banyak waktu produksi terencana yang menghasilkan produk baik pada kecepatan penuh.",
+"Availability × performance × quality": "Ketersediaan × kinerja × mutu",
+"Utilisation": "Utilisasi",
+"Capacity utilisation": "Utilisasi kapasitas",
+"Output as a share of what the lines could make.": "Hasil produksi dibanding kemampuan lini.",
+"Actual output ÷ rated capacity": "Hasil aktual ÷ kapasitas terpasang",
+"Unit cost": "Biaya per unit",
+"Unit conversion cost": "Biaya konversi per unit",
+"Labour, energy and overhead to turn materials into one case.": "Tenaga kerja, energi, dan overhead untuk mengolah bahan menjadi satu karton.",
+"Conversion cost ÷ cases produced": "Biaya konversi ÷ karton yang diproduksi",
+"Scrap rate": "Bahan terbuang",
+"Material lost or product rejected in production.": "Bahan yang hilang atau produk yang ditolak saat produksi.",
+"Scrapped kg ÷ total input kg": "Kg terbuang ÷ total kg bahan masuk",
+"Downtime": "Mesin berhenti",
+"Unplanned downtime": "Mesin berhenti tak terencana",
+"Line hours lost to breakdowns and unplanned stops.": "Jam lini yang hilang karena kerusakan dan henti mendadak.",
+"Σ unplanned stop hours": "Σ jam henti tak terencana",
+"Energy/tonne": "Energi/ton",
+"Energy intensity": "Intensitas energi",
+"Electricity and fuel used for each tonne produced.": "Listrik dan bahan bakar untuk setiap ton yang diproduksi.",
+"Total kWh equivalent ÷ tonnes produced": "Total setara kWh ÷ ton yang diproduksi",
+"Inventory days": "Hari persediaan",
+"How many days of sales the stock on hand would cover.": "Berapa hari penjualan yang bisa dipenuhi stok yang ada.",
+"Inventory value ÷ cost of goods sold × days": "Nilai persediaan ÷ harga pokok penjualan × hari",
+"Forecast accuracy": "Akurasi prakiraan",
+"How close the demand plan was to what customers bought.": "Seberapa dekat rencana permintaan dengan yang benar-benar dibeli pelanggan.",
+"1 − Σ|forecast − actual| ÷ Σ actual": "1 − Σ|prakiraan − aktual| ÷ Σ aktual",
+"Supplier OTIF": "OTIF pemasok",
+"Supplier on time in full": "Kiriman pemasok tepat waktu dan lengkap",
+"Purchase orders received on time with full quantity.": "Pesanan pembelian yang diterima tepat waktu dengan jumlah penuh.",
+"POs on time and in full ÷ all POs": "PO tepat waktu dan lengkap ÷ semua PO",
+"Material costs": "Biaya bahan baku",
+"Raw material cost index": "Indeks harga bahan baku",
+"Price of our material basket, Jan 2024 = 100.": "Harga keranjang bahan baku kita, Jan 2024 = 100.",
+"Σ (price × fixed basket weight)": "Σ (harga × bobot keranjang tetap)",
+"Logistics cost": "Biaya logistik",
+"Freight, warehousing and handling as a share of revenue.": "Ongkos angkut, gudang, dan penanganan barang sebagai bagian dari pendapatan.",
+"Logistics spend ÷ net revenue": "Biaya logistik ÷ pendapatan bersih",
+"Out-of-stock": "Stok kosong",
+"Out-of-stock rate": "Tingkat stok kosong",
+"Order lines we could not fill from stock.": "Baris pesanan yang tidak bisa dipenuhi dari stok.",
+"Unfilled lines ÷ ordered lines": "Baris tidak terpenuhi ÷ baris dipesan",
+"Headcount": "Jumlah karyawan",
+"Permanent and contract employees at month end.": "Karyawan tetap dan kontrak di akhir bulan.",
+"Count of active employees": "Jumlah karyawan aktif",
+"Attrition": "Karyawan keluar",
+"Voluntary attrition": "Karyawan keluar atas kemauan sendiri",
+"People who chose to leave, annualised.": "Orang yang memilih keluar, disetahunkan.",
+"Voluntary leavers × 12 ÷ average headcount": "Karyawan yang keluar sendiri × 12 ÷ rata-rata jumlah karyawan",
+"Engagement": "Semangat kerja",
+"Engagement score": "Skor semangat kerja",
+"Pulse survey score out of 100.": "Skor survei singkat dari 100.",
+"Average of 12 engagement questions": "Rata-rata 12 pertanyaan tentang semangat kerja",
+"Injury rate": "Kecelakaan kerja",
+"Lost-time injury frequency rate": "Tingkat kecelakaan kerja (LTIFR)",
+"Injuries causing lost work time per million hours worked.": "Cedera yang membuat karyawan tidak masuk kerja per satu juta jam kerja.",
+"Lost-time injuries × 1,000,000 ÷ hours worked": "Cedera dengan hari hilang × 1.000.000 ÷ jam kerja",
+"Training hrs": "Jam pelatihan",
+"Training hours per employee": "Jam pelatihan per karyawan",
+"Formal training hours in the month for each employee.": "Jam pelatihan resmi bulan itu untuk setiap karyawan.",
+"Training hours ÷ average headcount": "Jam pelatihan ÷ rata-rata jumlah karyawan",
+"Revenue/FTE": "Pendapatan/ orang",
+"Revenue per employee": "Pendapatan per karyawan",
+"Annualised revenue for each employee.": "Pendapatan disetahunkan untuk setiap karyawan.",
+"Net revenue × 12 ÷ headcount": "Pendapatan bersih × 12 ÷ jumlah karyawan",
+"High risks": "Risiko tinggi",
+"Open high risks": "Risiko tinggi yang terbuka",
+"Risks rated high or extreme in the register and not yet closed.": "Risiko bernilai tinggi atau ekstrem di daftar risiko yang belum selesai.",
+"Count of open risks with score ≥ 15": "Jumlah risiko terbuka dengan skor ≥ 15",
+"Overdue actions": "Tindakan terlambat",
+"Overdue audit actions": "Tindak lanjut audit yang terlambat",
+"Audit findings past their agreed fix date.": "Temuan audit yang lewat dari tanggal perbaikan yang disepakati.",
+"Count of open actions past due date": "Jumlah tindakan yang lewat tenggat",
+"Food safety": "Keamanan pangan",
+"Food safety incidents": "Insiden keamanan pangan",
+"Incidents with a food safety impact, including holds and recalls.": "Insiden yang berdampak pada keamanan pangan, termasuk penahanan dan penarikan produk.",
+"Count of logged incidents": "Jumlah insiden yang tercatat",
+"Certification": "Sertifikasi",
+"Certification compliance": "Kepatuhan sertifikasi",
+"Halal, BPOM, FSSC 22000 and ISO requirements met.": "Syarat Halal, BPOM, FSSC 22000, dan ISO yang terpenuhi.",
+"Requirements met ÷ requirements audited": "Syarat terpenuhi ÷ syarat yang diaudit",
+"Unhedged FX": "Valas terbuka",
+"Unhedged FX exposure": "Valas tanpa lindung nilai",
+"Share of next 6 months of USD purchases not yet hedged.": "Bagian pembelian USD 6 bulan ke depan yang belum dilindungi.",
+"Unhedged USD buys ÷ forecast USD buys": "Pembelian USD tanpa lindung nilai ÷ prakiraan pembelian USD",
+"Cyber incidents": "Insiden siber",
+"Cyber incidents, P1–P2": "Insiden siber, P1–P2",
+"Security incidents rated priority 1 or 2.": "Insiden keamanan dengan prioritas 1 atau 2.",
+"Count of P1 and P2 tickets": "Jumlah tiket P1 dan P2",
+"Emissions": "Emisi",
+"Scope 1 and 2 emissions": "Emisi cakupan 1 dan 2",
+"Greenhouse gases from our own fuel and bought electricity.": "Gas rumah kaca dari bahan bakar sendiri dan listrik yang dibeli.",
+"Σ activity × emission factor": "Σ aktivitas × faktor emisi",
+"Renewables": "Energi terbarukan",
+"Renewable electricity share": "Porsi listrik terbarukan",
+"Electricity from solar and certified green sources.": "Listrik dari tenaga surya dan sumber hijau bersertifikat.",
+"Renewable kWh ÷ total kWh": "kWh terbarukan ÷ total kWh",
+"Water/tonne": "Air/ton",
+"Water intensity": "Intensitas air",
+"Water drawn for each tonne produced.": "Air yang dipakai untuk setiap ton yang diproduksi.",
+"m³ withdrawn ÷ tonnes produced": "m³ diambil ÷ ton yang diproduksi",
+"Recycled pack": "Kemasan daur ulang",
+"Recycled packaging": "Kemasan daur ulang",
+"Share of packaging weight from recycled material.": "Bagian berat kemasan yang berasal dari bahan daur ulang.",
+"Recycled kg ÷ total packaging kg": "Kg daur ulang ÷ total kg kemasan",
+"Landfill waste": "Limbah ke TPA",
+"Waste to landfill": "Limbah ke TPA",
+"Share of waste that ends in landfill.": "Bagian limbah yang berakhir di tempat pembuangan akhir.",
+"Landfill kg ÷ total waste kg": "Kg ke TPA ÷ total kg limbah",
+"Community": "Program sosial",
+"Community investment": "Dana program sosial",
+"Spending on local nutrition, farmer and school programmes.": "Dana untuk program gizi, petani, dan sekolah di sekitar kita.",
+"Σ programme spend": "Σ dana program",
+"Sales after returns and discounts, including sales to other Sagara companies.": "Penjualan setelah retur dan potongan, termasuk penjualan ke perusahaan Sagara lain.",
+"Gross sales − returns − discounts": "Penjualan kotor − retur − potongan",
+"Share of revenue left after direct costs.": "Bagian pendapatan yang tersisa setelah biaya langsung.",
+"(Revenue − direct costs) ÷ revenue": "(Pendapatan − biaya langsung) ÷ pendapatan",
+"Earnings before interest, tax, depreciation and amortisation; rolls up into consolidated EBITDA.": "Laba sebelum bunga, pajak, penyusutan, dan amortisasi; masuk ke EBITDA konsolidasi.",
+"Gross profit − operating costs": "Laba kotor − biaya operasi",
+"Working capital": "Modal kerja",
+"Working capital days": "Hari modal kerja",
+"Days of revenue tied up in stock and receivables, net of payables.": "Berapa hari pendapatan yang tertahan di stok dan piutang, dikurangi utang usaha.",
+"(Inventory + receivables − payables) ÷ revenue × days": "(Persediaan + piutang − utang usaha) ÷ pendapatan × hari",
+"Capital expenditure": "Belanja modal",
+"Cash spent on assets in the month, against the approved plan.": "Kas untuk membeli aset bulan itu, dibanding rencana yang disetujui.",
+"Σ capitalised spend": "Σ belanja modal",
+"Permanent, contract and seasonal employees at month end.": "Karyawan tetap, kontrak, dan musiman di akhir bulan.",
+"Injuries causing lost work time per million hours worked; feeds the group injury rate.": "Cedera yang membuat karyawan tidak masuk kerja per satu juta jam kerja; masuk ke angka kecelakaan grup.",
+"Overtime": "Lembur",
+"Overtime share of hours": "Porsi jam lembur",
+"Hours worked above the standard roster.": "Jam kerja di atas jadwal normal.",
+"Overtime hours ÷ total hours": "Jam lembur ÷ total jam",
+"Greenhouse gases from own fuel and bought electricity; rolls up into group emissions.": "Gas rumah kaca dari bahan bakar sendiri dan listrik yang dibeli; masuk ke emisi grup.",
+"Renewable energy share": "Porsi energi terbarukan",
+"Energy from bagasse, solar and certified green power.": "Energi dari ampas tebu, tenaga surya, dan listrik hijau bersertifikat.",
+"Renewable energy ÷ total energy": "Energi terbarukan ÷ total energi",
+"Water use": "Pemakaian air",
+"Water withdrawn": "Air yang diambil",
+"Water drawn from wells, rivers and the grid.": "Air dari sumur, sungai, dan jaringan air.",
+"Σ metered withdrawal": "Σ pengambilan air menurut meteran",
+"Risks rated high or extreme and not yet closed.": "Risiko bernilai tinggi atau ekstrem yang belum selesai.",
+"Compliance": "Kepatuhan",
+"Regulatory and certification compliance": "Kepatuhan aturan dan sertifikasi",
+"Licences, certifications and regulatory requirements met.": "Izin, sertifikasi, dan syarat peraturan yang terpenuhi.",
+"Spending on local programmes around our sites.": "Dana untuk program warga di sekitar lokasi kita.",
+"Cane yield": "Hasil tebu",
+"Cane yield per hectare": "Hasil tebu per hektare",
+"Tonnes of cane harvested per hectare, own estates and smallholders.": "Ton tebu yang dipanen per hektare, kebun sendiri dan petani mitra.",
+"Cane harvested ÷ hectares harvested": "Tebu dipanen ÷ hektare dipanen",
+"Cane sucrose": "Kadar gula tebu",
+"Cane sucrose content (pol)": "Kadar gula tebu (pol)",
+"Sugar content of cane arriving at the mills.": "Kandungan gula pada tebu yang tiba di pabrik.",
+"Pol % cane, lab sample average": "Pol % tebu, rata-rata sampel laboratorium",
+"Smallholder cane": "Tebu petani",
+"Smallholder cane supplied": "Tebu dari petani mitra",
+"Cane bought from partner farmers under the plasma scheme.": "Tebu yang dibeli dari petani mitra lewat skema plasma.",
+"Σ smallholder cane weighed in": "Σ tebu petani yang ditimbang",
+"Harvest cost": "Biaya panen",
+"Cut, load and haul cost": "Biaya tebang, muat, dan angkut",
+"Cost to cut cane and bring it to the mill gate.": "Biaya menebang tebu dan membawanya ke gerbang pabrik.",
+"(Cutting + loading + haulage) ÷ t cane": "(Tebang + muat + angkut) ÷ ton tebu",
+"Replanting": "Tanam ulang",
+"Ratoon replanting done": "Tanam ulang tebu yang selesai",
+"Share of the replanting plan completed this season.": "Bagian rencana tanam ulang yang selesai musim ini.",
+"Hectares replanted ÷ planned": "Hektare ditanam ulang ÷ rencana",
+"Irrigation cover": "Cakupan irigasi",
+"Irrigated area share": "Porsi lahan beririgasi",
+"Share of estate area with working irrigation.": "Bagian lahan kebun yang irigasinya berfungsi.",
+"Irrigated ha ÷ planted ha": "Hektare beririgasi ÷ hektare tertanam",
+"Cane crushed": "Tebu digiling",
+"Cane put through the mill tandems.": "Tebu yang masuk ke gilingan pabrik.",
+"Σ cane weighed into the mills": "Σ tebu yang ditimbang masuk pabrik",
+"Mill availability": "Kesiapan pabrik",
+"Share of the crushing season the mill tandem and boilers were running.": "Bagian musim giling saat gilingan dan ketel berjalan.",
+"Run hours ÷ planned crushing hours": "Jam berjalan ÷ rencana jam giling",
+"Recovery": "Rendemen",
+"Sugar recovery (rendemen)": "Rendemen gula",
+"Sugar made from each tonne of cane.": "Gula yang dihasilkan dari setiap ton tebu.",
+"Sugar produced ÷ cane crushed": "Gula dihasilkan ÷ tebu digiling",
+"Sugar made": "Gula dihasilkan",
+"Sugar produced": "Gula dihasilkan",
+"White sugar bagged at the three mills.": "Gula putih yang dikantongi di tiga pabrik.",
+"Σ sugar bagged": "Σ gula dikantongi",
+"PM compliance": "Perawatan mesin",
+"Planned maintenance done": "Perawatan terencana yang selesai",
+"Off-season maintenance orders closed on time.": "Pekerjaan perawatan di luar musim giling yang selesai tepat waktu.",
+"PM orders closed on time ÷ planned": "Perawatan selesai tepat waktu ÷ rencana",
+"Boiler fuel": "BBM ketel",
+"Extra fuel per tonne cane": "Bahan bakar tambahan per ton tebu",
+"Coal and diesel burned on top of bagasse for each tonne of cane.": "Batu bara dan solar yang dibakar selain ampas tebu untuk setiap ton tebu.",
+"Supplementary fuel kg ÷ t cane": "Kg bahan bakar tambahan ÷ ton tebu",
+"Fill to Sagara Pangan": "Pasokan ke Sagara Pangan",
+"Sugar fill rate to Sagara Pangan": "Pemenuhan pesanan gula Sagara Pangan",
+"Intercompany sugar orders from Sagara Pangan shipped in full and on time. When it drops, Sagara Pangan buys sugar on the spot market.": "Pesanan gula Sagara Pangan yang dikirim lengkap dan tepat waktu. Kalau turun, Sagara Pangan membeli gula di pasar spot.",
+"Tonnes shipped on time ÷ tonnes ordered": "Ton dikirim tepat waktu ÷ ton dipesan",
+"IC sugar sales": "Gula antar-PT",
+"Intercompany sugar sales": "Penjualan gula antarperusahaan",
+"Sugar sold to Sagara Pangan and Sagara Mart; eliminated on consolidation.": "Gula yang dijual ke Sagara Pangan dan Sagara Mart; dihapus saat konsolidasi.",
+"Σ intercompany invoices": "Σ tagihan antarperusahaan",
+"Sugar price": "Harga gula",
+"Realised sugar price": "Realisasi harga gula",
+"Average net price per kg across all buyers.": "Harga bersih rata-rata per kg dari semua pembeli.",
+"Net sugar revenue ÷ kg sold": "Pendapatan bersih gula ÷ kg terjual",
+"External sales": "Penjualan luar",
+"External sugar sales volume": "Volume penjualan gula ke luar",
+"Sugar sold to industrial buyers and traders.": "Gula yang dijual ke pembeli industri dan pedagang.",
+"Σ external tonnes invoiced": "Σ ton yang ditagih ke luar grup",
+"Sugar stock": "Stok gula",
+"Sugar stock cover": "Kecukupan stok gula",
+"Days of sales the warehouse stock would cover.": "Berapa hari penjualan yang bisa dipenuhi stok gudang.",
+"Stock tonnes ÷ average daily sales": "Ton stok ÷ rata-rata penjualan harian",
+"By-products": "Produk samping",
+"Molasses and by-product revenue": "Pendapatan tetes dan produk samping",
+"Molasses, bagasse and filter-cake sales.": "Penjualan tetes tebu, ampas, dan blotong.",
+"Σ by-product revenue": "Σ pendapatan produk samping",
+"Good output at full speed as a share of planned time.": "Hasil baik pada kecepatan penuh sebagai bagian dari waktu terencana.",
+"Changeover": "Ganti cetakan",
+"Average changeover time": "Rata-rata waktu ganti cetakan",
+"Minutes from last good piece to first good piece on the next job.": "Menit dari produk baik terakhir sampai produk baik pertama di pekerjaan berikutnya.",
+"Σ changeover minutes ÷ changeovers": "Σ menit ganti cetakan ÷ jumlah pergantian",
+"Line hours lost to breakdowns.": "Jam lini yang hilang karena kerusakan.",
+"Scrap and trim loss": "Bahan terbuang dan sisa potong",
+"Material lost in converting.": "Bahan yang hilang saat proses konversi.",
+"Scrap kg ÷ input kg": "Kg terbuang ÷ kg bahan masuk",
+"Energy per tonne converted": "Energi per ton hasil konversi",
+"Electricity and gas used for each tonne of packaging.": "Listrik dan gas untuk setiap ton kemasan.",
+"kWh ÷ tonnes converted": "kWh ÷ ton hasil konversi",
+"Customer rejects": "Produk ditolak",
+"Pieces rejected by customers per million delivered.": "Produk yang ditolak pelanggan per satu juta yang dikirim.",
+"Rejected pieces × 10⁶ ÷ pieces shipped": "Produk ditolak × 10⁶ ÷ produk dikirim",
+"Resin cost": "Biaya resin",
+"Resin and paper cost index": "Indeks harga resin dan kertas",
+"Price of the resin, film and paper basket, Jan 2024 = 100. Mostly bought in US dollars.": "Harga keranjang resin, film, dan kertas, Jan 2024 = 100. Sebagian besar dibeli dalam dolar AS.",
+"Days of cost of sales held as stock.": "Berapa hari biaya penjualan yang tertahan sebagai stok.",
+"Inventory ÷ cost of sales × days": "Persediaan ÷ biaya penjualan × hari",
+"Fill rate to Sagara Pangan": "Pemenuhan pesanan Sagara Pangan",
+"Intercompany packaging orders shipped on time and in full.": "Pesanan kemasan antarperusahaan yang dikirim tepat waktu dan lengkap.",
+"Lines on time and in full ÷ lines ordered": "Baris tepat waktu dan lengkap ÷ baris dipesan",
+"Lead time": "Waktu tunggu",
+"Order lead time": "Waktu tunggu pesanan",
+"Days from order to delivery.": "Hari dari pesanan sampai pengiriman.",
+"Σ (delivery date − order date) ÷ orders": "Σ (tanggal kirim − tanggal pesan) ÷ pesanan",
+"Recycled content": "Bahan daur ulang",
+"Recycled resin content": "Kandungan resin daur ulang",
+"Share of resin from recycled sources.": "Bagian resin yang berasal dari sumber daur ulang.",
+"Recycled kg ÷ total resin kg": "Kg daur ulang ÷ total kg resin",
+"Volume converted": "Volume hasil konversi",
+"Tonnes of packaging shipped.": "Ton kemasan yang dikirim.",
+"Σ tonnes invoiced": "Σ ton yang ditagih",
+"Price achieved vs list; resin pass-through lags two to three months.": "Harga yang didapat dibanding harga daftar; kenaikan resin baru masuk ke harga dua sampai tiga bulan kemudian.",
+"Net price ÷ list price": "Harga bersih ÷ harga daftar",
+"IC sales": "Penjualan ke grup",
+"Intercompany sales to Sagara Pangan": "Penjualan ke Sagara Pangan",
+"Packaging sold to Sagara Pangan; eliminated on consolidation.": "Kemasan yang dijual ke Sagara Pangan; dihapus saat konsolidasi.",
+"External share": "Porsi pelanggan luar",
+"External customer share of revenue": "Porsi pendapatan dari pelanggan luar",
+"Revenue from customers outside the group.": "Pendapatan dari pelanggan di luar grup.",
+"External revenue ÷ revenue": "Pendapatan luar ÷ pendapatan",
+"Pipeline": "Calon proyek",
+"New business pipeline": "Nilai calon bisnis baru",
+"Annual value of open tenders and trials.": "Nilai setahun dari tender dan uji coba yang masih berjalan.",
+"Σ weighted opportunity value": "Σ nilai peluang setelah dibobot",
+"Quality claims": "Klaim mutu",
+"Quality claims paid": "Klaim mutu yang dibayar",
+"Credit notes for quality problems.": "Nota kredit karena masalah mutu.",
+"Σ claim credit notes": "Σ nota kredit klaim",
+"Delivery OTIF": "OTIF kiriman",
+"Deliveries on time in full": "Kiriman tepat waktu dan lengkap",
+"Drops delivered in the agreed window with every pallet complete.": "Kiriman yang tiba di jam yang disepakati dengan semua palet lengkap.",
+"On-time-in-full drops ÷ all drops": "Kiriman tepat waktu dan lengkap ÷ semua kiriman",
+"Fleet availability": "Kesiapan armada",
+"Trucks fit to run as a share of the fleet.": "Truk yang siap jalan sebagai bagian dari armada.",
+"Available truck-days ÷ fleet truck-days": "Hari truk siap ÷ hari truk seluruh armada",
+"Truck fill": "Isi muatan truk",
+"Truck payload fill": "Isi muatan truk",
+"Payload carried as a share of what the truck is allowed to carry.": "Muatan yang dibawa dibanding yang diizinkan untuk truk itu.",
+"Σ tonnes carried ÷ Σ allowed payload": "Σ ton diangkut ÷ Σ muatan yang diizinkan",
+"Trips": "Perjalanan",
+"Trips run": "Perjalanan truk",
+"Truck trips run; more trips for the same pallets means lower payload.": "Jumlah perjalanan truk; perjalanan lebih banyak untuk palet yang sama berarti muatan lebih sedikit.",
+"Σ trips": "Σ perjalanan",
+"Fuel cost": "Biaya solar",
+"Diesel bought for own fleet.": "Solar yang dibeli untuk armada sendiri.",
+"Σ fuel card spend": "Σ belanja kartu bahan bakar",
+"Road incidents": "Kecelakaan jalan",
+"Road incidents per m km": "Kecelakaan jalan per juta km",
+"Recordable road incidents per million km driven.": "Kecelakaan jalan yang tercatat per satu juta km perjalanan.",
+"Incidents × 10⁶ ÷ km": "Kecelakaan × 10⁶ ÷ km",
+"DC utilisation": "Utilisasi gudang",
+"Pallet positions in use.": "Posisi palet yang terpakai.",
+"Occupied ÷ available positions": "Posisi terisi ÷ posisi tersedia",
+"Pick accuracy": "Akurasi ambil",
+"Order lines picked right first time.": "Baris pesanan yang diambil dengan benar sejak awal.",
+"Correct lines ÷ picked lines": "Baris benar ÷ baris diambil",
+"Dock-to-stock": "Bongkar ke stok",
+"Dock-to-stock time": "Waktu bongkar sampai jadi stok",
+"Hours from truck arrival to stock available.": "Jam dari truk tiba sampai stok siap dipakai.",
+"Σ hours ÷ receipts": "Σ jam ÷ jumlah penerimaan",
+"Temp excursions": "Suhu menyimpang",
+"Cold-chain temperature excursions": "Penyimpangan suhu rantai dingin",
+"Loads that left the agreed temperature band.": "Muatan yang keluar dari rentang suhu yang disepakati.",
+"Count of logged excursions": "Jumlah penyimpangan yang tercatat",
+"Warehouse cost": "Biaya gudang",
+"Cost per pallet stored": "Biaya simpan per palet",
+"Monthly cost to store one pallet.": "Biaya per bulan untuk menyimpan satu palet.",
+"Warehouse cost ÷ pallet-months": "Biaya gudang ÷ palet-bulan",
+"Cold-room power": "Listrik ruang dingin",
+"Electricity for cold rooms": "Listrik untuk ruang dingin",
+"Electricity drawn by cold rooms and docks.": "Listrik yang dipakai ruang dingin dan dok bongkar.",
+"Σ metered MWh": "Σ MWh menurut meteran",
+"IC revenue": "Pendapatan dari grup",
+"Revenue from Sagara companies": "Pendapatan dari perusahaan Sagara",
+"Freight and storage billed to other Sagara companies; eliminated on consolidation.": "Ongkos angkut dan simpan yang ditagih ke perusahaan Sagara lain; dihapus saat konsolidasi.",
+"External revenue": "Pendapatan luar",
+"Revenue from external clients": "Pendapatan dari klien luar",
+"Freight and storage billed outside the group.": "Ongkos angkut dan simpan yang ditagih ke luar grup.",
+"Σ external invoices": "Σ tagihan ke luar grup",
+"Rate per pallet": "Tarif per palet",
+"Average rate per pallet delivered": "Tarif rata-rata per palet dikirim",
+"Revenue per pallet, including fuel surcharge.": "Pendapatan per palet, termasuk biaya tambahan solar.",
+"Freight revenue ÷ pallets": "Pendapatan angkutan ÷ palet",
+"Renewals": "Kontrak lanjut",
+"Contract renewal rate": "Tingkat perpanjangan kontrak",
+"Contracts renewed when they came up.": "Kontrak yang diperpanjang saat habis masanya.",
+"Renewed ÷ due": "Diperpanjang ÷ jatuh tempo",
+"Damage claims": "Klaim kerusakan",
+"Damage and spoilage claims": "Klaim barang rusak dan basi",
+"Claims paid for damaged or spoiled goods.": "Klaim yang dibayar untuk barang rusak atau basi.",
+"Σ claim payments": "Σ pembayaran klaim",
+"Client NPS": "NPS klien",
+"Client net promoter score": "Net promoter score klien",
+"How likely clients are to recommend us.": "Seberapa besar kemungkinan klien merekomendasikan kita.",
+"Same-store sales": "Penjualan toko lama",
+"Same-store sales growth": "Pertumbuhan penjualan toko lama",
+"Sales growth of stores open more than a year.": "Pertumbuhan penjualan toko yang sudah buka lebih dari setahun.",
+"LFL sales ÷ LFL sales last year − 1": "Penjualan toko lama ÷ penjualan toko lama tahun lalu − 1",
+"Transactions": "Transaksi",
+"Store transactions": "Transaksi toko",
+"Till transactions across all stores.": "Transaksi kasir di semua toko.",
+"Σ receipts": "Σ struk",
+"Basket size": "Nilai belanja",
+"Average basket": "Rata-rata nilai belanja",
+"Average spend per receipt.": "Rata-rata belanja per struk.",
+"Sales ÷ receipts": "Penjualan ÷ struk",
+"Stores": "Toko",
+"Stores open": "Toko yang buka",
+"Stores trading at month end.": "Toko yang beroperasi di akhir bulan.",
+"Count of open stores": "Jumlah toko yang buka",
+"Shrinkage": "Barang hilang",
+"Stock lost to theft, damage and admin errors.": "Stok yang hilang karena pencurian, kerusakan, dan salah catat.",
+"Shrink value ÷ sales": "Nilai barang hilang ÷ penjualan",
+"Store labour": "Upah toko",
+"Store labour cost": "Biaya tenaga kerja toko",
+"Store wages as a share of sales.": "Upah toko sebagai bagian dari penjualan.",
+"Store wages ÷ sales": "Upah toko ÷ penjualan",
+"On-shelf out-of-stock": "Rak kosong",
+"Shelf gaps found in store audits; sugar and other staples hit hardest in 2026.": "Rak kosong yang ditemukan saat audit toko; gula dan bahan pokok lain paling terdampak pada 2026.",
+"Empty facings ÷ planned facings": "Posisi rak kosong ÷ posisi rak terencana",
+"DC-to-store fill": "Pasokan ke toko",
+"DC-to-store fill rate": "Pemenuhan pesanan toko dari gudang",
+"Store orders filled by our DCs.": "Pesanan toko yang dipenuhi pusat distribusi kita.",
+"Units shipped ÷ units ordered": "Unit dikirim ÷ unit dipesan",
+"Group purchases": "Pembelian dari grup",
+"Purchases from Sagara companies": "Pembelian dari perusahaan Sagara",
+"Goods bought from Sagara Pangan and Sagara Agro; eliminated on consolidation.": "Barang yang dibeli dari Sagara Pangan dan Sagara Agro; dihapus saat konsolidasi.",
+"Σ intercompany purchase invoices": "Σ tagihan pembelian antarperusahaan",
+"Private label": "Merek sendiri",
+"Private label share": "Porsi merek sendiri",
+"Sales of own-brand products.": "Penjualan produk merek sendiri.",
+"Private label sales ÷ sales": "Penjualan merek sendiri ÷ penjualan",
+"Fresh waste": "Segar terbuang",
+"Fresh product written off.": "Produk segar yang dihapus dari stok.",
+"Fresh write-off ÷ fresh sales": "Produk segar dihapus ÷ penjualan produk segar",
+"Loyalty members": "Anggota aktif",
+"Active loyalty members": "Anggota program loyalitas aktif",
+"Members who shopped in the last 90 days.": "Anggota yang berbelanja dalam 90 hari terakhir.",
+"Count of active members": "Jumlah anggota aktif",
+"Shopper NPS": "NPS pembeli",
+"Shopper net promoter score": "Net promoter score pembeli",
+"How likely shoppers are to recommend the store.": "Seberapa besar kemungkinan pembeli merekomendasikan toko.",
+"Online share": "Porsi online",
+"Online share of sales": "Porsi penjualan online",
+"Sales through the app and marketplaces.": "Penjualan lewat aplikasi dan marketplace.",
+"Online sales ÷ sales": "Penjualan online ÷ penjualan",
+"Promo spend": "Biaya promo",
+"Promotion spend": "Biaya promosi",
+"Promotions funded by us as a share of sales.": "Promosi yang kita danai sebagai bagian dari penjualan.",
+"Promo cost ÷ sales": "Biaya promo ÷ penjualan",
+"Shopper complaints": "Keluhan pembeli",
+"Complaints logged per thousand transactions.": "Keluhan yang dicatat per seribu transaksi.",
+"Complaints × 1,000 ÷ receipts": "Keluhan × 1.000 ÷ struk",
+"App orders": "Pesanan aplikasi",
+"Orders placed in the Sagara Mart app.": "Pesanan yang dibuat di aplikasi Sagara Mart.",
+"Σ app orders": "Σ pesanan aplikasi",
+"Risk-adj. margin": "Margin setelah risiko",
+"Risk-adjusted margin": "Margin setelah risiko",
+"Loan book": "Total pinjaman",
+"Outstanding loan book": "Total pinjaman berjalan",
+"Loans outstanding at month end.": "Pinjaman yang masih berjalan di akhir bulan.",
+"Σ principal outstanding": "Σ sisa pokok pinjaman",
+"Disbursement": "Pencairan",
+"New loans disbursed": "Pinjaman baru yang cair",
+"New loans paid out in the month.": "Pinjaman baru yang dibayarkan bulan itu.",
+"Σ disbursed principal": "Σ pokok yang dicairkan",
+"Non-performing loans": "Kredit macet (NPL)",
+"Loans more than 90 days overdue; cane-farmer advances went bad in the 2026 drought.": "Pinjaman yang menunggak lebih dari 90 hari; uang muka petani tebu macet saat kekeringan 2026.",
+"NPL principal ÷ loan book": "Pokok NPL ÷ total pinjaman",
+"Cost of risk": "Biaya risiko",
+"Annualised loan-loss provisions.": "Cadangan kerugian pinjaman, disetahunkan.",
+"Provisions × 12 ÷ average book": "Cadangan × 12 ÷ rata-rata pinjaman",
+"Collection rate": "Tingkat penagihan",
+"Instalments collected on the due date.": "Angsuran yang tertagih pada tanggal jatuh tempo.",
+"Collected ÷ due": "Tertagih ÷ jatuh tempo",
+"Portfolio yield": "Imbal hasil",
+"Interest and fees earned on the book.": "Bunga dan biaya yang didapat dari pinjaman.",
+"Interest income × 12 ÷ average book": "Pendapatan bunga × 12 ÷ rata-rata pinjaman",
+"Cost of funds": "Biaya dana",
+"Average rate paid on our borrowings.": "Bunga rata-rata yang kita bayar atas pinjaman kita.",
+"Interest expense × 12 ÷ average debt": "Beban bunga × 12 ÷ rata-rata utang",
+"Net interest margin": "Margin bunga bersih (NIM)",
+"Yield minus cost of funds.": "Imbal hasil dikurangi biaya dana.",
+"(Interest income − interest expense) ÷ average book": "(Pendapatan bunga − beban bunga) ÷ rata-rata pinjaman",
+"Gearing": "Rasio utang",
+"Gearing ratio": "Rasio utang terhadap modal",
+"Debt per rupiah of equity; OJK limit is 10x.": "Utang per rupiah modal; batas OJK adalah 10x.",
+"Debt ÷ equity": "Utang ÷ modal",
+"Liquidity": "Likuiditas",
+"Liquidity coverage": "Kecukupan likuiditas",
+"Months of disbursement covered by cash and committed lines.": "Berapa bulan pencairan yang bisa ditutup kas dan fasilitas pinjaman.",
+"(Cash + undrawn lines) ÷ monthly disbursement": "(Kas + fasilitas belum ditarik) ÷ pencairan bulanan",
+"Holding loan": "Pinjaman holding",
+"Loan from the holding": "Pinjaman dari holding",
+"Shareholder loan from PT Sagara Group Tbk.": "Pinjaman pemegang saham dari PT Sagara Group Tbk.",
+"Principal outstanding": "Sisa pokok pinjaman",
+"Hedged funding": "Dana terlindungi",
+"Hedged USD funding": "Pendanaan USD dengan lindung nilai",
+"Share of USD borrowings swapped into rupiah.": "Bagian pinjaman USD yang sudah ditukar ke rupiah.",
+"Hedged USD ÷ USD debt": "USD terlindungi ÷ utang USD",
+"Warung borrowers": "Peminjam warung",
+"Active warung borrowers": "Warung peminjam aktif",
+"Small shops with a live working-capital loan.": "Warung yang masih punya pinjaman modal kerja.",
+"Count of active accounts": "Jumlah akun aktif",
+"Distributor accounts": "Akun distributor",
+"Active distributor accounts": "Akun distributor aktif",
+"Distributors financed for their Sagara Pangan purchases.": "Distributor yang dibiayai untuk membeli produk Sagara Pangan.",
+"Approval time": "Waktu persetujuan",
+"Credit approval time": "Waktu persetujuan kredit",
+"Hours from application to decision.": "Jam dari pengajuan sampai keputusan.",
+"Σ hours ÷ decisions": "Σ jam ÷ jumlah keputusan",
+"Digital share": "Porsi digital",
+"Digital disbursement share": "Porsi pencairan digital",
+"Loans applied for and paid out in the app.": "Pinjaman yang diajukan dan cair lewat aplikasi.",
+"Digital disbursements ÷ all": "Pencairan digital ÷ semua",
+"Borrower complaints": "Keluhan peminjam",
+"Complaints per thousand active loans.": "Keluhan per seribu pinjaman aktif.",
+"Complaints × 1,000 ÷ loans": "Keluhan × 1.000 ÷ pinjaman",
+"Collector output": "Hasil penagih",
+"Accounts per collector": "Akun per penagih",
+"Overdue accounts worked per field collector per month.": "Akun menunggak yang ditangani tiap penagih lapangan per bulan.",
+"Accounts worked ÷ collectors": "Akun ditangani ÷ jumlah penagih",
+"IC eliminations": "Eliminasi antar-PT",
+"Intercompany eliminations": "Eliminasi antarperusahaan",
+"Sales between Sagara companies, removed so the group does not count them twice.": "Penjualan antarperusahaan Sagara, dihapus supaya grup tidak menghitungnya dua kali.",
+"Σ intercompany sales": "Σ penjualan antarperusahaan",
+"Cons. revenue": "Pendapatan konsolidasi",
+"Consolidated revenue": "Pendapatan konsolidasi",
+"Revenue of all six subsidiaries less intercompany eliminations.": "Pendapatan enam anak usaha dikurangi eliminasi antarperusahaan.",
+"Σ subsidiary revenue − eliminations": "Σ pendapatan anak usaha − eliminasi",
+"Holding costs": "Biaya holding",
+"Holding company costs": "Biaya perusahaan holding",
+"Board, group functions and shared services not charged out.": "Direksi, fungsi grup, dan layanan bersama yang tidak dibebankan ke anak usaha.",
+"Σ holding cost centres": "Σ pusat biaya holding",
+"Cons. EBITDA": "EBITDA konsolidasi",
+"Consolidated EBITDA": "EBITDA konsolidasi",
+"Group earnings before interest, tax, depreciation and amortisation. The headline number the board watches.": "Laba grup sebelum bunga, pajak, penyusutan, dan amortisasi. Angka utama yang dipantau direksi.",
+"Σ subsidiary EBITDA − holding costs": "Σ EBITDA anak usaha − biaya holding",
+"EBITDA margin": "Margin EBITDA",
+"Consolidated EBITDA margin": "Margin EBITDA konsolidasi",
+"Consolidated EBITDA as a share of consolidated revenue.": "EBITDA konsolidasi sebagai bagian dari pendapatan konsolidasi.",
+"Cons. EBITDA ÷ cons. revenue": "EBITDA konsolidasi ÷ pendapatan konsolidasi",
+"Cash conversion": "Konversi kas",
+"How much of EBITDA turns into operating cash.": "Seberapa banyak EBITDA yang menjadi kas operasi.",
+"Σ operating cash flow ÷ cons. EBITDA": "Σ arus kas operasi ÷ EBITDA konsolidasi",
+"Group leverage; bank covenant is 3.5x.": "Tingkat utang grup; batas perjanjian bank 3,5x.",
+"(Borrowings − cash) ÷ last-12-month cons. EBITDA": "(Pinjaman − kas) ÷ EBITDA konsolidasi 12 bulan terakhir",
+"Return on invested capital": "Imbal hasil modal (ROIC)",
+"After-tax operating profit on the capital tied up in the group.": "Laba operasi setelah pajak atas modal yang tertanam di grup.",
+"NOPAT ÷ (equity + net debt)": "NOPAT ÷ (ekuitas + utang bersih)",
+"Dividend capacity": "Kapasitas dividen",
+"Cash the holding could pay out this month and stay inside its leverage policy.": "Kas yang bisa dibagikan holding bulan ini tanpa melewati batas utangnya.",
+"Upstreamed dividends − holding costs − debt service": "Dividen dari anak usaha − biaya holding − cicilan utang",
+"Group capex": "Capex grup",
+"Capital expenditure of the subsidiaries.": "Belanja modal semua anak usaha.",
+"Σ subsidiary capex": "Σ capex anak usaha",
+"Cost of debt": "Biaya utang",
+"Average cost of debt": "Rata-rata biaya utang",
+"Average interest rate on group borrowings.": "Bunga rata-rata pinjaman grup.",
+"Interest cover": "Kemampuan bayar bunga",
+"How many times EBITDA covers interest; covenant floor is 3x.": "Berapa kali EBITDA menutup bunga; batas bawah perjanjian 3x.",
+"Cons. EBITDA ÷ interest expense": "EBITDA konsolidasi ÷ beban bunga",
+"Group injury rate": "Kecelakaan kerja grup",
+"Group lost-time injury frequency rate": "Tingkat kecelakaan kerja grup (LTIFR)",
+"Lost-time injuries per million hours, all companies.": "Cedera dengan hari hilang per satu juta jam, semua perusahaan.",
+"Σ injuries × 10⁶ ÷ Σ hours": "Σ cedera × 10⁶ ÷ Σ jam",
+"Group emissions": "Emisi grup",
+"Group scope 1 and 2 emissions": "Emisi cakupan 1 dan 2 grup",
+"Greenhouse gases of all six subsidiaries.": "Gas rumah kaca dari keenam anak usaha.",
+"Σ subsidiary emissions": "Σ emisi anak usaha",
+"SLL targets met": "Target SLL tercapai",
+"Sustainability-linked loan targets met": "Target pinjaman berkelanjutan (SLL) tercapai",
+"Of the five targets in the group sustainability-linked loan; missing them raises the margin.": "Dari lima target di pinjaman berkelanjutan grup; kalau meleset, bunganya naik.",
+"Count of targets on track (of 5)": "Jumlah target yang aman (dari 5)",
+"Group high risks": "Risiko tinggi grup",
+"Open high risks, all companies": "Risiko tinggi terbuka, semua perusahaan",
+"High and extreme risks open across the group.": "Risiko tinggi dan ekstrem yang masih terbuka di seluruh grup.",
+"Σ subsidiary high risks": "Σ risiko tinggi anak usaha",
+"Group headcount": "Karyawan grup",
+"Employees of all subsidiaries.": "Karyawan semua anak usaha.",
+"Σ subsidiary headcount": "Σ karyawan anak usaha",
+"ESG risk rating": "Nilai risiko ESG",
+"ESG risk rating (lower is better)": "Nilai risiko ESG (makin rendah makin baik)",
+"Third-party ESG risk score used by bond investors.": "Skor risiko ESG dari pihak luar yang dipakai investor obligasi.",
+"Agency score": "Skor lembaga pemeringkat",
+"Rainfall": "Curah hujan",
+"Rainfall vs long-term normal, East Java": "Curah hujan dibanding normal, Jawa Timur",
+"El Niño dry season from mid-2026: less rain on the cane estates.": "Musim kering El Niño sejak pertengahan 2026: hujan di kebun tebu berkurang.",
+"Rain ÷ 30-year average × 100": "Hujan ÷ rata-rata 30 tahun × 100",
+"World sugar": "Gula dunia",
+"World raw sugar price": "Harga gula mentah dunia",
+"ICE No. 11 raw sugar price; sets the cost of spot sugar.": "Harga gula mentah ICE No. 11; menentukan biaya gula spot.",
+"Monthly average": "Rata-rata bulanan",
+"Rupiah per US dollar": "Rupiah per dolar AS",
+"Rupiah weakness from Q3 2026 raises dollar-priced resin, equipment and debt.": "Rupiah melemah sejak triwulan 3 2026, jadi resin, peralatan, dan utang dalam dolar lebih mahal.",
+"Monthly average JISDOR": "Rata-rata bulanan JISDOR",
+"Diesel price": "Harga solar",
+"Industrial diesel price": "Harga solar industri",
+"Non-subsidised diesel price; jumped in August 2026.": "Harga solar nonsubsidi; melonjak pada Agustus 2026.",
+"PET resin": "Resin PET",
+"Asian PET resin price": "Harga resin PET Asia",
+"Asian PET resin benchmark.": "Harga acuan resin PET di Asia.",
+"BI rate": "Bunga BI",
+"Bank Indonesia policy rate": "Suku bunga acuan Bank Indonesia",
+"Budget assumed rate cuts; the bank raised rates to defend the rupiah instead.": "Anggaran memperkirakan bunga turun; ternyata bank sentral menaikkan bunga untuk menjaga rupiah.",
+"Month-end rate": "Bunga akhir bulan",
+"Truck payload cap": "Batas muatan truk",
+"Allowed truck payload (Zero ODOL)": "Muatan truk yang diizinkan (Zero ODOL)",
+"Zero over-dimension over-load enforcement from July 2026 cut legal payload per truck.": "Penegakan aturan muatan dan dimensi berlebih sejak Juli 2026 memangkas muatan sah per truk.",
+"Allowed payload ÷ 2025 payload × 100": "Muatan yang diizinkan ÷ muatan 2025 × 100",
+"Listed Indonesian holding · 6 subsidiaries in food, sugar, packaging, cold-chain logistics, retail and finance · consolidated in Rp": "Holding Indonesia yang tercatat di bursa · 6 anak usaha di bidang pangan, gula, kemasan, logistik dingin, ritel, dan pembiayaan · konsolidasi dalam Rp",
+"Food and beverage manufacturer · 99.8% owned · 3 plants · 3 business units · 7 sales regions · buys sugar from Sagara Agro, packaging from Sagara Kemas, ships with Sagara Logistik": "Produsen makanan dan minuman · dimiliki 99,8% · 3 pabrik · 3 unit bisnis · 7 wilayah penjualan · membeli gula dari Sagara Agro, kemasan dari Sagara Kemas, dan mengirim lewat Sagara Logistik",
+"Food & beverage": "Makanan & minuman",
+"Sugar cane estates and mills in East Java and Lampung · 100% owned · 4 estates, 3 mills · main sugar supplier to Sagara Pangan": "Kebun dan pabrik gula di Jawa Timur dan Lampung · dimiliki 100% · 4 kebun, 3 pabrik · pemasok gula utama Sagara Pangan",
+"Sugar estates & mills": "Kebun & pabrik gula",
+"PET preforms, flexible film, corrugated boxes and closures · 85% owned · 3 plants · about 45% of sales go to Sagara Pangan": "Preform PET, film fleksibel, karton gelombang, dan tutup · dimiliki 85% · 3 pabrik · sekitar 45% penjualan ke Sagara Pangan",
+"Packaging": "Kemasan",
+"Cold-chain and dry logistics · 100% owned · 4 distribution centres, 640 trucks · serves every Sagara company plus external clients": "Logistik dingin dan kering · dimiliki 100% · 4 pusat distribusi, 640 truk · melayani semua perusahaan Sagara dan klien luar",
+"Cold-chain logistics": "Logistik rantai dingin",
+"Sagara Mart minimarket and supermarket chain · 70% owned · 1,180 stores in Java, Bali and Sumatra · biggest single customer of Sagara Pangan": "Jaringan minimarket dan supermarket Sagara Mart · dimiliki 70% · 1.180 toko di Jawa, Bali, dan Sumatra · pelanggan terbesar Sagara Pangan",
+"Retail": "Ritel",
+"Working-capital loans to warung and distributors, fleet leases and cane-farmer advances · 100% owned · OJK-licensed": "Pinjaman modal kerja untuk warung dan distributor, sewa guna armada, dan uang muka petani tebu · dimiliki 100% · berizin OJK",
+"Trade & farmer finance": "Pembiayaan dagang & petani",
+"Finance": "Keuangan",
+"Commercial": "Komersial",
+"Customers": "Pelanggan",
+"Operations": "Operasi",
+"Supply chain": "Rantai pasok",
+"People": "SDM",
+"Risk & compliance": "Risiko & kepatuhan",
+"Sustainability": "Keberlanjutan",
+"Group performance": "Kinerja grup",
+"Capital & returns": "Modal & imbal hasil",
+"Group ESG & safety": "ESG & keselamatan grup",
+"External drivers": "Faktor luar",
+"Estates": "Kebun",
+"Milling": "Penggilingan",
+"Sugar sales": "Penjualan gula",
+"People & safety": "SDM & keselamatan",
+"Risk & ESG": "Risiko & ESG",
+"Converting": "Konversi",
+"Materials & supply": "Bahan & pasokan",
+"Transport": "Angkutan",
+"Warehousing": "Pergudangan",
+"Merchandise & supply": "Barang & pasokan",
+"Shoppers": "Pembeli",
+"Loan portfolio": "Portofolio pinjaman",
+"Funding": "Pendanaan",
+"Borrowers & collections": "Peminjam & penagihan",
+"President Director": "Direktur Utama",
+"Finance Director": "Direktur Keuangan",
+"Treasury Manager": "Manajer Treasuri",
+"Commercial Director": "Direktur Komersial",
+"Head of E-commerce": "Kepala E-commerce",
+"Head of Customer Service": "Kepala Layanan Pelanggan",
+"Operations Director": "Direktur Operasi",
+"Plant Manager, Pasuruan": "Manajer Pabrik, Pasuruan",
+"Supply Chain Director": "Direktur Rantai Pasok",
+"HR Director": "Direktur SDM",
+"Head of Risk & Compliance": "Kepala Risiko & Kepatuhan",
+"Head of Quality & Food Safety": "Kepala Mutu & Keamanan Pangan",
+"Head of Sustainability": "Kepala Keberlanjutan",
+"Group CEO": "CEO Grup",
+"Group CFO": "CFO Grup",
+"Group Treasurer": "Kepala Treasuri Grup",
+"Group Head of ESG & Safety": "Kepala ESG & Keselamatan Grup",
+"Group Chief Risk Officer": "Direktur Risiko Grup",
+"Group Head of Strategy": "Kepala Strategi Grup",
+"President Director, Sagara Agro": "Direktur Utama, Sagara Agro",
+"Finance Director, Sagara Agro": "Direktur Keuangan, Sagara Agro",
+"Estates Director": "Direktur Kebun",
+"Milling Director": "Direktur Penggilingan",
+"Mill Manager, Sidoarum": "Manajer Pabrik Gula, Sidoarum",
+"Head of Sugar Sales": "Kepala Penjualan Gula",
+"HR & Safety Manager, Sagara Agro": "Manajer SDM & Keselamatan, Sagara Agro",
+"Head of ESG, Sagara Agro": "Kepala ESG, Sagara Agro",
+"President Director, Sagara Kemas": "Direktur Utama, Sagara Kemas",
+"Finance Director, Sagara Kemas": "Direktur Keuangan, Sagara Kemas",
+"Operations Director, Sagara Kemas": "Direktur Operasi, Sagara Kemas",
+"Plant Manager, Gresik": "Manajer Pabrik, Gresik",
+"Head of Procurement, Sagara Kemas": "Kepala Pengadaan, Sagara Kemas",
+"Commercial Director, Sagara Kemas": "Direktur Komersial, Sagara Kemas",
+"HR & HSE Manager, Sagara Kemas": "Manajer SDM & K3, Sagara Kemas",
+"President Director, Sagara Logistik": "Direktur Utama, Sagara Logistik",
+"Finance Director, Sagara Logistik": "Direktur Keuangan, Sagara Logistik",
+"Fleet Director": "Direktur Armada",
+"Network & DC Director": "Direktur Jaringan & Gudang",
+"Commercial Director, Sagara Logistik": "Direktur Komersial, Sagara Logistik",
+"HSE & People Manager, Sagara Logistik": "Manajer K3 & SDM, Sagara Logistik",
+"President Director, Sagara Mart": "Direktur Utama, Sagara Mart",
+"Finance Director, Sagara Mart": "Direktur Keuangan, Sagara Mart",
+"Store Operations Director": "Direktur Operasi Toko",
+"Merchandising Director": "Direktur Barang Dagangan",
+"Supply Chain Director, Sagara Mart": "Direktur Rantai Pasok, Sagara Mart",
+"Head of Shopper Experience": "Kepala Pengalaman Pembeli",
+"HR Director, Sagara Mart": "Direktur SDM, Sagara Mart",
+"President Director, Sagara Finance": "Direktur Utama, Sagara Finance",
+"Finance Director & Treasurer, Sagara Finance": "Direktur Keuangan & Treasuri, Sagara Finance",
+"Chief Risk Officer, Sagara Finance": "Direktur Risiko, Sagara Finance",
+"Head of Collections": "Kepala Penagihan",
+"Sales Director, Sagara Finance": "Direktur Penjualan, Sagara Finance",
+"HR & Compliance, Sagara Finance": "SDM & Kepatuhan, Sagara Finance",
+"Region": "Wilayah",
+"Sulawesi & East": "Sulawesi & Timur",
+"Plant": "Pabrik",
+"Channel": "Kanal",
+"General trade": "Toko tradisional",
+"Modern trade": "Ritel modern",
+"HoReCa & institutional": "HoReCa & institusi",
+"Business unit": "Unit bisnis",
+"Beverages": "Minuman",
+"Dairy": "Produk susu",
+"Snacks": "Camilan",
+"Function": "Fungsi",
+"Manufacturing": "Produksi",
+"Supply chain & logistics": "Rantai pasok & logistik",
+"Sales & marketing": "Penjualan & pemasaran",
+"Support functions": "Fungsi pendukung",
+"Material": "Bahan",
+"Sugar": "Gula",
+"Milk powder": "Susu bubuk",
+"Flavours & other": "Perisa & lainnya",
+"Estate": "Kebun",
+"Lumajang estate": "Kebun Lumajang",
+"Kediri estate": "Kebun Kediri",
+"Jember estate": "Kebun Jember",
+"Lampung Tengah estate": "Kebun Lampung Tengah",
+"Mill": "Pabrik gula",
+"Sidoarum mill": "Pabrik Sidoarum",
+"Kalibening mill": "Pabrik Kalibening",
+"Pagerwojo mill": "Pabrik Pagerwojo",
+"Customer": "Pelanggan",
+"Sagara Pangan (intercompany)": "Sagara Pangan (antar-PT)",
+"Sagara Mart (intercompany)": "Sagara Mart (antar-PT)",
+"Sagara Agro (intercompany)": "Sagara Agro (antar-PT)",
+"Industrial buyers": "Pembeli industri",
+"Domestic traders": "Pedagang dalam negeri",
+"Cikarang packaging plant": "Pabrik kemasan Cikarang",
+"Gresik packaging plant": "Pabrik kemasan Gresik",
+"Batam packaging plant": "Pabrik kemasan Batam",
+"Product": "Produk",
+"PET preforms": "Preform PET",
+"Flexible film": "Film fleksibel",
+"Corrugated boxes": "Karton gelombang",
+"Caps & closures": "Tutup botol",
+"PE film resin": "Resin film PE",
+"Kraft paper": "Kertas kraft",
+"Inks & adhesives": "Tinta & lem",
+"External FMCG": "FMCG luar grup",
+"Pharma & personal care": "Farmasi & perawatan diri",
+"DC": "Gudang",
+"Cikarang DC": "Gudang Cikarang",
+"Surabaya DC": "Gudang Surabaya",
+"Medan DC": "Gudang Medan",
+"Makassar DC": "Gudang Makassar",
+"Fleet": "Armada",
+"Reefer trucks": "Truk pendingin",
+"Dry trucks": "Truk kering",
+"Subcontracted 3PL": "Angkutan pihak ketiga",
+"Last-mile vans": "Van antar akhir",
+"External clients": "Klien luar",
+"Store region": "Wilayah toko",
+"Jabodetabek stores": "Toko Jabodetabek",
+"Jawa Barat stores": "Toko Jawa Barat",
+"Jawa Timur stores": "Toko Jawa Timur",
+"Bali & Nusa Tenggara stores": "Toko Bali & Nusa Tenggara",
+"Sumatra stores": "Toko Sumatra",
+"Category": "Kategori",
+"Packaged food & drinks": "Makanan & minuman kemasan",
+"Fresh": "Produk segar",
+"Household": "Rumah tangga",
+"Personal care": "Perawatan diri",
+"Staples (sugar, rice, oil)": "Bahan pokok (gula, beras, minyak)",
+"Wholesale club": "Toko grosir",
+"Warung working capital": "Modal kerja warung",
+"Distributor finance": "Pembiayaan distributor",
+"Fleet & equipment lease": "Sewa armada & alat",
+"Farmer cane advance": "Uang muka petani tebu",
+"Java": "Jawa",
+"Bank loans": "Pinjaman bank",
+"Bonds": "Obligasi",
+"Pasuruan Line 4 ramp-up": "Peningkatan produksi Lini 4 Pasuruan",
+"Sugar and USD hedging programme": "Program lindung nilai gula dan USD",
+"E-commerce direct-to-shop app": "Aplikasi pesan langsung untuk toko",
+"General trade route-to-market redesign": "Penataan ulang jalur toko tradisional",
+"S&OP and demand planning rollout": "Penerapan S&OP dan rencana permintaan",
+"Working capital sprint": "Percepatan modal kerja",
+"Solar rooftop, Cikarang and Medan": "Panel surya atap, Cikarang dan Medan",
+"Recycled PET bottle switch": "Beralih ke botol PET daur ulang",
+"Supervisor leadership and retention": "Kepemimpinan dan retensi supervisor",
+"Zero-harm safety programme": "Program keselamatan tanpa cedera",
+"Cyber security uplift": "Penguatan keamanan siber",
+"FSSC 22000 recertification, Medan": "Sertifikasi ulang FSSC 22000, Medan",
+"Group sugar security programme": "Program ketahanan pasokan gula grup",
+"Group FX and rate hedging policy": "Kebijakan lindung nilai kurs dan bunga grup",
+"Group decarbonisation roadmap": "Peta jalan penurunan emisi grup",
+"One Sagara safety standard": "Satu standar keselamatan Sagara",
+"Shared services and group procurement": "Layanan bersama dan pengadaan grup",
+"Sidoarum boiler and mill tandem overhaul": "Perbaikan besar ketel dan gilingan Sidoarum",
+"Drip irrigation and drought-tolerant cane": "Irigasi tetes dan tebu tahan kering",
+"Smallholder cane partnership": "Kemitraan petani tebu",
+"Bagasse cogeneration": "Pembangkit listrik ampas tebu",
+"Harvest season safety drive": "Gerakan keselamatan musim panen",
+"Resin index pass-through and USD hedge": "Penyesuaian harga resin dan lindung nilai USD",
+"Quick changeover (SMED), Gresik": "Ganti cetakan cepat (SMED), Gresik",
+"rPET recycling line, Gresik": "Lini daur ulang rPET, Gresik",
+"External FMCG growth plan": "Rencana tumbuh di FMCG luar grup",
+"Reefer fleet renewal and telematics": "Peremajaan truk pendingin dan telematika",
+"Zero-ODOL fleet re-plan": "Rencana ulang armada Zero ODOL",
+"Electric last-mile vans": "Van listrik antar akhir",
+"WMS upgrade, Surabaya DC": "Pembaruan WMS, Gudang Surabaya",
+"Computer-assisted store ordering": "Pemesanan toko berbantuan komputer",
+"Sagara Mart loyalty app": "Aplikasi loyalitas Sagara Mart",
+"Private label expansion": "Perluasan merek sendiri",
+"Store loss prevention": "Pencegahan barang hilang di toko",
+"Funding diversification and bond issue": "Ragam pendanaan dan penerbitan obligasi",
+"Digital collections": "Penagihan digital",
+"Warung and farmer credit scoring": "Penilaian kredit warung dan petani",
+"Cikarang plant": "Pabrik Cikarang",
+"Pasuruan plant": "Pabrik Pasuruan",
+"Medan plant": "Pabrik Medan",
+"Material & supplier": "Bahan & pemasok",
+"Cane estate": "Kebun tebu",
+"Sugar mill": "Pabrik gula",
+"Sugar customer": "Pelanggan gula",
+"Packaging plant": "Pabrik kemasan",
+"Product line": "Lini produk",
+"Packaging customer": "Pelanggan kemasan",
+"Distribution centre": "Pusat distribusi",
+"Logistics customer": "Pelanggan logistik",
+"Store cluster": "Kelompok toko",
+"Store category": "Kategori toko",
+"Store format": "Format toko",
+"Loan product": "Produk pinjaman",
+"Lending region": "Wilayah pinjaman",
+"Funding source": "Sumber dana",
+"Production line": "Lini produksi",
+"On track": "Aman",
+"Watch": "Waspada",
+"Off track": "Meleset",
+"No data": "Tidak ada data",
+"May": "Mei",
+"Aug": "Agu",
+"Oct": "Okt",
+"Dec": "Des",
+"View as": "Lihat sebagai",
+"Period": "Periode",
+"Compare with": "Bandingkan dengan",
+"Search and focus": "Cari dan jadikan fokus",
+"Search…": "Cari…",
+"Compact spacing": "Jarak rapat",
+"Spacing: Compact. Switch to Comfort": "Jarak: Rapat. Ganti ke Lega",
+"Spacing: Comfort. Switch to Compact": "Jarak: Lega. Ganti ke Rapat",
+"Root-cause map": "Peta akar masalah",
+"Focus trail": "Jejak penelusuran",
+"Focus with its causes on the left and effects on the right": "Fokus dengan penyebab di kiri dan dampak di kanan",
+"Zoom in": "Perbesar",
+"Zoom out": "Perkecil",
+"Back to the first view": "Kembali ke tampilan awal",
+"Thick line, ringed dot": "Garis tebal, titik bercincin",
+"= biggest cause, click it next": "= penyebab terbesar, klik berikutnya",
+"Each ring outwards = one step further": "Tiap cincin ke luar = satu langkah lagi",
+"Esc = back": "Esc = kembali",
+"Panel view": "Tampilan panel",
+"Metric": "Metrik",
+"Strategy": "Strategi",
+"Summary": "Ringkasan",
+"No access": "Tidak ada akses",
+"Company radial map": "Peta radial perusahaan",
+"budget": "anggaran",
+"last year": "tahun lalu",
+"{0} pts": "{0} poin",
+"A cause you cannot see": "Penyebab yang tidak bisa kamu lihat",
+"Hidden cause": "Penyebab tersembunyi",
+"Locked": "Terkunci",
+"{0}% done": "{0}% selesai",
+"Holding · {0} subsidiaries": "Holding · {0} anak usaha",
+"{0} subsidiary": "Anak usaha · {0}",
+"Domain · {0}": "Bidang · {0}",
+"External driver · hits {0} companies": "Faktor luar · berdampak ke {0} perusahaan",
+"External driver · hits {0} company": "Faktor luar · berdampak ke {0} perusahaan",
+"{0} · {1} metric": "{0} · metrik {1}",
+"Initiative · {0}": "Inisiatif · {0}",
+"Large share": "Porsi besar",
+"Medium share": "Porsi sedang",
+"Small share": "Porsi kecil",
+"a large share": "porsi besar",
+"a medium share": "porsi sedang",
+"a small share": "porsi kecil",
+"Large": "Besar",
+"Medium": "Sedang",
+"Small": "Kecil",
+"{0}, via {1}": "{0}, lewat {1}",
+"{0} · via {1}": "{0} · lewat {1}",
+"{0} on track": "{0} aman",
+"Subsidiaries · share of the EBITDA gap": "Anak usaha · porsi selisih EBITDA",
+"Made up of": "Terdiri dari",
+"{0}% of gap": "{0}% selisih",
+"biggest": "terbesar",
+" vs {0}": " dari {0}",
+"Caused by": "Disebabkan oleh",
+"Caused by: nothing upstream": "Disebabkan oleh: tidak ada",
+"Affects": "Berdampak ke",
+"Affects: nothing downstream": "Berdampak ke: tidak ada",
+"+{0} more causes in the panel": "+{0} penyebab lagi di panel",
+"+{0} more in the panel": "+{0} lagi di panel",
+"Root cause": "Akar masalah",
+"metrics on track": "metrik aman",
+"No {0} data": "Tidak ada data {0}",
+"Back one step": "Kembali satu langkah",
+"Back": "Kembali",
+"Show {0} hidden steps": "Tampilkan {0} langkah yang tersembunyi",
+"on track": "aman",
+"None in the model.": "Tidak ada di model ini.",
+"due {0}": "tenggat {0}",
+"No initiative covers this yet.": "Belum ada inisiatif untuk ini.",
+"No upstream cause in the model.": "Tidak ada penyebab lain di model ini.",
+"Suggested next": "Saran berikutnya",
+"vs": "dibanding",
+"the month before": "bulan sebelumnya",
+"+{0}% better than {1}": "{0}% lebih baik dari {1}",
+"−{0}% worse than {1}": "{0}% lebih buruk dari {1}",
+"{0} metrics off track": "{0} metrik meleset",
+"Green = better than {0}, red = worse, as % of {0}": "Hijau = lebih baik dari {0}, merah = lebih buruk, dalam % dari {0}",
+"Metrics off track against {0}, each month": "Metrik yang meleset dari {0}, tiap bulan",
+"By {0}": "Menurut {0}",
+"Line {0}": "Lini {0}",
+"{0} by production line": "{0} menurut lini produksi",
+"{0}, all {1} lines": "{0}, semua lini {1}",
+"{0} by {1}": "{0} menurut {1}",
+"Right column: gap to {0}.": "Kolom kanan: selisih dari {0}.",
+"which": "yang",
+"explains {0} of the gap in {1}": "menjelaskan {0} dari selisih {1}",
+"is linked to {0}": "terhubung dengan {0}",
+"An external driver outside the group's control; it hits {0} companies. The answer is hedging and mitigation, not a fix.": "Faktor luar di luar kendali grup; berdampak ke {0} perusahaan. Jawabannya lindung nilai dan mitigasi, bukan perbaikan.",
+"Nothing upstream of it is off track, so the problem starts here.": "Tidak ada penyebab sebelumnya yang meleset, jadi masalahnya berawal di sini.",
+"A person is the end of the trail: talk to them.": "Penelusuran berakhir di orang ini: ajak bicara langsung.",
+"A {0} is a physical source, so the trail ends here.": "Ini sumber fisik ({0}), jadi penelusuran berakhir di sini.",
+"Root cause found": "Akar masalah ditemukan",
+"Narrow it down: {0} explains {1} of this {2}'s gap.": "Persempit lagi: {0} menjelaskan {1} dari selisih di {2} ini.",
+"Owner": "Pemilik",
+"Linked initiatives": "Inisiatif terkait",
+"higher is better": "makin tinggi makin baik",
+"lower is better": "makin rendah makin baik",
+"{0} at {1}": "{0} di {1}",
+"Headline value is {0} here; it feeds {1} items on the right.": "Angka utamanya {0} di sini; berdampak ke {1} hal di sebelah kanan.",
+"Led by {0}.": "Dipimpin {0}.",
+"Headline is <em>consolidated EBITDA</em>; the ring shows each subsidiary's share of its gap to {0}.": "Angka utamanya <em>EBITDA konsolidasi</em>; cincin menunjukkan porsi tiap anak usaha dalam selisihnya dari {0}.",
+"Shocks from mid-2026 (drought, rupiah, diesel, truck payload rules, rate rise) cross company lines, so a symptom in one company can start in another.": "Guncangan sejak pertengahan 2026 (kekeringan, rupiah, solar, aturan muatan truk, kenaikan bunga) menjalar antarperusahaan, jadi gejala di satu perusahaan bisa berawal di perusahaan lain.",
+"Part of {0}; sells to {1}.": "Bagian dari {0}; menjual ke {1}.",
+"Part of {0}.": "Bagian dari {0}.",
+"Pick the domain with the biggest share of the gap to start tracing.": "Pilih bidang dengan porsi selisih terbesar untuk mulai menelusuri.",
+"Lead {0}. Its six metrics are on the left, ranked by their share of the domain's gap.": "Dipimpin {0}. Enam metriknya ada di kiri, diurutkan menurut porsinya dalam selisih bidang ini.",
+"done": "selesai",
+"Source: {0}": "Sumber: {0}",
+"{0}, to {1}": "{0}, sampai {1}",
+"Last 24 months": "24 bulan terakhir",
+"Monthly gap to {0}": "Selisih bulanan dari {0}",
+"Metrics off track": "Metrik yang meleset",
+"Caused by · share of the gap": "Disebabkan oleh · porsi selisih",
+"Shared external drivers · hit several companies at once": "Faktor luar bersama · berdampak ke beberapa perusahaan sekaligus",
+"Initiatives": "Inisiatif",
+"Viewing as {0}, {1}. Locked items show a name and status only. This is a display demo, not real security.": "Dilihat sebagai {0}, {1}. Data terkunci hanya menampilkan nama dan status. Ini demo tampilan, bukan pengamanan sungguhan.",
+"Sample data: a fictional holding and six subsidiaries, invented and internally consistent. {0} metrics, {1} sites and segments, {2} people, {3} initiatives. Months {4} to {5}.": "Data contoh: holding fiktif dengan enam anak usaha, dikarang tapi angkanya saling cocok. {0} metrik, {1} lokasi dan segmen, {2} orang, {3} inisiatif. Bulan {4} sampai {5}.",
+"The plan is a simple estimate: gaps close in straight proportion along the chain.": "Rencana ini perkiraan sederhana: selisih tertutup sebanding di sepanjang rantai.",
+"Metrics on track": "Metrik yang aman",
+"{0} months": "{0} bulan",
+"{0} off": "{0} meleset",
+"Part of this chain is outside your access, so there are no exact shares to plan with. Pick another item, or ask for access from a locked one.": "Sebagian rantai ini di luar aksesmu, jadi tidak ada porsi pasti untuk membuat rencana. Pilih yang lain, atau minta akses dari data yang terkunci.",
+"Nothing upstream of this is off track, so there is no chain to plan here.": "Tidak ada penyebabnya yang meleset, jadi tidak ada rantai yang perlu direncanakan di sini.",
+"Open the group plan": "Buka rencana grup",
+"Budget": "Anggaran",
+"Last year": "Tahun lalu",
+"Plan result": "Hasil rencana",
+"Reset plan": "Ulang dari awal",
+"Drag a card to close part of its gap. Drag a connector to change how much of that fix reaches the next step.": "Geser kartu untuk menutup sebagian selisihnya. Geser penghubung untuk mengubah seberapa banyak perbaikan itu sampai ke langkah berikutnya.",
+"Earlier steps have no exact shares for your role.": "Langkah sebelumnya tidak punya porsi pasti untuk peranmu.",
+"{0} has deeper causes; the trail ends at {1}, open it to plan from there.": "{0} masih punya penyebab lebih dalam; penelusuran berakhir di {1}, buka untuk merencanakan dari sana.",
+"Shown for the weakest metric linked to {0}.": "Ditampilkan untuk metrik terlemah yang terkait dengan {0}.",
+"Outside the group, offset it": "Di luar grup, redam dampaknya",
+"Details of {0}": "Detail {0}",
+"Details": "Detail",
+"Monthly average over each period, against {0}": "Rata-rata bulanan tiap periode, dibanding {0}",
+"Now": "Sekarang",
+"All": "Semua",
+"Share of the gap closed at {0}": "Porsi selisih yang ditutup di {0}",
+"Passes on": "Diteruskan",
+"Share of {0}'s gap explained by {1}": "Porsi selisih {0} yang dijelaskan {1}",
+"{0}% closed, {1}": "{0}% tertutup, {1}",
+"Plan {0} · {1}% of gap closed, {2}% by the step before": "Rencana {0} · {1}% selisih tertutup, {2}% dari langkah sebelumnya",
+"Plan {0} · {1}% of gap closed by the step before": "Rencana {0} · {1}% selisih tertutup dari langkah sebelumnya",
+"Plan {0} · {1}% of gap closed": "Rencana {0} · {1}% selisih tertutup",
+"Already at or better than {0}": "Sudah sama atau lebih baik dari {0}",
+"Closes {0}% of the gap to {1}": "Menutup {0}% selisih dari {1}",
+"all on track": "semua aman",
+"{0} is {1}% done and {2}, due {3}. {4} owns it.": "{0} sudah {1}% selesai dan {2}, tenggat {3}. Pemiliknya {4}.",
+"It targets {0} metric; {1} is not on track in {2}.": "Menyasar {0} metrik; {1} belum aman pada {2}.",
+"It targets {0} metric; {1} are not on track in {2}.": "Menyasar {0} metrik; {1} belum aman pada {2}.",
+"It targets {0} metrics; {1} is not on track in {2}.": "Menyasar {0} metrik; {1} belum aman pada {2}.",
+"It targets {0} metrics; {1} are not on track in {2}.": "Menyasar {0} metrik; {1} belum aman pada {2}.",
+"{0}, {1}, owns {2} metric and {3} initiative.": "{0}, {1}, memegang {2} metrik dan {3} inisiatif.",
+"{0}, {1}, owns {2} metrics and {3} initiative.": "{0}, {1}, memegang {2} metrik dan {3} inisiatif.",
+"{0}, {1}, owns {2} metric and {3} initiatives.": "{0}, {1}, memegang {2} metrik dan {3} inisiatif.",
+"{0}, {1}, owns {2} metrics and {3} initiatives.": "{0}, {1}, memegang {2} metrik dan {3} inisiatif.",
+"{0} of those metrics is not on track in {1}.": "{0} metrik di antaranya belum aman pada {1}.",
+"{0} of those metrics are not on track in {1}.": "{0} metrik di antaranya belum aman pada {1}.",
+"{0} has {1} of {2} metrics on track in {3}.": "{0} punya {1} dari {2} metrik yang aman pada {3}.",
+"That is {0} more than three months earlier.": "Bertambah {0} dibanding tiga bulan sebelumnya.",
+"That is {0} fewer than three months earlier.": "Berkurang {0} dibanding tiga bulan sebelumnya.",
+"That is the same as three months earlier.": "Sama dengan tiga bulan sebelumnya.",
+"{0} is {1} in {2}, {3} against {4} of {5}.": "{0} tercatat {1} pada {2}, {3} dari {4} {5}.",
+"{0} is {1} in {2}, with no comparison yet.": "{0} tercatat {1} pada {2}, belum ada pembandingnya.",
+"It was worse than {0} in {1} of the last {2} months, and is flat on three months ago ({3}).": "Lebih buruk dari {0} di {1} dari {2} bulan terakhir, dan hampir sama dengan tiga bulan lalu ({3}).",
+"It was worse than {0} in {1} of the last {2} months, and is better than three months ago ({3}).": "Lebih buruk dari {0} di {1} dari {2} bulan terakhir, dan lebih baik dari tiga bulan lalu ({3}).",
+"It was worse than {0} in {1} of the last {2} months, and is worse than three months ago ({3}).": "Lebih buruk dari {0} di {1} dari {2} bulan terakhir, dan lebih buruk dari tiga bulan lalu ({3}).",
+"The biggest cause is {0}, with {1} of the gap.": "Penyebab terbesarnya {0}, dengan {1} dari selisih.",
+"Some causes are outside your access, so the trail is not followed further here.": "Sebagian penyebab di luar aksesmu, jadi penelusuran berhenti di sini.",
+"Followed down, the trail ends at {0}.": "Kalau ditelusuri, ujungnya di {0}.",
+"Nothing upstream explains it, so this is where the problem starts.": "Tidak ada penyebab lain yang menjelaskannya, jadi masalahnya berawal di sini.",
+"The current plan moves {0} from {1} to {2}, closing {3}% of the gap.": "Rencana sekarang mengubah {0} dari {1} menjadi {2}, menutup {3}% selisih.",
+"Change the plan": "Ubah rencana",
+"Biggest causes": "Penyebab terbesar",
+"Chart period": "Periode grafik",
+"Monthly": "Bulanan",
+"Quarterly": "Triwulan",
+"Linked items": "Hal terkait",
+"Fixes under way": "Perbaikan yang berjalan",
+"Fixes under way at the root cause": "Perbaikan yang berjalan di akar masalah",
+"{0} to date": "{0} sejauh ini",
+"monthly average": "rata-rata bulanan",
+"line = {0} {1}": "garis = {0} {1}",
+"You cannot see this": "Kamu tidak bisa melihat ini",
+"It is confidential, so its name and numbers stay hidden for your role.": "Data ini rahasia, jadi nama dan angkanya disembunyikan untuk peranmu.",
+"This person works outside your company, so their page is closed to your role.": "Orang ini bekerja di luar perusahaanmu, jadi halamannya tertutup untuk peranmu.",
+"This is restricted data in your company. Your role sees its name and status, not its numbers.": "Ini data terbatas di perusahaanmu. Peranmu melihat nama dan statusnya, bukan angkanya.",
+"This belongs to {0}. Your role sees its name and status, not its numbers.": "Ini milik {0}. Peranmu melihat nama dan statusnya, bukan angkanya.",
+"Request access": "Minta akses",
+"Close": "Tutup",
+"Demo only: no request was sent. In production this goes to the approver.": "Hanya demo: permintaan tidak dikirim. Di aplikasi sungguhan, ini diteruskan ke pemberi persetujuan.",
+"Switch to dark": "Ganti ke mode gelap",
+"Switch to light": "Ganti ke mode terang",
+"On plan": "Sesuai rencana",
+"At risk": "Berisiko",
+"Late": "Terlambat",
+"Holding team": "Tim holding",
+"Company director": "Direktur perusahaan",
+"Finance head": "Kepala keuangan",
+"Company staff": "Staf perusahaan",
+"m cases": "juta karton",
+"k outlets": "ribu outlet",
+"pts": "poin",
+"per m cases": "per juta karton",
+"days": "hari",
+"/case": "/karton",
+"hours": "jam",
+"index": "indeks",
+"people": "orang",
+"per m hrs": "per juta jam",
+"hrs/FTE": "jam/orang",
+"k m³": "ribu m³",
+"t/ha": "ton/ha",
+"k t": "ribu ton",
+"min": "menit",
+"k trips": "ribu perjalanan",
+"per m km": "per juta km",
+"per k tx": "per 1.000 transaksi",
+"months": "bulan",
+"per k loans": "per 1.000 pinjaman",
+"accounts": "akun",
+"Treasury cash report": "Laporan kas treasuri",
+"Treasury": "Treasuri",
+"OneStream consolidation": "Konsolidasi OneStream",
+"NielsenIQ retail panel": "Panel ritel NielsenIQ",
+"DMS (distributor system)": "DMS (sistem distributor)",
+"TPM (trade promotion system)": "TPM (sistem promosi dagang)",
+"Quarterly partner survey": "Survei mitra tiap triwulan",
+"MES line data": "Data lini MES",
+"Energy meters (EMS)": "Meteran energi (EMS)",
+"SAP Ariba + market feeds": "SAP Ariba + data pasar",
+"Pulse survey": "Survei singkat",
+"EHS system": "Sistem K3",
+"Derived": "Dihitung dari metrik lain",
+"Risk register": "Daftar risiko",
+"Audit tracker": "Pemantau audit",
+"SOC ticketing": "Tiket SOC",
+"Sustainability platform": "Platform keberlanjutan",
+"Utility meters": "Meteran utilitas",
+"Packaging spec database": "Basis data spesifikasi kemasan",
+"Waste contractor reports": "Laporan kontraktor limbah",
+"Time & attendance": "Data kehadiran",
+"Energy meters": "Meteran energi",
+"Group risk register": "Daftar risiko grup",
+"GRC system": "Sistem GRC",
+"Estate management system": "Sistem pengelolaan kebun",
+"Mill laboratory (LIMS)": "Laboratorium pabrik (LIMS)",
+"Weighbridge": "Jembatan timbang",
+"Mill DCS": "DCS pabrik",
+"Mill DCS + SAP PM": "DCS pabrik + SAP PM",
+"Boiler logs": "Catatan ketel",
+"SAP SD (intercompany)": "SAP SD (antarperusahaan)",
+"SAP Ariba + ICIS feed": "SAP Ariba + data ICIS",
+"Spec database": "Basis data spesifikasi",
+"Fleet telematics": "Telematika armada",
+"Fuel cards": "Kartu bahan bakar",
+"Telematics + EHS": "Telematika + K3",
+"Reefer sensors": "Sensor truk pendingin",
+"Quarterly survey": "Survei triwulan",
+"Store master": "Data induk toko",
+"Stock counts": "Penghitungan stok",
+"Payroll": "Data gaji",
+"Shelf audit app": "Aplikasi audit rak",
+"Loyalty platform": "Platform loyalitas",
+"Receipt survey": "Survei lewat struk",
+"E-commerce platform": "Platform e-commerce",
+"Promo engine": "Sistem promo",
+"Contact centre": "Pusat layanan",
+"Core lending system": "Sistem inti pinjaman",
+"Collections system": "Sistem penagihan",
+"Loan origination": "Sistem pengajuan pinjaman",
+"Group EHS": "K3 grup",
+"Treasury + ESG": "Treasuri + ESG",
+"Rating agency": "Lembaga pemeringkat",
+"BMKG weather data": "Data cuaca BMKG",
+"ICE futures": "Bursa berjangka ICE",
+"Pertamina price list": "Daftar harga Pertamina",
+"Ministry of Transport rules": "Aturan Kementerian Perhubungan",
+"{0} {1}": "{1} {0}",
+"Dec 2027": "Des 2027",
+"Dec 2026": "Des 2026",
+"Dec 2028": "Des 2028",
+"Cikarang Line 1": "Lini 1 Cikarang",
+"Line 1": "Lini 1",
+"Cikarang Line 2": "Lini 2 Cikarang",
+"Line 2": "Lini 2",
+"Cikarang Line 3": "Lini 3 Cikarang",
+"Line 3": "Lini 3",
+"Pasuruan Line 1": "Lini 1 Pasuruan",
+"Pasuruan Line 2": "Lini 2 Pasuruan",
+"Pasuruan Line 3": "Lini 3 Pasuruan",
+"Pasuruan Line 4": "Lini 4 Pasuruan",
+"Line 4": "Lini 4",
+"Medan Line 1": "Lini 1 Medan",
+"Medan Line 2": "Lini 2 Medan"
+};
+const SAMA=new Set(["US$/t", "EBITDA", "Volume", "DSO", "OEE", "Capex", "NPL", "NIM", "ROIC", "USD/IDR", "Jabodetabek", "Jawa Barat", "Jawa Tengah & DIY", "Jawa Timur", "Sumatra", "Kalimantan", "Cikarang", "Pasuruan", "Medan", "E-commerce", "Format", "Minimarket", "Supermarket", "Online", "Zoom", "model {0}%", "kWh/t", "kt CO₂e", "m³/t", "kg/t", "ppm", "MWh", "/kg", "US¢/lb", "Salesforce Service Cloud", "Salesforce", "SAP Ariba", "SuccessFactors", "SuccessFactors LMS", "SAP Retail", "SAP FI (holding)", "Bank Indonesia", "Mar 2027", "Jun 2027", "Sep 2027", "Feb 2027", "Apr 2027", "Jan 2027", "Jun 2028", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Sep", "Nov", "SAP S/4HANA FI", "SAP S/4HANA CO-PA", "SAP S/4HANA SD", "TMS + SAP SD", "SAP S/4HANA FI-AR", "MES", "SAP S/4HANA CO-PC", "MES + SAP PM", "SAP S/4HANA MM", "SAP IBP", "TMS + SAP FI", "QMS", "SAP S/4HANA AA", "SAP S/4HANA CO", "GIS", "SAP PM", "SAP SD", "SAP MM", "SAP CO-PA", "TMS", "WMS", "SAP CO", "SAP FI", "POS", "SAP AA", "ICIS"]);
+const BELUM=window.BELUM=new Set(),say=(s,...v)=>{let t=s;if(BHS==='id'){if(Object.hasOwn(ID,s))t=ID[s];else if(/[a-z]{2}/i.test(s)&&!SAMA.has(s))BELUM.add(s)}return t.replace(/\{(\d)\}/g,(_,i)=>v[i])};
+</script>
 <script>
 {
 const S=[.95,1.02,1.16,1.04,.94,.95,.97,.99,.98,1,1.01,1.06];
@@ -704,15 +1879,16 @@ let vw='m';try{if(localStorage.getItem('urai-view')==='b')vw='b'}catch(e){} // m
 let tfull=false,P=N-1,cmp='bud',F='g',trail=['g'],prevF=null,POS={},busy=false,CC={};
 const val=(m,t)=>SER[m.id].a[t];
 const cv=(m,t)=>cmp==='bud'?SER[m.id].b[t]:(t>=12?SER[m.id].a[t-12]:null);
-const cname=()=>cmp==='bud'?'budget':'last year';
+const cname=()=>say(cmp==='bud'?'budget':'last year'),pts=v=>say('{0} pts',v),sh=c=>say('{0}%',nf(c,0));
 const gap=(m,t)=>{const c=cv(m,t);return c==null?null:m.dir*(val(m,t)-c)/(Math.abs(c)||1)};
 const stat=(m,t=P)=>{const g=gap(m,t);return g==null||isNaN(g)?'nd':g>=-.015?'on':g>=-.05?'w':'off'};
 const isOff=m=>/^(w|off)$/.test(stat(m));
 const SN={on:'On track',w:'Watch',off:'Off track',nd:'No data'},SC={on:'ok',w:'warn',off:'bad',nd:'nd'},SV={nd:'var(--muted)',on:'var(--up)',w:'var(--warn)',off:'var(--danger)','':'var(--muted)'};
-const nf=(v,d)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=(v,d)=>v.toLocaleString(BHS==='id'?'id-ID':'en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 function fmt(m,v){
  if(v==null||isNaN(v))return '—';
  const d=m.dec,u=m.unit;
+ if(BHS==='id')return u.startsWith('Rp')?'Rp'+nf(v,d)+({'Rp bn':' miliar','Rp m':' juta','Rp k':' ribu'}[u]||(u[2]==='/'?say(u.slice(2)):'')):u==='%'||u==='x'?nf(v,d)+u:u==='count'?nf(v,0):nf(v,d)+' '+say(u);
  if(u==='Rp bn')return 'Rp '+nf(v,d)+' bn';
  if(u==='Rp m')return 'Rp '+nf(v,d)+' m';
  if(u==='Rp/case')return 'Rp '+nf(v,d);
@@ -761,7 +1937,7 @@ function lineCon(m,p,j){const c=lnC(m,p,j,P),C=segC(m,p,P);if(c==null||C==null)r
 const NC={};
 function node(k){
  if(k in NC)return NC[k];
- if(k==='x-hidden')return NC[k]={k,t:'x',name:'A cause you cannot see',short:'Hidden cause'};
+ if(k==='x-hidden')return NC[k]={k,t:'x',name:say('A cause you cannot see'),short:say('Hidden cause')};
  let n=null;
  if(k==='co')return NC[k]=node('c-fnb');
  if(k==='g')n={k,t:'g',name:GRP.name,short:GRP.short,m:MI.g_ebitda,owner:'p-arief'};
@@ -783,7 +1959,7 @@ function sr(n){
  if(n.t==='m'){const m=n.m;return{m,dir:m.dir,a:t=>val(m,t),c:t=>cv(m,t),f:v=>fmt(m,v),ax:v=>axf(m,v)}}
  if(n.t==='e'){const m=n.m;return{m,dir:m.dir,a:t=>ea(n,m,t),c:t=>ec(n,m,t),f:v=>fmt(m,v),ax:v=>axf(m,v)}}
  if(n.t==='g'){const m=n.m;return{m,dir:m.dir,a:t=>val(m,t),c:t=>cv(m,t),f:v=>fmt(m,v),ax:v=>axf(m,v)}}
- if(cnt(n)){const ms=n.t==='c'?M.filter(m=>m.co===n.c.id):M.filter(m=>m.dom===n.d.id);return{dir:1,a:t=>onCount(ms,t),c:null,f:v=>nf(v,0)+' / '+ms.length,ax:v=>nf(v,0),ms,lab:'On track'}}
+ if(cnt(n)){const ms=n.t==='c'?M.filter(m=>m.co===n.c.id):M.filter(m=>m.dom===n.d.id);return{dir:1,a:t=>onCount(ms,t),c:null,f:v=>nf(v,0)+' / '+ms.length,ax:v=>nf(v,0),ms}}
  return null;
 }
 function statN(n){
@@ -797,15 +1973,15 @@ function dparts(n,t=P){
  if(acc(n.k)<2)return null;
  const s=sr(n);if(!s||!s.c)return null;const a=s.a(t),c=s.c(t);if(c==null)return null;
  const d=a-c,g=s.dir*d,cl=Math.abs(d)<1e-9?'':g>0?'ok':'bad',sg=d>=0?'+':'−';
- return{txt:s.m.unit==='%'?sg+nf(Math.abs(d),1)+' pts':sg+nf(Math.abs(d)/(Math.abs(c)||1)*100,1)+'%',cl};
+ return{txt:s.m.unit==='%'?sg+pts(nf(Math.abs(d),1)):sg+nf(Math.abs(d)/(Math.abs(c)||1)*100,1)+'%',cl};
 }
 const cnt=n=>n.t==='c'||n.t==='d';
 const dl=n=>{const p=dparts(n);return p?`<span class="${p.cl}">${p.txt}</span>`:'<span class="empty">—</span>'};
-const valTxt=n=>{if(acc(n.k)<2)return 'Locked';const s=sr(n);return s?s.f(s.a(P)):n.t==='i'?n.i.pg+'% done':''};
+const valTxt=n=>{if(acc(n.k)<2)return say('Locked');const s=sr(n);return s?s.f(s.a(P)):n.t==='i'?say('{0}% done',n.i.pg):''};
 const coOf=n=>n.t==='g'?'grp':n.t==='c'?n.c.id:n.t==='d'?n.d.co:n.t==='m'||n.t==='e'?n.m.co:n.t==='p'?PPL[n.k.slice(2)][2]||'fnb':n.t==='i'?n.i.co:'grp';
 const CN=id=>id==='grp'?GRP:COS.find(c=>c.id===id);
 const hits=id=>new Set(OUT[id].map(e=>MI[e.e].co).concat((XE[id]||[]).map(k=>ENT[k].m.co))).size;
-const kindOf=n=>{if(n.t==='x')return 'No access';const c=CN(coOf(n)).short;return n.t==='g'?'Holding · '+COS.length+' subsidiaries':n.t==='c'?n.c.sector+' subsidiary':n.t==='d'?'Domain · '+c:n.t==='m'?(n.m.dom==='ext'?'External driver · hits '+hits(n.m.id)+(hits(n.m.id)>1?' companies':' company'):c+' · '+dn(n.m.dom).n+' metric'):n.t==='e'?n.kind+' · '+c:n.t==='p'?n.role:'Initiative · '+c};
+const kindOf=n=>{if(n.t==='x')return say('No access');const c=CN(coOf(n)).short,h=n.t==='m'&&hits(n.m.id);return n.t==='g'?say('Holding · {0} subsidiaries',COS.length):n.t==='c'?say('{0} subsidiary',n.c.sector):n.t==='d'?say('Domain · {0}',c):n.t==='m'?(n.m.dom==='ext'?say(h>1?'External driver · hits {0} companies':'External driver · hits {0} company',h):say('{0} · {1} metric',c,dn(n.m.dom).n)):n.t==='e'?n.kind+' · '+c:n.t==='p'?n.role:say('Initiative · {0}',c)};
 
 // ===== view as: demo of the access rules (display only, all sample data stays in the page) =====
 // acc: 2 = full, 1 = name, status and share band only, 0 = not shown at all
@@ -834,8 +2010,8 @@ function vis(k){
  return L.sort((a,b)=>b.pct-a.pct).map(c=>{const b=c.pct>=50?0:c.pct>=20?1:2;return{k:c.k,raw:c.raw>0?1:0,pct:[60,30,10][b],band:['Large','Medium','Small'][b]}});
 }
 const vef=k=>effects(k).filter(x=>acc(x)>0);
-const share=c=>c.band?c.band+' share':nf(c.pct,0)+'%';
-const shareOf=c=>c.band?`a ${c.band.toLowerCase()} share`:nf(c.pct,0)+'%';
+const share=c=>c.band?say(c.band+' share'):sh(c.pct);
+const shareOf=c=>c.band?say(`a ${c.band.toLowerCase()} share`):sh(c.pct);
 
 // causes ranked by contribution to the focus gap (normalised to 100%)
 function causes(k){
@@ -917,7 +2093,7 @@ function drawRadial(fresh){
   // a whole-circle side is split into two halves, each spaced on the vertical axis
   side=(ks,c0,sp)=>sp>200?(h=>side(ks.slice(0,h),c0,SPAN).concat(side(ks.slice(h),c0?0:180,SPAN)))(Math.ceil(ks.length/2)):place(ks,0,1,2*YM,Math.max(120,hI),hI).map(y=>{const a=Math.asin(Math.max(-1,Math.min(1,y/R1)))*180/Math.PI;return c0?180-a:a}),minO=Math.max(40,30/sc)/R2*180/Math.PI;
  // a side with nothing on the other half may use the whole circle
- const spL=ef.length?SPAN:320,spR=cs.length?SPAN:320,capOf=sp=>sp>200?Math.max(4,Math.min(11,Math.floor(sp*Math.PI/180*R1/Math.max(58,44/sc))+1)):Math.max(3,Math.floor(2*R1*Math.sin(sp*Math.PI/360)/Math.max(58,44/sc))+1);
+ const spL=ef.length?SPAN:320,spR=cs.length?SPAN:320,capOf=sp=>sp>200?Math.max(4,Math.min(11,2*capOf(SPAN),Math.floor(sp*Math.PI/180*R1/Math.max(58,44/sc))+1)):Math.max(3,Math.floor(2*R1*Math.sin(sp*Math.PI/360)/Math.max(58,44/sc))+1);
  POS={};OP={};let lk='',nd='',ex='',bi=0;
  // gentle S-curve: controls on the chord at 1/3 and 2/3, nudged sideways in opposite directions (never straight)
  const curve=(a,b,cls,sw,col,at='')=>{const dx=b[0]-a[0],dy=b[1]-a[1],k=(bi++%2?1:-1)*.09,p=[a[0]+dx/3-dy*k,a[1]+dy/3+dx*k],q=[a[0]+dx*2/3+dy*k,a[1]+dy*2/3-dx*k];
@@ -935,7 +2111,7 @@ function drawRadial(fresh){
  const outer=(k,deg,isTop,R2=400,d=2)=>{
   const t=node(k),[x,y]=pt(R2,deg);POS[k]=[x,y];
   const L=Math.cos(rad(deg))<-1e-6,tx=(L?-1:1)*(R2+16),anc=L?'end':'start',ls=wrap(t.short,w2),f=fs*.82,lh=f*1.05,lw=Math.max(...ls.map(s=>s.length*.5*f)),hh=Math.max(44,ls.length*lh+8),via=node(OP[k]).short;
-  nd+=`<g class="rn o${isTop?' top':''}" data-go="${k}" data-d="${d}" tabindex="${d>2?-1:0}" role="button" aria-label="${t.name}, via ${via}"><title>${t.name} · via ${via}</title>
+  nd+=`<g class="rn o${isTop?' top':''}" data-go="${k}" data-d="${d}" tabindex="${d>2?-1:0}" role="button" aria-label="${say('{0}, via {1}',t.name,via)}"><title>${say('{0} · via {1}',t.name,via)}</title>
 <g transform="rotate(${f1(L?deg+180:deg)})"><rect class="hit" x="${f1(L?-R2-24-lw:R2-18)}" y="${f1(-hh/2)}" width="${f1(lw+42)}" height="${f1(hh)}"/>
 <text class="nm2" text-anchor="${anc}">${ls.map((s,i)=>`<tspan x="${f1(tx)}" y="${f1((i-(ls.length-1)/2)*lh+f*.34)}">${s}</tspan>`).join('')}</text></g>${isTop?ring(x,y,15):''}<circle class="n2" cx="${f1(x)}" cy="${f1(y)}" r="7" style="stroke:${GV[statN(t)]};stroke-width:2.5"/></g>`;
   return[x,y];
@@ -948,7 +2124,7 @@ function drawRadial(fresh){
   L.forEach((o,i)=>{const p=outer(o,A[i],o===top2);
    inn.filter(k=>next(k).includes(o)).forEach(k=>{const a=o===top2&&k===top,ef=c0===0;curve(ef?POS[k]:p,ef?p:POS[k],a?' top':' o',a?3:1,a?GV[statN(node(o))]:'var(--link)',` data-k="${o}" data-p="${k}"${ef?' data-e':''}`)})});
  };
- const xco=k=>{const c=coOf(node(k));return c!==coOf(n)&&c!=='grp'?' · '+(ph?CN(c).short.replace('Sagara ',''):CN(c).short):''};
+ const xco=k=>{const c=coOf(node(k));return c!==coOf(n)&&c!=='grp'?' · '+(ph||BHS==='id'?CN(c).short.replace('Sagara ',''):CN(c).short):''};
  const pull=d=>{const a=Math.cos(rad(d))<0?180:0;return a+(((d-a)%360+540)%360-180)*.4};
  // causes run towards the centre, effects away from it
  const toCore=(k,e,cls,sw,col)=>{const c=pt(CR+4,e),ef=cls===' ef';curve(ef?c:POS[k],ef?POS[k]:c,cls,sw,col,` data-k="${k}" data-p=""${ef?' data-e':''}`)};
@@ -960,25 +2136,25 @@ function drawRadial(fresh){
   const hf=Math.ceil(ds.length/2),PA={};if(ph)[ds.slice(0,hf),ds.slice(hf).reverse()].forEach((g,h)=>g.forEach((c,i)=>{const y=g.length<2?0:-YM+2*YM*i/(g.length-1),a=Math.asin(y/R1)*180/Math.PI;PA[c.k]=h?180-a:a}));
   const DA=k=>ph?PA[k]:-90+ix(k)*stp+(hs(F+k)-.5)*16;
   ds.forEach(c=>{const t=node(c.k),deg=DA(c.k),isT=c.k===top;let sub;
-   if(t.t==='d'){const ms=M.filter(m=>m.dom===t.d.id);sub=acc(c.k)<2?`Locked · ${share(c)}`:`${onCount(ms,P)}/${ms.length}${ph?'':' on track'} · ${share(c)}`}
+   if(t.t==='d'){const ms=M.filter(m=>m.dom===t.d.id);sub=acc(c.k)<2?`${say('Locked')} · ${share(c)}`:`${ph?onCount(ms,P)+'/'+ms.length:say('{0} on track',onCount(ms,P)+'/'+ms.length)} · ${share(c)}`}
    else{const p=dparts(node('m-'+t.c.eb));sub=`${ph?'':'EBITDA '}${p?p.txt:'—'} · ${nf(c.pct,0)}%`}
    inner(c.k,deg,sub,'',isT);toCore(c.k,deg,isT?' top':'',isT?3.5:f1(1.2+c.pct*.012),GV[statN(node(c.k))])});
   if(!ph)ds.forEach(c=>{const deg=DA(c.k);nxtC(c.k).slice(0,2).forEach((o,j)=>{OP[o]=c.k;const p=outer(o,deg+(j?1:-1)*(5+hs(F+o)*10),o===top2),a=o===top2;
    curve(p,POS[c.k],a?' top':' o',a?3:1,a?GV[statN(node(o))]:'var(--link)',` data-k="${o}" data-p="${c.k}"`)})});
-  ex+=`<text class="hlab" x="${10-V}" y="${28-V}">${n.t==='g'?'Subsidiaries · share of the EBITDA gap':'Made up of'}</text>`;
+  ex+=`<text class="hlab" x="${10-V}" y="${28-V}">${say(n.t==='g'?'Subsidiaries · share of the EBITDA gap':'Made up of')}</text>`;
  }else{
   const cL=capOf(spL),cR=capOf(spR),L=cs.slice(0,cL),R=ef.slice(0,cR),excl=new Set([F,...L.map(c=>c.k),...R]);
   const AL=side(L.map(c=>c.k),180,spL),AR=side(R,0,spR);
   L.forEach((it,i,a)=>{const deg=AL[i],isT=it.k===top;
-   inner(it.k,deg,`${acc(it.k)<2&&it.k!==HID?'Locked · ':''}${it.band?share(it):nf(it.pct,0)+(ph&&xco(it.k)?'%':'% of gap')}${isT&&!ph?' · biggest':''}${xco(it.k)}`,'',isT);
+   inner(it.k,deg,`${acc(it.k)<2&&it.k!==HID?say('Locked')+' · ':''}${it.band?share(it):ph&&xco(it.k)?sh(it.pct):say('{0}% of gap',nf(it.pct,0))}${isT&&!ph?' · '+say('biggest'):''}${xco(it.k)}`,'',isT);
    toCore(it.k,pull(deg),isT?' top':'',isT?3.5:f1(1.2+it.pct*.012),GV[statN(node(it.k))])});
   R.forEach((k,i,a)=>{const deg=AR[i],p=dparts(node(k));
-   inner(k,deg,(p?p.txt+(xco(k)||(ph?'':' vs '+cname())):valTxt(node(k))+xco(k)),p?p.cl:'',false);toCore(k,pull(deg),' ef',1.2,'var(--link)')});
+   inner(k,deg,(p?p.txt+(xco(k)||(ph||BHS==='id'?'':' vs '+cname())):valTxt(node(k))+xco(k)),p?p.cl:'',false);toCore(k,pull(deg),' ef',1.2,'var(--link)')});
   hop(L.map(c=>c.k),nxtC,180,excl,spL);
   hop(R,nxtE,0,excl,spR);
-  ex+=`<text class="hlab" x="${10-V}" y="${28-V}">Caused by${cs.length?'':': nothing upstream'}</text><text class="hlab" x="${V-10}" y="${28-V}" text-anchor="end">Affects${ef.length?'':': nothing downstream'}</text>`;
-  if(cs.length>cL)ex+=`<text class="more" x="${10-V}" y="${V-12}">+${cs.length-cL} more causes in the panel</text>`;
-  if(ef.length>cR)ex+=`<text class="more" x="${V-10}" y="${V-12}" text-anchor="end">+${ef.length-cR} more in the panel</text>`;
+  ex+=`<text class="hlab" x="${10-V}" y="${28-V}">${say(cs.length?'Caused by':'Caused by: nothing upstream')}</text><text class="hlab" x="${V-10}" y="${28-V}" text-anchor="end">${say(ef.length?'Affects':'Affects: nothing downstream')}</text>`;
+  if(cs.length>cL)ex+=`<text class="more" x="${10-V}" y="${V-12}">${say('+{0} more causes in the panel',cs.length-cL)}</text>`;
+  if(ef.length>cR)ex+=`<text class="more" x="${V-10}" y="${V-12}" text-anchor="end">${say('+{0} more in the panel',ef.length-cR)}</text>`;
  }
  // deeper layers: every further cause (or effect) once, on its own ring, near the step it belongs to
  const lk0=lk,nd0=nd,DL=[];{const eff=new Set(n.t==='c'||n.t==='g'?[]:ef),isE=k=>eff.has(k)||eff.has(OP[k]),ang=k=>Math.atan2(POS[k][1],POS[k][0])*180/Math.PI;
@@ -1031,8 +2207,8 @@ function aim(){aimQ=0;const{x,y,k}=cam,sc=unit(),s0=k<1?Math.min(1/k,2)**.85:k**
  clearTimeout(nameQ);const now=performance.now();if(now-nameT>140)names();else nameQ=setTimeout(names,150);
  const z=!rest||Math.hypot(x,y)>2;$('zr').disabled=!z;$('zi').disabled=k>=KMAX*.999;$('zo').disabled=k<=kMin()*1.001;document.querySelector('.wrap').classList.toggle('zoomed',z)}
 function names(){nameT=performance.now();const{k}=cam,sc=unit(),s=sWas,rest=k>.97&&k<1.03,pts=[];
- for(const n of NB){const h=n.h*s,keep=rest&&n.d<3;let ok=keep||h*2*k*sc>6.5,P=[];
-  if(ok){P=n.D.map(p=>[n.x+p[0]*s,n.y+p[1]*s]);ok=keep||!P.some(p=>Math.hypot(p[0],p[1])<CR+h*.6||pts.some(q=>{const m=(h+q[2])*.92,a=p[0]-q[0],b=p[1]-q[1];return a*a+b*b<m*m}))}
+ for(const n of NB){const h=n.h*s,two=rest&&n.d===2&&!n.top,keep=rest&&n.d<3&&!two;let ok=keep||two||h*2*k*sc>6.5,P=[];
+  if(ok){P=n.D.map(p=>[n.x+p[0]*s,n.y+p[1]*s]);ok=keep||!P.some(p=>Math.hypot(p[0],p[1])<CR+h*.6||pts.some(q=>{const m=(h+q[2])*(two?.62:.92),a=p[0]-q[0],b=p[1]-q[1];return a*a+b*b<m*m}))}
   if(ok===(n.ok??!ok)){}else{n.ok=ok;n.g.classList.toggle('q',!ok)}if(ok)P.forEach(p=>pts.push([p[0],p[1],h]))}}
 const later=()=>{if(!aimQ)aimQ=requestAnimationFrame(aim)};
 function hold(){cam.k=clp(cam.k,kMin(),KMAX);const m=FAR*cam.k;cam.x=clp(cam.x,-m,m);cam.y=clp(cam.y,-m,m)}
@@ -1052,19 +2228,23 @@ $('zi').onclick=()=>step(1.6);$('zo').onclick=()=>step(1/1.6);$('zr').onclick=()
 function drawCenter(){
  const n=node(F),c=$('ctr'),s=sr(n),p=dparts(n),st=statN(n);
  const tri=p&&p.cl?`<em class="tri g-${st}">${p.cl==='bad'?'▼':'▲'}</em>`:'';
- let h=isRoot(n)?'<i>Root cause</i>':'';
+ let h=isRoot(n)?`<i>${say('Root cause')}</i>`:'';
  h+=`<b>${n.name}</b>`;
- if(cnt(n))h+=`<strong class="g-${st}">${s.f(s.a(P))}</strong><span>metrics on track</span>`;
- else if(s)h+=`<strong class="g-${st}${s.f(s.a(P)).length>7?' lg':''}">${tri}${s.f(s.a(P))}</strong><span>${n.t==='e'||n.t==='g'?n.m.s+' · ':''}${p?`<em class="${p.cl}">${p.cl==='bad'?'▼ ':p.cl==='ok'?'▲ ':''}${p.txt}</em> vs ${cname()}`:st==='nd'?'No '+cname()+' data':''}</span>`;
- else h+=`<span>${n.t==='p'?n.role:n.i.pg+'% done'}</span>`;
- c.innerHTML=h;c.style.opacity='';roll(c.querySelector('strong'));
+ if(cnt(n))h+=`<strong class="g-${st}">${s.f(s.a(P))}</strong><span>${say('metrics on track')}</span>`;
+ else if(s)h+=`<strong class="g-${st}${s.f(s.a(P)).length>7?' lg':''}">${tri}${s.f(s.a(P))}</strong><span>${n.t==='e'||n.t==='g'?n.m.s+' · ':''}${p?`<em class="${p.cl}">${p.cl==='bad'?'▼ ':p.cl==='ok'?'▲ ':''}${p.txt}</em>${BHS==='id'&&n.t==='e'?'':say(' vs {0}',cname())}`:st==='nd'?say('No {0} data',cname()):''}</span>`;
+ else h+=`<span>${n.t==='p'?n.role:say('{0}% done',n.i.pg)}</span>`;
+ c.innerHTML=h;c.style.opacity='';const g=c.querySelector('strong');if(g&&g.scrollWidth>c.clientWidth*.94)g.style.zoom=Math.max(.6,c.clientWidth*.94/g.scrollWidth);
+ // long names and lines get a little smaller until they stay inside the circle
+ const q=c.getBoundingClientRect(),R=CR/580*$('rad').clientWidth/2-3,rg=document.createRange(),poke=e=>{rg.selectNodeContents(e);return[...rg.getClientRects()].some(l=>Math.hypot(l.width/2,Math.abs((l.top+l.bottom)/2-(q.top+q.bottom)/2))>R*(q.width/c.offsetWidth||1))};
+ for(const z of[.95,.9,.85,.8])for(const e of c.children)if(e!==g&&poke(e))e.style.zoom=z;
+ roll(g);
 }
 function drawTrail(){
  const tr=trail;
- $('trail').innerHTML=(tr.length>1?`<button class="back" data-go="${tr[tr.length-2]}" aria-label="Back one step">← Back</button>`:'')+
+ $('trail').innerHTML=(tr.length>1?`<button class="back" data-go="${tr[tr.length-2]}" aria-label="${say('Back one step')}">← ${say('Back')}</button>`:'')+
   tr.map((k,i)=>i<tr.length-1?`<button data-go="${k}">${node(k).short}</button><span aria-hidden="true">›</span>`:`<span class="cur" aria-current="step">${node(k).short}</span>`)
    // long trails: keep the start and the last four steps, the middle opens on click
-   .filter((_,i)=>tfull||tr.length<=7||i<2||i>=tr.length-4).map((h,i,a)=>!tfull&&tr.length>7&&i===2?`<button class="more-t" aria-label="Show ${tr.length-6} hidden steps" title="${tr.slice(2,-4).map(k=>node(k).short).join(' › ')}">…</button><span aria-hidden="true">›</span>`+h:h).join('');
+   .filter((_,i)=>tfull||tr.length<=7||i<2||i>=tr.length-4).map((h,i,a)=>!tfull&&tr.length>7&&i===2?`<button class="more-t" aria-label="${say('Show {0} hidden steps',tr.length-6)}" title="${tr.slice(2,-4).map(k=>node(k).short).join(' › ')}">…</button><span aria-hidden="true">›</span>`+h:h).join('');
  $('trail').scrollLeft=1e5;
 }
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1084,10 +2264,10 @@ function pulse(k,p){
  setTimeout(()=>g.remove(),ch.length*430+500);
 }
 // digits roll from the last value to the new one, then the plain text comes back
-let rolled='';
+let rolled='',still=false;
 function roll(el){
  const t=el&&[...el.childNodes].reverse().find(n=>n.nodeType===3&&/\d/.test(n.data));if(!t){rolled='';return}
- const now=t.data,old=(rolled.match(/\d/g)||[]).reverse();if(now===rolled)return;rolled=now;if(RM())return;
+ const now=t.data,old=(rolled.match(/\d/g)||[]).reverse();if(now===rolled)return;rolled=now;if(still||RM())return;
  const box=document.createElement('span');box.setAttribute('aria-hidden','true');let i=(now.match(/\d/g)||[]).length,last=0;
  for(const ch of now){if(!/\d/.test(ch)){box.append(ch);continue}
   i--;const a=+(old[i]||0),b=+ch,up=(b-a+10)%10,n=up<=5?up:up-10,w=document.createElement('span'),s=document.createElement('span');w.className='dg';
@@ -1137,20 +2317,20 @@ function spark(s){
  const lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1;
  return `<svg width="84" height="26" viewBox="0 0 84 26" aria-hidden="true"><polyline class="sp" points="${v.map((x,i)=>f1(i*84/(v.length-1))+','+f1(23-(x-lo)/r*20)).join(' ')}"/></svg>`;
 }
-const rows=(ks,z)=>(ks=ks.filter(k=>acc(k)>0)).length?`<div class="rows">${ks.map(k=>{const n=node(k),st=statN(n);return `<button class="row" data-go="${k}"><span class="n">${n.name}<small>${kindOf(n)}</small></span>${spark(acc(k)<2?null:sr(n))}<span class="v">${valTxt(n)}</span><span class="c">${acc(k)<2?'':cnt(n)?'on track':dl(n)}</span><i class="dot d-${st}" title="${SN[st]||''}"></i></button>`}).join('')}</div>`:'<p class="empty">None in the model.</p>';
-const inits=list=>(list=list.filter(i=>acc('i-'+i.id)>0)).length?list.map(i=>acc('i-'+i.id)<2?`<button class="init" data-go="i-${i.id}"><span>${i.n}</span><span class="st">Locked</span></button>`:`<button class="init" data-go="i-${i.id}"><span>${i.n}</span><span class="st ${i.st==='On plan'?'ok':i.st==='Late'?'bad':'warn'}">${i.st}</span><small>${P_(i.owner).n} · due ${i.due}</small><span class="prog" title="${i.pg}% done"><b style="width:${i.pg}%"></b></span></button>`).join(''):'<p class="empty">No initiative covers this yet.</p>';
+const rows=(ks,z)=>(ks=ks.filter(k=>acc(k)>0)).length?`<div class="rows">${ks.map(k=>{const n=node(k),st=statN(n);return `<button class="row" data-go="${k}"><span class="n">${n.name}<small>${kindOf(n)}</small></span>${spark(acc(k)<2?null:sr(n))}<span class="v">${valTxt(n)}</span><span class="c">${acc(k)<2?'':cnt(n)?say('on track'):dl(n)}</span><i class="dot d-${st}" title="${SN[st]||''}"></i></button>`}).join('')}</div>`:`<p class="empty">${say('None in the model.')}</p>`;
+const inits=list=>(list=list.filter(i=>acc('i-'+i.id)>0)).length?list.map(i=>acc('i-'+i.id)<2?`<button class="init" data-go="i-${i.id}"><span>${i.n}</span><span class="st">${say('Locked')}</span></button>`:`<button class="init" data-go="i-${i.id}"><span>${i.n}</span><span class="st ${i.st==='On plan'?'ok':i.st==='Late'?'bad':'warn'}">${say(i.st)}</span><small>${P_(i.owner).n} · ${say('due {0}',i.due)}</small><span class="prog" title="${say('{0}% done',i.pg)}"><b style="width:${i.pg}%"></b></span></button>`).join(''):`<p class="empty">${say('No initiative covers this yet.')}</p>`;
 // big = the ranked view beside the map: rank, value, gap and status in words, bar in the status colour
 function causeRows(k,big){
- const cs=vis(k);if(!cs.length)return '<p class="empty">No upstream cause in the model.</p>';
- if(big)return `<div class="bars">${cs.map((c,i)=>{const n=node(c.k),st=n.t==='x'?'':statN(n),top=i===0&&c.raw>0,lk=acc(c.k)<2;return `<button class="bar rk${top?' top':''}" data-go="${c.k}"><span class="no">${i+1}</span><span class="n">${n.name}<small>${top?'Suggested next · ':''}${kindOf(n)}</small></span><span class="v">${share(c)}</span><i><b style="width:${f1(c.pct)}%;background:${SV[st]}"></b></i><span class="c">${n.t==='x'?'':`<b>${valTxt(n)}${!lk&&cnt(n)?' on track':''}</b>`}${!lk&&dparts(n)?`<span>${dl(n)} vs ${cname()}</span>`:''}${st?`<span class="${SC[st]}">${SN[st]}</span>`:''}</span></button>`}).join('')}</div>`;
- return `<div class="bars">${cs.map((c,i)=>{const n=node(c.k);return `<button class="bar cb${i===0&&c.raw>0?' top':''}" data-go="${c.k}"><span class="n">${n.name}<small>${i===0&&c.raw>0?'Suggested next · ':''}${kindOf(n)}</small></span><i><b style="width:${f1(c.pct)}%"></b></i><span class="v">${c.band||nf(c.pct,0)+'%'}</span><span class="c">${n.t==='x'?'':acc(c.k)<2||cnt(n)?valTxt(n):dl(n)}</span></button>`}).join('')}</div>`;
+ const cs=vis(k);if(!cs.length)return `<p class="empty">${say('No upstream cause in the model.')}</p>`;
+ if(big)return `<div class="bars">${cs.map((c,i)=>{const n=node(c.k),st=n.t==='x'?'':statN(n),top=i===0&&c.raw>0,lk=acc(c.k)<2;return `<button class="bar rk${top?' top':''}" data-go="${c.k}"><span class="no">${i+1}</span><span class="n">${n.name}<small>${top?say('Suggested next')+' · ':''}${kindOf(n)}</small></span><span class="v">${share(c)}</span><i><b style="width:${f1(c.pct)}%;background:${SV[st]}"></b></i><span class="c">${n.t==='x'?'':`<b>${valTxt(n)}${!lk&&cnt(n)?' '+say('on track'):''}</b>`}${!lk&&dparts(n)?`<span>${dl(n)}${say(' vs {0}',cname())}</span>`:''}${st?`<span class="${SC[st]}">${SN[st]}</span>`:''}</span></button>`}).join('')}</div>`;
+ return `<div class="bars">${cs.map((c,i)=>{const n=node(c.k);return `<button class="bar cb${i===0&&c.raw>0?' top':''}" data-go="${c.k}"><span class="n">${n.name}<small>${i===0&&c.raw>0?say('Suggested next')+' · ':''}${kindOf(n)}</small></span><i><b style="width:${f1(c.pct)}%"></b></i><span class="v">${c.band?say(c.band):sh(c.pct)}</span><span class="c">${n.t==='x'?'':acc(c.k)<2||cnt(n)?valTxt(n):dl(n)}</span></button>`}).join('')}</div>`;
 }
 function drawBars(){
  const on=vw==='b',v=$('bv');v.hidden=!on;v.parentNode.classList.toggle('bars-on',on);
  document.querySelectorAll('[data-vw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===vw));
  if(!on){v.innerHTML='';return}
  const n=node(F),s=sr(n),st=statN(n),p=dparts(n),cs=vis(F),had=v.contains(document.activeElement);
- v.innerHTML=`<h2>${cs.length?'Causes of '+n.name+', largest first':n.name}</h2><div class="meta">${s?`<b>${valTxt(n)}${cnt(n)?' on track':''}</b>`:''}${p?`<span>${dl(n)} vs ${cname()}</span>`:''}${st?`<span class="pill ${SC[st]}">${SN[st]}</span>`:''}${isRoot(n)?'<span class="pill">Root cause</span>':''}</div>${cs.length?`<p class="read">${cs[0].raw>0?`Share of the gap${cnt(n)?'':' to '+cname()}, ${ml(P)}. Choose a cause to make it the focus.`:'None of these adds to the gap.'}</p>`:''}${causeRows(F,1)}`;
+ v.innerHTML=`<h2>${cs.length?say('Causes of {0}, largest first',n.name):n.name}</h2><div class="meta">${s?`<b>${valTxt(n)}${cnt(n)?' '+say('on track'):''}</b>`:''}${p?`<span>${dl(n)}${say(' vs {0}',cname())}</span>`:''}${st?`<span class="pill ${SC[st]}">${SN[st]}</span>`:''}${isRoot(n)?`<span class="pill">${say('Root cause')}</span>`:''}</div>${cs.length?`<p class="read">${cs[0].raw>0?(cnt(n)?say('Share of the gap, {0}. Choose a cause to make it the focus.',ml(P)):say('Share of the gap to {0}, {1}. Choose a cause to make it the focus.',cname(),ml(P))):say('None of these adds to the gap.')}</p>`:''}${causeRows(F,1)}`;
  if(F!==prevF)v.scrollTop=0;if(had)v.focus({preventScroll:true});
 }
 /* ---------- ribbon: one metric over time, point or drag to read each value. Same file in every Time Blocking app ----------
@@ -1178,7 +2358,7 @@ const rbTxt = (o, v) => v == null ? '–' : o.fmt(v);
 const rbNum = (a, b) => { const same = b && a.length === b.t.length; return [...a].map((c, i) => `<b class="${b && !(same && b.t[i] === c) ? b.up ? 'rb-u' : 'rb-d' : ''}">${rbEsc(c)}</b>`).join(''); };
 const rbChip = (o, i) => {
   const a = o.data[i].v, b = o.ref ? o.ref.v[i] : o.data[i - 1]?.v; if (a == null || b == null) return '';
-  const df = a - b, pc = b && !o.diff ? df / Math.abs(b) * 100 : null, same = pc == null ? o.fmt(a) === o.fmt(b) : Math.abs(pc) < .05, who = o.ref ? `${o.fmt(b)} ${o.ref.n}` : `${o.fmt(b)} ${o.prev || 'before'}`;
+  const df = a - b, pc = b && !o.diff ? df / Math.abs(b) * 100 : null, same = pc == null ? o.fmt(a) === o.fmt(b) : Math.abs(pc) < .05, who = say('{0} {1}', o.fmt(b), o.ref ? o.ref.n : o.prev || 'before');
   return `<b class="${same || o.good == null ? '' : (df > 0) === !!o.good ? 'rb-up' : 'rb-dn'}">${same ? '=' : `${df > 0 ? '▲' : '▼'} ${pc == null || Math.abs(pc) >= 1000 ? (typeof o.diff === 'function' ? o.diff : o.fmt)(Math.abs(df)) : Math.abs(pc).toLocaleString(o.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'}`}</b><span>${rbEsc(o.vs || 'vs')} ${rbEsc(who)}</span>`;
 };
 const rbSay = (o, i) => `${o.data[i].l}, ${rbTxt(o, o.data[i].v)} ${o.unit || ''}${o.ref ? `, ${o.ref.n} ${rbTxt(o, o.ref.v[i])}` : ''}`;
@@ -1234,7 +2414,7 @@ let jobs=[];
 function trend(s,title){
  const ts=[];for(let t=Math.max(0,P-23);t<=P;t++)ts.push(t);
  const C=ts.map(t=>s.c?s.c(t):null),has=C.some(v=>v!=null);
- return `<h2>${title}</h2>`+ribbon({id:'ct',label:title,data:ts.map(t=>({l:ml(t),v:s.a(t)})),ref:has?{n:cname(),v:C}:null,good:s.c?(s.dir>0?1:0):1,min:'auto',height:190,fmt:s.f,short:s.ax,diff:s.m&&s.m.unit==='%'?v=>nf(v,1)+' pts':0,prev:'the month before'});
+ return `<h2>${title}</h2>`+ribbon({id:'ct',loc:BHS,vs:say('vs'),label:title,data:ts.map(t=>({l:ml(t),v:s.a(t)})),ref:has?{n:cname(),v:C}:null,good:s.c?(s.dir>0?1:0):1,min:'auto',height:190,fmt:s.f,short:s.ax,diff:s.m&&s.m.unit==='%'?v=>pts(nf(v,1)):0,prev:say('the month before')});
 }
 function vari(id,s){
  const el=$(id);if(!el)return;
@@ -1249,69 +2429,69 @@ function vari(id,s){
   g+=`<text class="ax" x="${f1(cx+bw/2)}" y="${H-5}" text-anchor="middle">${MON[t%12][0]}</text>`;
   if(v[i]==null)return;
   const h=Math.max(1,Math.abs(v[i])/mx*hh);
-  g+=`<rect rx="2" class="vb ${v[i]>=0?'ok':'bad'}" x="${f1(cx+bw*.18)}" width="${f1(bw*.64)}" y="${f1(v[i]>=0?z-h:z)}" height="${f1(h)}"><title>${ml(t)}: ${s.c?`${v[i]>=0?'+':'−'}${nf(Math.abs(v[i]),1)}% ${v[i]>=0?'better':'worse'} than ${cname()}`:`${-v[i]} metrics off track`}</title></rect>`;
+  g+=`<rect rx="2" class="vb ${v[i]>=0?'ok':'bad'}" x="${f1(cx+bw*.18)}" width="${f1(bw*.64)}" y="${f1(v[i]>=0?z-h:z)}" height="${f1(h)}"><title>${ml(t)}: ${s.c?say(v[i]>=0?'+{0}% better than {1}':'−{0}% worse than {1}',nf(Math.abs(v[i]),1),cname()):say('{0} metrics off track',-v[i])}</title></rect>`;
  });
  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);el.innerHTML=g;
- $(id+'o').textContent=s.c?`Green = better than ${cname()}, red = worse, as % of ${cname()}`:`Metrics off track against ${cname()}, each month`;
+ $(id+'o').textContent=s.c?say('Green = better than {0}, red = worse, as % of {0}',cname()):say('Metrics off track against {0}, each month',cname());
 }
 function brk(n){
  let m,items,title;
- if(n.t==='m'&&SEG[n.m.dim]){m=n.m;items=SEG[m.dim][1].map((nm,i)=>({k:ekey(m.dim,i),nm,a:segA(m,i,P),c:segC(m,i,P)}));title=`By ${SEG[m.dim][0].toLowerCase()}`}
- else if(n.t==='e'&&n.dim==='plant'){m=n.m;items=Array.from({length:LN[n.ix]},(_,j)=>({k:lkey(n.ix,j),nm:'Line '+(j+1),a:lnA(m,n.ix,j,P),c:lnC(m,n.ix,j,P)}));title=`${m.n} by production line`}
- else if(n.t==='e'&&n.dim==='line'){m=n.m;items=Array.from({length:LN[n.p]},(_,j)=>({k:lkey(n.p,j),nm:'Line '+(j+1),a:lnA(m,n.p,j,P),c:lnC(m,n.p,j,P)}));title=`${m.n}, all ${SEG.plant[1][n.p]} lines`}
- else if(n.t==='e'){m=n.m;items=SEG[n.dim][1].map((nm,i)=>({k:ekey(n.dim,i),nm,a:segA(m,i,P),c:segC(m,i,P)}));title=`${m.n} by ${SEG[n.dim][0].toLowerCase()}`}
+ if(n.t==='m'&&SEG[n.m.dim]){m=n.m;items=SEG[m.dim][1].map((nm,i)=>({k:ekey(m.dim,i),nm,a:segA(m,i,P),c:segC(m,i,P)}));title=say('By {0}',SEG[m.dim][0].toLowerCase())}
+ else if(n.t==='e'&&n.dim==='plant'){m=n.m;items=Array.from({length:LN[n.ix]},(_,j)=>({k:lkey(n.ix,j),nm:say('Line {0}',j+1),a:lnA(m,n.ix,j,P),c:lnC(m,n.ix,j,P)}));title=say('{0} by production line',m.n)}
+ else if(n.t==='e'&&n.dim==='line'){m=n.m;items=Array.from({length:LN[n.p]},(_,j)=>({k:lkey(n.p,j),nm:say('Line {0}',j+1),a:lnA(m,n.p,j,P),c:lnC(m,n.p,j,P)}));title=say('{0}, all {1} lines',m.n,SEG.plant[1][n.p])}
+ else if(n.t==='e'){m=n.m;items=SEG[n.dim][1].map((nm,i)=>({k:ekey(n.dim,i),nm,a:segA(m,i,P),c:segC(m,i,P)}));title=say('{0} by {1}',m.n,SEG[n.dim][0].toLowerCase())}
  else return '';
  const mx=Math.max(...items.map(o=>o.a));
  return `<h2>${title}, ${ml(P)}</h2><div class="bars">${items.sort((a,b)=>b.a-a.a).map(o=>{
   let c='<span class="c empty">—</span>';
-  if(o.c!=null){const d=o.a-o.c,g=m.dir*d;c=`<span class="c ${Math.abs(d/(o.c||1))<.005?'':g>0?'ok':'bad'}">${m.unit==='%'?(d>=0?'+':'−')+nf(Math.abs(d),1)+' pts':(d>=0?'+':'−')+nf(Math.abs(d)/(Math.abs(o.c)||1)*100,1)+'%'}</span>`}
+  if(o.c!=null){const d=o.a-o.c,g=m.dir*d;c=`<span class="c ${Math.abs(d/(o.c||1))<.005?'':g>0?'ok':'bad'}">${m.unit==='%'?(d>=0?'+':'−')+pts(nf(Math.abs(d),1)):(d>=0?'+':'−')+nf(Math.abs(d)/(Math.abs(o.c)||1)*100,1)+'%'}</span>`}
   return `<button class="bar${o.k===n.k?' cur':''}" data-go="${o.k}"><span class="n">${o.nm}</span><i><b style="width:${f1(o.a/mx*100)}%"></b></i><span class="v">${fmt(m,o.a)}</span>${c}</button>`;
- }).join('')}</div><p class="read">Right column: gap to ${cname()}.</p>`;
+ }).join('')}</div><p class="read">${say('Right column: gap to {0}.',cname())}</p>`;
 }
 const vt=n=>{
  if(acc(n.k)<2)return '';
  const s=sr(n),p=dparts(n);
- if(cnt(n))return ` (${s.f(s.a(P))} on track)`;
- if(n.t==='e'||n.t==='g')return ` (${n.m.s} ${s.f(s.a(P))}${p?', '+p.txt+' vs '+cname():''})`;
- return p?` (${p.txt} vs ${cname()})`:'';
+ if(cnt(n))return ` (${say('{0} on track',s.f(s.a(P)))})`;
+ if(n.t==='e'||n.t==='g')return ` (${n.m.s} ${s.f(s.a(P))}${p?', '+p.txt+say(' vs {0}',cname()):''})`;
+ return p?` (${p.txt}${say(' vs {0}',cname())})`:'';
 };
 function story(){
  const tr=trail,f=node(F);let out=`<b>${f.name}</b>${vt(f)}`;
  for(let i=tr.length-1;i>0;i--){
   const pa=tr[i-1],c=vis(pa).find(x=>x.k===tr[i]),pn=node(pa);
-  out+=(i===tr.length-1?' ':', which ')+(c?`explains ${c.band?shareOf(c):nf(c.pct,0)+'%'} of the gap in `:'is linked to ')+btn(pa,pn.name)+vt(pn);
+  out+=(i===tr.length-1?' ':`, ${say('which')} `)+(c?say('explains {0} of the gap in {1}',shareOf(c),btn(pa,pn.name)):say('is linked to {0}',btn(pa,pn.name)))+vt(pn);
  }
  return out+'.';
 }
 function rootBox(n){
  const o=n.owner&&PPL[n.owner.slice(2)],cs=vis(n.k).filter(c=>c.raw>0);
- const why=n.t==='m'&&n.m.dom==='ext'?`An external driver outside the group's control; it hits ${hits(n.m.id)} companies. The answer is hedging and mitigation, not a fix.`:n.t==='m'?'Nothing upstream of it is off track, so the problem starts here.':n.t==='p'?'A person is the end of the trail: talk to them.':`A ${n.kind.toLowerCase()} is a physical source, so the trail ends here.`;
- return `<section class="rc" aria-label="Root cause found"><p class="rk">Root cause found</p><h3>${n.name}</h3><p class="story">${story()}</p>
- ${cs.length&&n.t==='e'?`<p class="def">Narrow it down: ${btn(cs[0].k,node(cs[0].k).name)} explains ${shareOf(cs[0])} of this ${n.kind.toLowerCase()}'s gap.</p>`:`<p class="def">${why}</p>`}
- <div class="meta" style="margin-top:10px"><span>Owner ${o?btn(n.owner,o[0])+' · '+o[1]:'—'}</span></div>
- <h2>Linked initiatives</h2>${inits(iniOf(n))}</section>`;
+ const why=n.t==='m'&&n.m.dom==='ext'?say("An external driver outside the group's control; it hits {0} companies. The answer is hedging and mitigation, not a fix.",hits(n.m.id)):n.t==='m'?say('Nothing upstream of it is off track, so the problem starts here.'):n.t==='p'?say('A person is the end of the trail: talk to them.'):say('A {0} is a physical source, so the trail ends here.',n.kind.toLowerCase());
+ return `<section class="rc" aria-label="${say('Root cause found')}"><p class="rk">${say('Root cause found')}</p><h3>${n.name}</h3><p class="story">${story()}</p>
+ ${cs.length&&n.t==='e'?`<p class="def">${say("Narrow it down: {0} explains {1} of this {2}'s gap.",btn(cs[0].k,node(cs[0].k).name),shareOf(cs[0]),n.kind.toLowerCase())}</p>`:`<p class="def">${why}</p>`}
+ <div class="meta" style="margin-top:10px"><span>${say('Owner')} ${o?btn(n.owner,o[0])+' · '+o[1]:'—'}</span></div>
+ <h2>${say('Linked initiatives')}</h2>${inits(iniOf(n))}</section>`;
 }
 function defOf(n){
- if(n.t==='m')return `<p class="def">${n.m.def} <br><em>${n.m.formula}</em> · ${n.m.dir>0?'higher':'lower'} is better.</p>`;
- if(n.t==='e')return `<p class="def">${n.kind}${n.dim==='line'?' at '+btn(n.parent,node(n.parent).name):''}. Headline value is <em>${n.m.n}</em> here; it feeds ${vef(n.k).length} items on the right.</p>`;
- if(n.t==='g')return `<p class="def">${GRP.what}. Led by ${btn('p-arief',PPL.arief[0])}. Headline is <em>consolidated EBITDA</em>; the ring shows each subsidiary's share of its gap to ${cname()}. Shocks from mid-2026 (drought, rupiah, diesel, truck payload rules, rate rise) cross company lines, so a symptom in one company can start in another.</p>`;
- if(n.t==='c')return `<p class="def">${n.c.what}. Led by ${btn(n.owner,P_(n.owner).n)}. Part of ${acc('g')?btn('g',GRP.short):GRP.short}${n.c.ic.length?'; sells to '+n.c.ic.map(x=>btn('c-'+x,CN(x).short)).join(', '):''}. Pick the domain with the biggest share of the gap to start tracing.</p>`;
- if(n.t==='d')return `<p class="def">Lead ${btn(n.owner,P_(n.owner).n)}. Its six metrics are on the left, ranked by their share of the domain's gap.</p>`;
- if(n.t==='i')return `<div class="big"><strong>${n.i.pg}%</strong><span>done · due ${n.i.due}</span><span class="pill ${n.i.st==='On plan'?'ok':n.i.st==='Late'?'bad':'warn'}">${n.i.st}</span></div><div class="prog" style="height:10px"><b style="width:${n.i.pg}%"></b></div>`;
+ if(n.t==='m')return `<p class="def">${n.m.def} <br><em>${n.m.formula}</em> · ${say(n.m.dir>0?'higher is better':'lower is better')}.</p>`;
+ if(n.t==='e')return `<p class="def">${n.dim==='line'?say('{0} at {1}',n.kind,btn(n.parent,node(n.parent).name)):n.kind}. ${say('Headline value is {0} here; it feeds {1} items on the right.',`<em>${n.m.n}</em>`,vef(n.k).length)}</p>`;
+ if(n.t==='g')return `<p class="def">${GRP.what}. ${say('Led by {0}.',btn('p-arief',PPL.arief[0]))} ${say("Headline is <em>consolidated EBITDA</em>; the ring shows each subsidiary's share of its gap to {0}.",cname())} ${say('Shocks from mid-2026 (drought, rupiah, diesel, truck payload rules, rate rise) cross company lines, so a symptom in one company can start in another.')}</p>`;
+ if(n.t==='c')return `<p class="def">${n.c.what}. ${say('Led by {0}.',btn(n.owner,P_(n.owner).n))} ${say(n.c.ic.length?'Part of {0}; sells to {1}.':'Part of {0}.',acc('g')?btn('g',GRP.short):GRP.short,n.c.ic.map(x=>btn('c-'+x,CN(x).short)).join(', '))} ${say('Pick the domain with the biggest share of the gap to start tracing.')}</p>`;
+ if(n.t==='d')return `<p class="def">${say("Lead {0}. Its six metrics are on the left, ranked by their share of the domain's gap.",btn(n.owner,P_(n.owner).n))}</p>`;
+ if(n.t==='i')return `<div class="big"><strong>${n.i.pg}%</strong><span>${say('done')} · ${say('due {0}',n.i.due)}</span><span class="pill ${n.i.st==='On plan'?'ok':n.i.st==='Late'?'bad':'warn'}">${say(n.i.st)}</span></div><div class="prog" style="height:10px"><b style="width:${n.i.pg}%"></b></div>`;
  return '';
 }
 function vFocus(n){
  const s=sr(n),st=statN(n),root=isRoot(n);
  let h=root?rootBox(n):'';
- h+=`<h1>${n.name}</h1><div class="meta"><span>${kindOf(n)}</span>${n.owner&&n.t!=='p'?`<span>Owner ${btn(n.owner,P_(n.owner).n)}</span>`:''}${n.t==='m'?`<span>Source: ${n.m.src}</span>`:''}</div>`;
- if(s)h+=`<div class="big"><strong>${s.f(s.a(P))}</strong>${s.c?`<span>${dl(n)} vs ${cname()} (${s.f(s.c(P))})</span>`:'<span>metrics on track</span>'}${st?`<span class="pill ${SC[st]}">${SN[st]}</span>`:''}</div>`;
+ h+=`<h1>${n.name}</h1><div class="meta"><span>${kindOf(n)}</span>${n.owner&&n.t!=='p'?`<span>${say('Owner')} ${btn(n.owner,P_(n.owner).n)}</span>`:''}${n.t==='m'?`<span>${say('Source: {0}',n.m.src)}</span>`:''}</div>`;
+ if(s)h+=`<div class="big"><strong>${s.f(s.a(P))}</strong>${s.c?`<span>${dl(n)}${say(' vs {0}',cname())} (${s.f(s.c(P))})</span>`:`<span>${say('metrics on track')}</span>`}${st?`<span class="pill ${SC[st]}">${SN[st]}</span>`:''}</div>`;
  h+=defOf(n);
- if(s){jobs.push(()=>vari('cv',s));h+=trend(s,`${n.t==='e'?n.m.n+' at '+n.name:n.t==='g'?n.m.n:cnt(n)?'Metrics on track':'Last 24 months'}, to ${ml(P)}`)+chartBox('cv',s.c?`Monthly gap to ${cname()}`:'Metrics off track')}
+ if(s){jobs.push(()=>vari('cv',s));h+=trend(s,say('{0}, to {1}',n.t==='e'?say('{0} at {1}',n.m.n,n.name):n.t==='g'?n.m.n:say(cnt(n)?'Metrics on track':'Last 24 months'),ml(P)))+chartBox('cv',s.c?say('Monthly gap to {0}',cname()):say('Metrics off track'))}
  h+=brk(n);
- if(n.t!=='p'&&n.t!=='i'&&vw==='m')h+=`<h2>${n.t==='g'?'Subsidiaries · share of the EBITDA gap':'Caused by · share of the gap'}</h2>${causeRows(n.k)}`;
- if(n.t==='g'){const gm=d=>rows(M.filter(m=>m.dom===d).map(m=>'m-'+m.id));h+=`<h2>Shared external drivers · hit several companies at once</h2>${gm('ext')}<h2>Group performance</h2>${gm('g_fin')}<h2>Capital & returns</h2>${gm('g_cap')}<h2>Group ESG & safety</h2>${gm('g_esg')}`}
- h+=`<h2>Affects</h2>${rows(effects(n.k))}`;
- if(!root)h+=`<h2>Initiatives</h2>${inits(iniOf(n))}`;
+ if(n.t!=='p'&&n.t!=='i'&&vw==='m')h+=`<h2>${say(n.t==='g'?'Subsidiaries · share of the EBITDA gap':'Caused by · share of the gap')}</h2>${causeRows(n.k)}`;
+ if(n.t==='g'){const gm=d=>rows(M.filter(m=>m.dom===d).map(m=>'m-'+m.id));h+=`<h2>${say('Shared external drivers · hit several companies at once')}</h2>${gm('ext')}<h2>${dn('g_fin').n}</h2>${gm('g_fin')}<h2>${dn('g_cap').n}</h2>${gm('g_cap')}<h2>${dn('g_esg').n}</h2>${gm('g_esg')}`}
+ h+=`<h2>${say('Affects')}</h2>${rows(effects(n.k))}`;
+ if(!root)h+=`<h2>${say('Initiatives')}</h2>${inits(iniOf(n))}`;
  return h;
 }
 // each heading starts a new card
@@ -1319,7 +2499,7 @@ function cards(p){let c=null;[...p.children].forEach(e=>{if(e.matches('.rc,.note
 function render(){
  CC={};jobs=[];
  const n=node(F);
- $('panel').innerHTML=(role==='grp'?'':`<p class="note asn">Viewing as <b>${ROLES[role].n}</b>, ${CN(ROLES[role].co).short}. Locked items show a name and status only. This is a display demo, not real security.</p>`)+(tab==='s'?vStrategy():tab==='y'?vSummary(n):vFocus(n))+`<p class="note">Sample data: a fictional holding and six subsidiaries, invented and internally consistent. ${M.length} metrics, ${Object.keys(ENT).length} sites and segments, ${Object.keys(PPL).length} people, ${INI.length} initiatives. Months Jan 2024 to Nov 2026.${tab==='s'?' The plan is a simple estimate: gaps close in straight proportion along the chain.':''}</p>`;if(tab==='m')cards($('panel'));paint();
+ $('panel').innerHTML=(role==='grp'?'':`<p class="note asn">${say('Viewing as {0}, {1}. Locked items show a name and status only. This is a display demo, not real security.',`<b>${say(ROLES[role].n)}</b>`,CN(ROLES[role].co).short)}</p>`)+(tab==='s'?vStrategy():tab==='y'?vSummary(n):vFocus(n))+`<p class="note">${say('Sample data: a fictional holding and six subsidiaries, invented and internally consistent. {0} metrics, {1} sites and segments, {2} people, {3} initiatives. Months {4} to {5}.',M.length,Object.keys(ENT).length,Object.keys(PPL).length,INI.length,ml(0),ml(N-1))}${tab==='s'?' '+say('The plan is a simple estimate: gaps close in straight proportion along the chain.'):''}</p>`;if(tab==='m')cards($('panel'));paint();
  const c=coOf(n);$('coName').textContent=c==='grp'?GRP.name:GRP.short+' · '+CN(c).name;
  drawTrail();drawBars();drawRadial(F!==prevF);drawCenter();prevF=F;
  jobs.forEach(f=>f());
@@ -1328,7 +2508,7 @@ function render(){
 // ===== tabs: Metric (charts), Strategy (what-if chain), Summary (brief) =====
 let tab='m',sq=false,CH=[];const PLAN={},PASS={}; // PLAN: extra share of an item's gap closed (0..1); PASS: changed pass-on %
 const isBad=(m,a,c)=>c!=null&&m.dir*(a-c)<0;
-const dtx=(m,a,c)=>{if(c==null)return '—';const d=a-c,sg=d>=0?'+':'−',g=m.dir*d;return `<span class="${Math.abs(d)<1e-9?'':g>0?'ok':'bad'}">${m.unit==='%'?sg+nf(Math.abs(d),1)+' pts':sg+nf(Math.abs(d)/(Math.abs(c)||1)*100,1)+'%'} ${d>=0?'↑':'↓'}</span>`};
+const dtx=(m,a,c)=>{if(c==null)return '—';const d=a-c,sg=d>=0?'+':'−',g=m.dir*d;return `<span class="${Math.abs(d)<1e-9?'':g>0?'ok':'bad'}">${m.unit==='%'?sg+pts(nf(Math.abs(d),1)):sg+nf(Math.abs(d)/(Math.abs(c)||1)*100,1)+'%'} ${d>=0?'↑':'↓'}</span>`};
 const linkC=(p,k)=>causes(p).find(c=>c.k===k&&c.raw>0);
 // cause chain, deepest cause first: up to six steps ending at the focus, or starting at it when it is (nearly) the root
 function chain(){
@@ -1366,65 +2546,66 @@ function simulate(L){
  return L;
 }
 const stp=(o,v)=>{if(o.tot){const r=Math.round(v)/o.tot;return r>=.8?'on':r>=(o.n.t==='c'?.6:.5)?'w':'off'}const g=o.goal==null?0:o.m.dir*(v-o.goal)/(Math.abs(o.goal)||1);return g>=-.015?'on':g>=-.05?'w':'off'};
-const what=o=>o.tot?'Metrics on track':o.m.n;
+const what=o=>o.tot?say('Metrics on track'):o.m.n;
 function past(o,k){
  const ts=[];for(let t=Math.max(0,P-k+1);t<=P;t++)if(!o.c||o.c(t)!=null)ts.push(t);
  const av=f=>ts.reduce((s,t)=>s+f(t),0)/ts.length;
- if(!ts.length)return `<div>${k} months<b>—</b></div>`;
- return `<div>${k} months<b>${o.f(av(o.a))}</b>${o.tot?nf(o.tot-av(o.a),0)+' off':dtx(o.m,av(o.a),av(o.c))}</div>`;
+ if(!ts.length)return `<div>${say('{0} months',k)}<b>—</b></div>`;
+ return `<div>${say('{0} months',k)}<b>${o.f(av(o.a))}</b>${o.tot?say('{0} off',nf(o.tot-av(o.a),0)):dtx(o.m,av(o.a),av(o.c))}</div>`;
 }
 function vStrategy(){
  const L=CH=simulate(steps()),n=node(F);
- if(L.length<2||!L.some(o=>o.gap))return `<section class="card"><h1>${n.name}</h1><p class="def">${L.cut?'Part of this chain is outside your access, so there are no exact shares to plan with. Pick another item, or ask for access from a locked one.':'Nothing upstream of this is off track, so there is no chain to plan here.'}</p>${role==='grp'?`<p class="def">${btn('g','Open the group plan')}</p>`:''}</section>`;
- const e=L[L.length-1],goal=cmp==='bud'?'Budget':'Last year';
- return `<section class="card res" aria-live="polite"><div><p>Plan result · ${e.n.name}${what(e)===e.n.name?'':', '+what(e)}</p><span class="to" id="rTo"></span><p id="rPc"></p></div><button class="out" id="rst" type="button">Reset plan</button></section>
- <p class="note">Drag a card to close part of its gap. Drag a connector to change how much of that fix reaches the next step.${L.cut?' Earlier steps have no exact shares for your role.':''}${L.deep?` ${L[0].n.name} has deeper causes; the trail ends at ${btn(L.deep,node(L.deep).name)}, open it to plan from there.`:''}${n.t==='p'||n.t==='i'?` Shown for the weakest metric linked to ${n.name}.`:''}</p>
+ if(L.length<2||!L.some(o=>o.gap))return `<section class="card"><h1>${n.name}</h1><p class="def">${say(L.cut?'Part of this chain is outside your access, so there are no exact shares to plan with. Pick another item, or ask for access from a locked one.':'Nothing upstream of this is off track, so there is no chain to plan here.')}</p>${role==='grp'?`<p class="def">${btn('g',say('Open the group plan'))}</p>`:''}</section>`;
+ const e=L[L.length-1],goal=say(cmp==='bud'?'Budget':'Last year');
+ return `<section class="card res" aria-live="polite"><div><p>${say('Plan result')} · ${e.n.name}${what(e)===e.n.name?'':', '+what(e)}</p><span class="to" id="rTo"></span><p id="rPc"></p></div><button class="out" id="rst" type="button">${say('Reset plan')}</button></section>
+ <p class="note">${say('Drag a card to close part of its gap. Drag a connector to change how much of that fix reaches the next step.')}${L.cut?' '+say('Earlier steps have no exact shares for your role.'):''}${L.deep?' '+say('{0} has deeper causes; the trail ends at {1}, open it to plan from there.',L[0].n.name,btn(L.deep,node(L.deep).name)):''}${n.t==='p'||n.t==='i'?' '+say('Shown for the weakest metric linked to {0}.',n.name):''}</p>
  <div class="flow"><div class="fg">${L.map((o,i)=>{
   const s=i%2,ini='me'.includes(o.n.t)?iniOf(o.n).find(x=>acc('i-'+x.id)===2):null,nx=L[i+1],ext=o.m&&o.m.dom==='ext';
   return `<article class="stp${o.k===F?' me':''}" style="grid-row:${i+1};grid-column:${s+1}">
-  <header><i class="dot" data-dot="${i}"></i><span class="n">${o.n.name}<small>${i||L.deep?'':'Root cause · '}${ext?'Outside the group, offset it':o.n.t==='m'?CN(o.m.co).short:what(o)}</small></span><button class="lnk" data-go="${o.k}" data-tab="m" aria-label="Details of ${o.n.name}">Details ↗</button></header>
-  <div class="past" title="Monthly average over each period, against ${cname()}">${[3,6,12].map(k=>past(o,k)).join('')}</div>
-  <div class="tw"><span>Now <b>${o.f(o.now)}</b></span><span>${o.tot?'All':goal} <b>${o.goal==null?'—':o.f(o.goal)}</b></span>${o.gap?`<div class="wk">${'<i></i>'.repeat(28)}<input type="range" min="0" max="100" step="1" data-pl="${i}" aria-label="Share of the gap closed at ${o.n.name}"></div>`:''}<output data-po="${i}"></output></div>
-  ${ini?`<button class="fix" data-go="i-${ini.id}" data-tab="y"><b>${ini.n}</b><br>${ini.pg}% done · ${ini.st} · due ${ini.due}</button>`:''}</article>
-  ${nx?`<div class="con ${s?'l':'r'}" style="grid-row:${i+1};grid-column:${2-s}"><div class="pil"><small>model ${nf(nx.mod,0)}%</small>Passes on <b data-pv="${i+1}"></b><div class="wk">${'<i></i>'.repeat(20)}<input type="range" min="0" max="100" step="1" data-ps="${i+1}" aria-label="Share of ${nx.n.name}'s gap explained by ${o.n.name}"></div></div><div class="dn"></div></div>`:''}`}).join('')}</div></div>`;
+  <header><i class="dot" data-dot="${i}"></i><span class="n">${o.n.name}<small>${i||L.deep?'':say('Root cause')+' · '}${ext?say('Outside the group, offset it'):o.n.t==='m'?CN(o.m.co).short:what(o)}</small></span><button class="lnk" data-go="${o.k}" data-tab="m" aria-label="${say('Details of {0}',o.n.name)}">${say('Details')} ↗</button></header>
+  <div class="past" title="${say('Monthly average over each period, against {0}',cname())}">${[3,6,12].map(k=>past(o,k)).join('')}</div>
+  <div class="tw"><span>${say('Now')} <b>${o.f(o.now)}</b></span><span>${o.tot?say('All'):goal} <b>${o.goal==null?'—':o.f(o.goal)}</b></span>${o.gap?`<div class="wk">${'<i></i>'.repeat(28)}<input type="range" min="0" max="100" step="1" data-pl="${i}" aria-label="${say('Share of the gap closed at {0}',o.n.name)}"></div>`:''}<output data-po="${i}"></output></div>
+  ${ini?`<button class="fix" data-go="i-${ini.id}" data-tab="y"><b>${ini.n}</b><br>${say('{0}% done',ini.pg)} · ${say(ini.st)} · ${say('due {0}',ini.due)}</button>`:''}</article>
+  ${nx?`<div class="con ${s?'l':'r'}" style="grid-row:${i+1};grid-column:${2-s}"><div class="pil"><small>${say('model {0}%',nf(nx.mod,0))}</small>${say('Passes on')} <b data-pv="${i+1}"></b><div class="wk">${'<i></i>'.repeat(20)}<input type="range" min="0" max="100" step="1" data-ps="${i+1}" aria-label="${say("Share of {0}'s gap explained by {1}",nx.n.name,o.n.name)}"></div></div><div class="dn"></div></div>`:''}`}).join('')}</div></div>`;
 }
 function paint(){
  if(tab!=='s'||!$('rTo'))return;
  const L=simulate(CH),e=L[L.length-1],q=(a,i)=>$('panel').querySelector(`[data-${a}="${i}"]`);
  L.forEach((o,i)=>{
   const r=q('pl',i),pc=Math.round(o.cl*100);
-  if(r){r.value=pc;r.style.setProperty('--v',pc);r.style.setProperty('--b',Math.round(o.below*100));r.setAttribute('aria-valuetext',`${pc}% closed, ${o.f(o.plan)}`);wave(r)}
-  q('po',i).innerHTML=o.gap?`Plan <b>${o.f(o.plan)}</b> · ${pc}% of gap closed${o.own>=.005&&o.below>=.005?`, ${nf(o.below*100,0)}% by the step before`:i&&o.below>=.005?' by the step before':''}`:`Already at or better than ${cname()}`;
+  if(r){r.value=pc;r.style.setProperty('--v',pc);r.style.setProperty('--b',Math.round(o.below*100));r.setAttribute('aria-valuetext',say('{0}% closed, {1}',pc,o.f(o.plan)));wave(r)}
+  q('po',i).innerHTML=o.gap?say(o.own>=.005&&o.below>=.005?'Plan {0} · {1}% of gap closed, {2}% by the step before':i&&o.below>=.005?'Plan {0} · {1}% of gap closed by the step before':'Plan {0} · {1}% of gap closed',`<b>${o.f(o.plan)}</b>`,pc,nf(o.below*100,0)):say('Already at or better than {0}',cname());
   q('dot',i).className='dot d-'+stp(o,o.plan);
   if(i){const p=q('ps',i),v=Math.round(o.pass);p.value=v;p.style.setProperty('--v',v);wave(p);q('pv',i).textContent=v+'%'}
  });
- $('rTo').textContent=o2(e);$('rPc').textContent=`Closes ${nf(e.gap?e.cl*100:0,1)}% of the gap to ${e.tot?'all on track':cname()}`;
+ $('rTo').textContent=o2(e);$('rPc').textContent=say('Closes {0}% of the gap to {1}',nf(e.gap?e.cl*100:0,1),e.tot?say('all on track'):cname());
 }
 const o2=o=>o.f(o.now)+' → '+o.f(o.plan);
 
 // summary: one written brief, one bar chart, top causes, next actions
 function brief(n){
  const s=sr(n),st=statN(n),cs=vis(n.k).filter(c=>c.raw>0),T=[];
- if(n.t==='i'){const ms=n.i.ms.map(i=>MI[i]),off=ms.filter(isOff).length;T.push(`<em>${n.name}</em> is ${n.i.pg}% done and <em>${n.i.st.toLowerCase()}</em>, due ${n.i.due}. ${btn(n.owner,P_(n.owner).n)} owns it.`,`It targets ${ms.length} metric${ms.length>1?'s':''}; ${off} ${off===1?'is':'are'} not on track in ${ml(P)}.`)}
- else if(n.t==='p'){const ms=M.filter(m=>m.owner===n.k),off=ms.filter(isOff).length,is=iniOf(n).length;T.push(`<em>${n.name}</em>, ${n.role}, owns ${ms.length} metric${ms.length===1?'':'s'} and ${is} initiative${is===1?'':'s'}.`,ms.length?`${off} of those metrics ${off===1?'is':'are'} not on track in ${ml(P)}.`:'')}
- else if(cnt(n)){const a=s.a(P),b=s.a(P-3),d=a-b;T.push(`<em>${n.name}</em> has ${a} of ${s.ms.length} metrics on track in ${ml(P)}. That is ${d?Math.abs(d)+(d>0?' more':' fewer')+' than':'the same as'} three months earlier.`)}
+ if(n.t==='i'){const ms=n.i.ms.map(i=>MI[i]),off=ms.filter(isOff).length;T.push(say('{0} is {1}% done and {2}, due {3}. {4} owns it.',`<em>${n.name}</em>`,n.i.pg,`<em>${say(n.i.st).toLowerCase()}</em>`,n.i.due,btn(n.owner,P_(n.owner).n)),say(`It targets {0} metric${ms.length>1?'s':''}; {1} ${off===1?'is':'are'} not on track in {2}.`,ms.length,off,ml(P)))}
+ else if(n.t==='p'){const ms=M.filter(m=>m.owner===n.k),off=ms.filter(isOff).length,is=iniOf(n).length;T.push(say(`{0}, {1}, owns {2} metric${ms.length===1?'':'s'} and {3} initiative${is===1?'':'s'}.`,`<em>${n.name}</em>`,n.role,ms.length,is),ms.length?say(`{0} of those metrics ${off===1?'is':'are'} not on track in {1}.`,off,ml(P)):'')}
+ else if(cnt(n)){const a=s.a(P),b=s.a(P-3),d=a-b;T.push(say('{0} has {1} of {2} metrics on track in {3}.',`<em>${n.name}</em>`,a,s.ms.length,ml(P)),say(d>0?'That is {0} more than three months earlier.':d?'That is {0} fewer than three months earlier.':'That is the same as three months earlier.',Math.abs(d)))}
  else{const p=dparts(n),a=s.a(P),b=s.a(P-3),d=s.dir*(a-b),off=[];for(let t=P-11;t<=P;t++){const c=s.c(t);if(c!=null)off.push(isBad(s.m,s.a(t),c))}
-  T.push(`<em>${n.t==='m'?n.name:s.m.n+' at '+n.name}</em> is ${s.f(a)} in ${ml(P)}, ${p?`${p.txt} against ${cname()} of ${s.f(s.c(P))}`:'with no comparison yet'}.`,
-  `It was worse than ${cname()} in ${off.filter(Boolean).length} of the last ${off.length} months, and is ${Math.abs(d)/(Math.abs(b)||1)<.003?'flat':d>0?'better':'worse'} ${Math.abs(d)/(Math.abs(b)||1)<.003?'on':'than'} three months ago (${s.f(b)}).`)}
+  const nm=`<em>${n.t==='m'?n.name:say('{0} at {1}',s.m.n,n.name)}</em>`;
+  T.push(p?say('{0} is {1} in {2}, {3} against {4} of {5}.',nm,s.f(a),ml(P),p.txt,cname(),s.f(s.c(P))):say('{0} is {1} in {2}, with no comparison yet.',nm,s.f(a),ml(P)),
+  say(Math.abs(d)/(Math.abs(b)||1)<.003?'It was worse than {0} in {1} of the last {2} months, and is flat on three months ago ({3}).':d>0?'It was worse than {0} in {1} of the last {2} months, and is better than three months ago ({3}).':'It was worse than {0} in {1} of the last {2} months, and is worse than three months ago ({3}).',cname(),off.filter(Boolean).length,off.length,s.f(b)))}
  const L=simulate(steps()),r=L[0],rk=L.deep||r&&r.k,e=L[L.length-1],why=[];
- if(cs.length&&n.t!=='p'&&n.t!=='i'){why.push(`The biggest cause is ${btn(cs[0].k,node(cs[0].k).name)}, with ${shareOf(cs[0])} of the gap.`);if(L.cut)why.push('Some causes are outside your access, so the trail is not followed further here.');else if(rk&&rk!==cs[0].k&&rk!==F)why.push(`Followed down, the trail ends at ${btn(rk,node(rk).name)}.`)}
- else if(isRoot(n)&&n.t!=='p'&&(st==='w'||st==='off'))why.push('Nothing upstream explains it, so this is where the problem starts.');
- if(L.length>1&&e.gap&&e.cl>=.0005)why.push(`The current plan moves ${e.k===F?'<em>'+e.n.name+'</em>':btn(e.k,e.n.name)} from ${o2(e).replace(' → ',' to ')}, closing ${nf(e.cl*100,1)}% of the gap. <button class="lnk" data-tab="s">Change the plan</button>`);
+ if(cs.length&&n.t!=='p'&&n.t!=='i'){why.push(say('The biggest cause is {0}, with {1} of the gap.',btn(cs[0].k,node(cs[0].k).name),shareOf(cs[0])));if(L.cut)why.push(say('Some causes are outside your access, so the trail is not followed further here.'));else if(rk&&rk!==cs[0].k&&rk!==F)why.push(say('Followed down, the trail ends at {0}.',btn(rk,node(rk).name)))}
+ else if(isRoot(n)&&n.t!=='p'&&(st==='w'||st==='off'))why.push(say('Nothing upstream explains it, so this is where the problem starts.'));
+ if(L.length>1&&e.gap&&e.cl>=.0005)why.push(say('The current plan moves {0} from {1} to {2}, closing {3}% of the gap.',e.k===F?'<em>'+e.n.name+'</em>':btn(e.k,e.n.name),e.f(e.now),e.f(e.plan),nf(e.cl*100,1))+` <button class="lnk" data-tab="s">${say('Change the plan')}</button>`);
  return `<p class="brief">${T.join(' ')}</p>${why.length?`<p class="brief">${why.join(' ')}</p>`:''}`;
 }
 function vSummary(n){
  const s=sr(n),st=statN(n),cs=vis(n.k).filter(c=>c.raw>0).slice(0,4),ch=steps(),root=ch.deep?{n:node(ch.deep)}:ch[0];
  const own=iniOf(n),act=(own.length?own:root?iniOf(root.n):[]).slice(0,3);
  let h=`<section class="card"><h1>${n.name}</h1><div class="meta" style="margin-bottom:14px"><span>${kindOf(n)}</span>${st?`<span class="pill ${SC[st]}">${SN[st]}</span>`:''}</div>${brief(n)}</section>`;
- const cb=cs.length?`<section class="card"><h2>Biggest causes</h2><div class="bars">${cs.map((c,i)=>`<button class="bar cb${i?'':' top'}" data-go="${c.k}"><span class="n">${node(c.k).name}</span><span class="v">${c.band||nf(c.pct,0)+'%'}</span><i><b style="width:${f1(c.pct)}%"></b></i></button>`).join('')}</div></section>`:'';
- if(s){jobs.push(()=>sbars(s));h+=`<div class="duo"><section class="card"><h2>${s.m?s.m.n:'Metrics on track'}</h2><div class="seg" role="group" aria-label="Chart period"><button type="button" data-sq="0" aria-pressed="${!sq}">Monthly</button><button type="button" data-sq="1" aria-pressed="${sq}">Quarterly</button></div><div class="read" id="sbo"></div><svg class="chart" id="sb"></svg></section>${cb}</div>`}
- else h+=`<section class="card"><h2>Linked items</h2>${rows(vef(n.k).slice(0,5))}</section>`;
- if(n.t!=='i')h+=`<section class="card"><h2>${own.length||!act.length?'Fixes under way':'Fixes under way at the root cause'}</h2>${inits(act)}</section>`;
+ const cb=cs.length?`<section class="card"><h2>${say('Biggest causes')}</h2><div class="bars">${cs.map((c,i)=>`<button class="bar cb${i?'':' top'}" data-go="${c.k}"><span class="n">${node(c.k).name}</span><span class="v">${c.band?say(c.band):sh(c.pct)}</span><i><b style="width:${f1(c.pct)}%"></b></i></button>`).join('')}</div></section>`:'';
+ if(s){jobs.push(()=>sbars(s));h+=`<div class="duo"><section class="card"><h2>${s.m?s.m.n:say('Metrics on track')}</h2><div class="seg" role="group" aria-label="${say('Chart period')}"><button type="button" data-sq="0" aria-pressed="${!sq}">${say('Monthly')}</button><button type="button" data-sq="1" aria-pressed="${sq}">${say('Quarterly')}</button></div><div class="read" id="sbo"></div><svg class="chart" id="sb"></svg></section>${cb}</div>`}
+ else h+=`<section class="card"><h2>${say('Linked items')}</h2>${rows(vef(n.k).slice(0,5))}</section>`;
+ if(n.t!=='i')h+=`<section class="card"><h2>${say(own.length||!act.length?'Fixes under way':'Fixes under way at the root cause')}</h2>${inits(act)}</section>`;
  return h;
 }
 function sbars(s){
@@ -1433,13 +2614,13 @@ function sbars(s){
  if(sq)for(let q=Math.max(0,Math.floor(P/3)-7);q*3<=P;q++)G.push({l:'Q'+(q%4+1),y:24+Math.floor(q/4),t:[0,1,2].map(i=>q*3+i).filter(t=>t<=P)});
  else for(let t=P-11;t<=P;t++)G.push({l:MON[t%12][0],y:24+Math.floor(t/12),t:[t],full:ml(t)});
  const mean=(f,g)=>{const v=g.t.map(f);return v.includes(null)?null:v.reduce((a,b)=>a+b,0)/v.length};
- G.forEach(g=>{g.a=mean(s.a,g);g.c=s.c?mean(s.c,g):null;g.full=g.full||`${g.l} 20${g.y}`+(g.t.length<3?' to date':'')});
+ G.forEach(g=>{g.a=mean(s.a,g);g.c=s.c?mean(s.c,g):null;g.full=g.full||say(g.t.length<3?'{0} to date':'{0}',`${g.l} 20${g.y}`)});
  const W=el.clientWidth||300,H=190,T=8,B=34,LL=44,all=G.flatMap(g=>[g.a,g.c??g.a]),hi=Math.max(...all,0)*1.05||1,lo=Math.min(0,...all),bw=(W-LL)/G.length,y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
  let h='';for(const v of [0,hi/2,hi])h+=`<line class="grid" x1="${LL}" x2="${W}" y1="${f1(y(v))}" y2="${f1(y(v))}"/><text class="ax" x="${LL-6}" y="${f1(y(v)+4)}" text-anchor="end">${s.ax(v)}</text>`;
  G.forEach((g,i)=>{const x=LL+i*bw,a=y(Math.max(0,g.a)),z=y(Math.min(0,g.a));
   h+=`<g data-i="${i}"><rect x="${f1(x)}" y="${T}" width="${f1(bw)}" height="${H-T-B}" fill="transparent"/><rect class="sb${i===G.length-1?' now':''}" rx="3" x="${f1(x+bw*.2)}" width="${f1(bw*.6)}" y="${f1(a)}" height="${f1(Math.max(1,z-a))}"/>${g.c!=null?`<line class="tk" x1="${f1(x+bw*.1)}" x2="${f1(x+bw*.9)}" y1="${f1(y(g.c))}" y2="${f1(y(g.c))}"/>`:''}</g><text class="ax" x="${f1(x+bw/2)}" y="${H-18}" text-anchor="middle">${g.l}</text>${(i?G[i-1].y!==g.y:G[1].y===g.y)?`<text class="ax" x="${f1(x+bw/2)}" y="${H-3}" text-anchor="middle">20${g.y}</text>`:''}`});
  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('height',H);el.innerHTML=h;
- const show=g=>{$('sbo').innerHTML=`${g.full}${sq?', monthly average':''} <b>${s.f(g.a)}</b>${g.c!=null?` · line = ${cname()} ${s.f(g.c)}`:''}`};
+ const show=g=>{$('sbo').innerHTML=`${g.full}${sq?', '+say('monthly average'):''} <b>${s.f(g.a)}</b>${g.c!=null?' · '+say('line = {0} {1}',cname(),s.f(g.c)):''}`};
  show(G[G.length-1]);
  el.onpointermove=e=>{const g=e.target.closest('g[data-i]');if(g)show(G[+g.dataset.i])};el.onpointerleave=()=>show(G[G.length-1]);
 }
@@ -1457,9 +2638,11 @@ $('panel').addEventListener('click',e=>{
 });
 
 // routing: #name, trail = focus history
+let lockK='';
 function lock(k){
+ lockK=k;
  const n=node(k),d=$('lockd'),a=acc(k),st=a?statN(n):'',own=a&&coOf(n)===ROLES[role].co;
- d.innerHTML=`<h2>${a?n.name:'You cannot see this'}</h2>${st?`<p><span class="pill ${SC[st]}">${SN[st]}</span></p>`:''}<p>${!a?'It is confidential, so its name and numbers stay hidden for your role.':n.t==='p'?'This person works outside your company, so their page is closed to your role.':own?'This is restricted data in your company. Your role sees its name and status, not its numbers.':`This belongs to ${CN(coOf(n)).short}. Your role sees its name and status, not its numbers.`}</p><p id="lockm" role="status"></p><div class="lb"><button class="out" type="button" data-ask>Request access</button><button class="lnk" type="button" data-shut>Close</button></div>`;
+ d.innerHTML=`<h2>${a?n.name:say('You cannot see this')}</h2>${st?`<p><span class="pill ${SC[st]}">${SN[st]}</span></p>`:''}<p>${!a?say('It is confidential, so its name and numbers stay hidden for your role.'):n.t==='p'?say('This person works outside your company, so their page is closed to your role.'):own?say('This is restricted data in your company. Your role sees its name and status, not its numbers.'):say('This belongs to {0}. Your role sees its name and status, not its numbers.',CN(coOf(n)).short)}</p><p id="lockm" role="status"></p><div class="lb"><button class="out" type="button" data-ask>${say('Request access')}</button><button class="lnk" type="button" data-shut>${say('Close')}</button></div>`;
  if(!d.open)d.showModal();
 }
 function route(k){
@@ -1475,25 +2658,26 @@ function route(k){
 }
 function go(k){if(!node(k))k=home();k=node(k).k;if(acc(k)<2){lock(k);return}const h=k===home()?'':k;if(location.hash.slice(1)===h)route(k);else location.hash=h}
 addEventListener('hashchange',()=>route(decodeURIComponent(location.hash.slice(1))||home()));
-$('lockd').addEventListener('click',e=>{if(e.target===$('lockd')||e.target.closest('[data-shut]'))$('lockd').close();else if(e.target.closest('[data-ask]'))$('lockm').textContent='Demo only: no request was sent. In production this goes to the approver.'});
+$('lockd').addEventListener('click',e=>{if(e.target===$('lockd')||e.target.closest('[data-shut]'))$('lockd').close();else if(e.target.closest('[data-ask]'))$('lockm').textContent=say('Demo only: no request was sent. In production this goes to the approver.')});
 
 // controls
 const shut=()=>document.querySelectorAll('.dd[aria-expanded=true]').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.hidden=true});
-function dd(id,opts,get,set){
- const b=$(id),p=b.nextElementSibling;
- const draw=()=>{b.querySelector('span').textContent=opts.find(o=>o[0]===get())[1];p.innerHTML=opts.map((o,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="${o[0]===get()}">${o[1]}</button>`).join('')};
+const REDO=[];
+function dd(id,list,get,set){
+ const b=$(id),p=b.nextElementSibling;let opts;
+ const draw=()=>{opts=list();b.querySelector('span').textContent=opts.find(o=>o[0]===get())[1];p.innerHTML=opts.map((o,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="${o[0]===get()}">${o[1]}</button>`).join('')};
  b.onclick=()=>{const open=p.hidden;shut();if(open){p.hidden=false;b.setAttribute('aria-expanded','true');p.querySelector('[aria-selected=true]').focus()}};
  p.onclick=e=>{const o=e.target.closest('[data-i]');if(!o)return;set(opts[+o.dataset.i][0]);draw();shut();b.focus();render()};
  p.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const l=[...p.children];l[(l.indexOf(document.activeElement)+d+l.length)%l.length].focus()};
- draw();
+ draw();REDO.push(draw);
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ddw'))shut()});
-dd('per',[...Array(N).keys()].slice(12).reverse().map(t=>[t,ml(t)]),()=>P,v=>{P=v});
-dd('cmp',[['bud','Budget'],['ly','Last year']],()=>cmp,v=>{cmp=v});
+dd('per',()=>[...Array(N).keys()].slice(12).reverse().map(t=>[t,ml(t)]),()=>P,v=>{P=v});
+dd('cmp',()=>[['bud',say('Budget')],['ly',say('Last year')]],()=>cmp,v=>{cmp=v});
 // theme: dark first, remembered when storage is available
 const TK='flowos-theme',ROOT=document.documentElement,thm=$('thm');
 const ICO={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'};
-const theme=l=>{ROOT.classList.toggle('light',l);const t=l?'Switch to dark':'Switch to light';thm.title=t;thm.setAttribute('aria-label',t);thm.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${l?ICO.moon:ICO.sun}</svg>`};
+const theme=l=>{ROOT.classList.toggle('light',l);const t=say(l?'Switch to dark':'Switch to light');thm.title=t;thm.setAttribute('aria-label',t);thm.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${l?ICO.moon:ICO.sun}</svg>`};
 let lt=false;try{lt=localStorage.getItem(TK)==='light'}catch(e){}
 theme(lt);
 /* ---------- spacing: Comfort or Compact, same file in every Time Blocking app ----------
@@ -1508,14 +2692,14 @@ addEventListener('resize',()=>applyDens());
 const densHere=()=>true;
 // spacing switch beside the theme switch; hidden where Compact is not offered
 const dns=$('dns');
-const dnsDraw=()=>{applyDens();const on=densWant();dns.hidden=!densCan();dns.setAttribute('aria-pressed',on);dns.title=on?'Spacing: Compact. Switch to Comfort':'Spacing: Comfort. Switch to Compact';dns.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${on?'M4 6h16M4 10h16M4 14h16M4 18h16':'M4 5h16M4 12h16M4 19h16'}"/></svg>`};
+const dnsDraw=()=>{applyDens();const on=densWant();dns.hidden=!densCan();dns.setAttribute('aria-pressed',on);dns.title=say(on?'Spacing: Compact. Switch to Comfort':'Spacing: Comfort. Switch to Compact');dns.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${on?'M4 6h16M4 10h16M4 14h16M4 18h16':'M4 5h16M4 12h16M4 19h16'}"/></svg>`};
 dns.onclick=()=>{densV=densWant()?'comfort':'compact';densPick(densV);dnsDraw();dispatchEvent(new Event('resize'))};
 addEventListener('resize',dnsDraw);dnsDraw();
 thm.onclick=()=>{lt=!lt;theme(lt);try{localStorage.setItem(TK,lt?'light':'dark')}catch(e){}};
-let IDX=[];const ALLX=[[GRP.name,'g'],...COS.map(c=>[c.name,'c-'+c.id]),...[...DOM.map(d=>'d-'+d.id),...M.map(m=>'m-'+m.id),...Object.keys(ENT),...Object.keys(PPL).map(k=>'p-'+k),...INI.map(i=>'i-'+i.id)].map(k=>{const n=node(k),c=coOf(n);return[n.t==='p'||c==='grp'?n.name:n.name+' · '+CN(c).short,k]})];
-const index=()=>{IDX=ALLX.filter(x=>acc(x[1])===2||acc(x[1])===1&&coOf(node(x[1]))===ROLES[role].co);$('all').innerHTML=IDX.map(x=>`<option value="${x[0]}">`).join('')};
+let IDX=[];const ALLX=()=>[[GRP.name,'g'],...COS.map(c=>[c.name,'c-'+c.id]),...[...DOM.map(d=>'d-'+d.id),...M.map(m=>'m-'+m.id),...Object.keys(ENT),...Object.keys(PPL).map(k=>'p-'+k),...INI.map(i=>'i-'+i.id)].map(k=>{const n=node(k),c=coOf(n);return[n.t==='p'||c==='grp'?n.name:n.name+' · '+CN(c).short,k]})];
+const index=()=>{IDX=ALLX().filter(x=>acc(x[1])===2||acc(x[1])===1&&coOf(node(x[1]))===ROLES[role].co);$('all').innerHTML=IDX.map(x=>`<option value="${x[0]}">`).join('')};
 index();
-dd('as',Object.entries(ROLES).map(([k,v])=>[k,v.n]),()=>role,v=>{role=v;CC={};index();if(acc(F)<2)F=home();trail=pathTo(F);try{history.replaceState(null,'','#'+(F===home()?'':F))}catch(e){}});
+dd('as',()=>Object.entries(ROLES).map(([k,v])=>[k,say(v.n)]),()=>role,v=>{role=v;CC={};index();if(acc(F)<2)F=home();trail=pathTo(F);try{history.replaceState(null,'','#'+(F===home()?'':F))}catch(e){}});
 const q=$('q');
 const find=()=>{const v=q.value.trim().toLowerCase();if(!v)return;const hit=IDX.find(x=>x[0].toLowerCase()===v)||IDX.find(x=>x[0].toLowerCase().includes(v));if(hit){go(hit[1]);q.value='';q.blur()}};
 q.addEventListener('change',find);
@@ -1537,6 +2721,17 @@ document.addEventListener('keydown',e=>{
 });
 let rq=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{drawRadial(false);jobs.forEach(f=>f())})});
 ro.observe($('panel'));ro.observe(document.querySelector('.wrap'));
+// ===== two languages: the data keeps its English words in WORDS; the fields the page shows are exchanged on a switch =====
+const WORDS=[];{const w=(o,...ks)=>ks.forEach(k=>WORDS.push([o,k,o[k]]));w(GRP,'what');COS.forEach(c=>w(c,'what','sector'));DOM.forEach(d=>w(d,'n'));Object.values(PPL).forEach(p=>w(p,1));Object.values(SEG).forEach(g=>{w(g,0);w(g[1],...g[1].keys())});M.forEach(m=>w(m,'n','s','def','formula','src'));INI.forEach(i=>w(i,'n','due'));Object.values(ENT).forEach(e=>w(e,'name','short','kind'));w(SN,...Object.keys(SN));w(MON,...MON.keys())}
+const words=()=>{WORDS.forEach(([o,k,v])=>{o[k]=say(v)});for(const k in NC)delete NC[k];CC={}};
+// words written in the page itself
+const PAGE=[];{const W=document.createTreeWalker(document.body,NodeFilter.SHOW_ALL);while(W.nextNode()){const x=W.currentNode,p=x.parentElement;if(p.closest('.bhs,script,#backhome,#trail,#rad>*,#ctr,#panel,#lockd,.pop>*,.dd>span,#thm,#dns')||x.matches?.('.bhs,script,#backhome,#thm,#dns'))continue;if(x.nodeType===3){const t=x.data.trim();if(/[a-z]/i.test(t)&&t!=='Urai'&&p.id!=='coName')PAGE.push([v=>{x.data=v},x.data,t])}else if(x.nodeType===1)for(const a of['aria-label','title','placeholder'])if(x.hasAttribute(a))PAGE.push([v=>x.setAttribute(a,v),x.getAttribute(a),x.getAttribute(a)])}PAGE.push([v=>{document.title=v},document.title,document.title])}
+const page=()=>{PAGE.forEach(([set,all,t])=>set(all.replace(t,()=>say(t))));document.documentElement.lang=BHS;document.querySelectorAll('[data-bhs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bhs===BHS));theme(lt);dnsDraw();REDO.forEach(f=>f());index()};
+/* same item, same zoom, same plan, other language */
+const setLang=b=>{BHS=b==='en'?'en':'id';const p=$('panel'),y=p.scrollTop,Y=scrollY,o=document.activeElement?.dataset?.bhs,rq=$('lockm')?.textContent;words();page();shut();still=true;render();still=false;p.scrollTop=y;scrollTo(0,Y);if($('lockd').open){lock(lockK);if(rq)$('lockm').textContent=say('Demo only: no request was sent. In production this goes to the approver.')}if(o)document.querySelector(`[data-bhs=${o}]`).focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bhs]');if(!b||b.dataset.bhs===BHS)return;try{localStorage.setItem('tb-lang',b.dataset.bhs)}catch(x){}b.focus();setLang(b.dataset.bhs)});
+addEventListener('storage',e=>{if(e.key==='tb-lang')setLang(e.newValue)}); // chosen in another tab
+if(BHS==='id')words();page();
 {const k=decodeURIComponent(location.hash.slice(1));F=node(k)?node(k).k:'g';trail=pathTo(F);render()}
 }
 </script>

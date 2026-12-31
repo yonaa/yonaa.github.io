@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -85,22 +86,22 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg aria-hidden="true" style="height:24px;width:auto;color:var(--strong)" viewBox="0 0 27 27" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M0 2.43682C0 1.091 1.091 0 2.43682 0C6.09787 0 8.6777 0.717092 10.4847 2.25791C12.1096 3.64348 12.7797 5.46967 13.2245 6.68185L13.2245 6.68203L13.2251 6.68359C13.2586 6.77496 13.2909 6.86283 13.3222 6.94676C13.8207 8.28418 14.1641 8.99183 14.8857 9.52932C15.6312 10.0847 17.1734 10.722 20.6643 10.722C22.0101 10.722 23.1011 11.813 23.1011 13.1588C23.1011 14.5047 22.0101 15.5957 20.6643 15.5957C16.6984 15.5957 13.9275 14.8928 11.9742 13.4377C9.99697 11.9649 9.25604 9.992 8.75544 8.64891C8.20263 7.16577 7.93184 6.48603 7.32242 5.96637C6.77176 5.49681 5.55014 4.87365 2.43682 4.87365C1.091 4.87365 0 3.78264 0 2.43682ZM7.57863 9.67224C6.65797 10.2305 5.17236 10.722 2.43682 10.722C1.091 10.722 0 11.813 0 13.1588C0 14.5047 1.091 15.5957 2.43682 15.5957C5.81311 15.5957 8.26302 14.9743 10.1595 13.8068C8.73055 12.4121 8.02121 10.8202 7.57863 9.67224ZM15.3605 7.92805C15.8951 7.28926 16.477 6.76198 17.2652 6.32102C18.5592 5.59707 20.6692 4.97112 24.4657 4.97112C25.8115 4.97112 26.9025 3.88012 26.9025 2.5343C26.9025 1.18848 25.8115 0.0974729 24.4657 0.0974729C20.172 0.0974729 17.1524 0.79959 14.8857 2.06774C14.2544 2.42091 13.7016 2.80747 13.2119 3.21141C13.9252 4.33112 14.3251 5.42963 14.5919 6.16257C14.6276 6.26056 14.6609 6.35202 14.6922 6.43612C14.9816 7.21267 15.1786 7.64864 15.3605 7.92805ZM11.3411 14.7836C10.3434 15.4598 9.22821 15.9825 7.96745 16.3552C7.62683 17.4843 7.26457 18.447 6.76722 19.2707C6.32684 20 5.83641 20.5017 5.24068 20.8392C4.64196 21.1783 3.77365 21.444 2.43682 21.444C1.091 21.444 0 22.535 0 23.8808C0 25.2267 1.091 26.3177 2.43682 26.3177C4.43844 26.3177 6.17144 25.9132 7.64288 25.0797C9.1173 24.2444 10.1659 23.0708 10.9393 21.7898C12.0079 20.02 12.6536 17.814 13.1872 15.8057C12.5231 15.5193 11.9084 15.1798 11.3411 14.7836Z"/></svg>Urai</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg aria-hidden="true" style="height:24px;width:auto;color:var(--strong)" viewBox="0 0 27 27" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M0 2.43682C0 1.091 1.091 0 2.43682 0C6.09787 0 8.6777 0.717092 10.4847 2.25791C12.1096 3.64348 12.7797 5.46967 13.2245 6.68185L13.2245 6.68203L13.2251 6.68359C13.2586 6.77496 13.2909 6.86283 13.3222 6.94676C13.8207 8.28418 14.1641 8.99183 14.8857 9.52932C15.6312 10.0847 17.1734 10.722 20.6643 10.722C22.0101 10.722 23.1011 11.813 23.1011 13.1588C23.1011 14.5047 22.0101 15.5957 20.6643 15.5957C16.6984 15.5957 13.9275 14.8928 11.9742 13.4377C9.99697 11.9649 9.25604 9.992 8.75544 8.64891C8.20263 7.16577 7.93184 6.48603 7.32242 5.96637C6.77176 5.49681 5.55014 4.87365 2.43682 4.87365C1.091 4.87365 0 3.78264 0 2.43682ZM7.57863 9.67224C6.65797 10.2305 5.17236 10.722 2.43682 10.722C1.091 10.722 0 11.813 0 13.1588C0 14.5047 1.091 15.5957 2.43682 15.5957C5.81311 15.5957 8.26302 14.9743 10.1595 13.8068C8.73055 12.4121 8.02121 10.8202 7.57863 9.67224ZM15.3605 7.92805C15.8951 7.28926 16.477 6.76198 17.2652 6.32102C18.5592 5.59707 20.6692 4.97112 24.4657 4.97112C25.8115 4.97112 26.9025 3.88012 26.9025 2.5343C26.9025 1.18848 25.8115 0.0974729 24.4657 0.0974729C20.172 0.0974729 17.1524 0.79959 14.8857 2.06774C14.2544 2.42091 13.7016 2.80747 13.2119 3.21141C13.9252 4.33112 14.3251 5.42963 14.5919 6.16257C14.6276 6.26056 14.6609 6.35202 14.6922 6.43612C14.9816 7.21267 15.1786 7.64864 15.3605 7.92805ZM11.3411 14.7836C10.3434 15.4598 9.22821 15.9825 7.96745 16.3552C7.62683 17.4843 7.26457 18.447 6.76722 19.2707C6.32684 20 5.83641 20.5017 5.24068 20.8392C4.64196 21.1783 3.77365 21.444 2.43682 21.444C1.091 21.444 0 22.535 0 23.8808C0 25.2267 1.091 26.3177 2.43682 26.3177C4.43844 26.3177 6.17144 25.9132 7.64288 25.0797C9.1173 24.2444 10.1659 23.0708 10.9393 21.7898C12.0079 20.02 12.6536 17.814 13.1872 15.8057C12.5231 15.5193 11.9084 15.1798 11.3411 14.7836Z"/></svg>Urai</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Telusuri kenapa target meleset, sampai ke sumbernya</h1>
   <p class="lead">Untuk manajemen holding dan anak perusahaan. Mulai dari satu angka grup, ikuti penyebab terbesarnya, dan temukan bagian yang perlu dibenahi.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Peta grup: enam anak perusahaan mengelilingi angka EBITDA grup, dengan penyebab terbesar ditandai garis tebal"></picture>
 </div>
 <section class="w">
   <h2>Dari pertanyaan ke keputusan</h2>
   <div class="f"><div><h3>Rapat habis untuk mencari penyebab</h3><p>Setiap angka menunjukkan apa yang memengaruhinya dan seberapa besar porsinya. Ikuti garis tebal, dan Anda sampai ke penyebab terbesar.</p></div>
-    <picture><source srcset="img/sebab-light.webp" media="(prefers-color-scheme:light)"><img src="img/sebab-dark.webp" width="2304" height="1351" loading="lazy" alt="Peta sebab untuk efektivitas mesin, dengan downtime sebagai penyebab terbesar"></picture></div>
+    <picture><source srcset="img/sebab-light.webp" media="(prefers-color-scheme:light)"><img src="img/sebab-dark.webp" width="2304" height="1351" loading="lazy" alt="Peta sebab untuk efektivitas mesin, dengan mesin berhenti sebagai penyebab terbesar"></picture></div>
   <div class="f"><div><h3>Perbaikan dipilih berdasarkan perasaan</h3><p>Geser seberapa besar satu masalah dibenahi, lalu lihat perkiraan dampaknya pada angka di atasnya. Hitungannya sederhana, untuk membandingkan pilihan.</p></div>
-    <picture><source srcset="img/rencana-light.webp" media="(prefers-color-scheme:light)"><img src="img/rencana-dark.webp" width="1080" height="832" loading="lazy" alt="Tab Strategy: rantai sebab dengan penggeser dan perkiraan hasil"></picture></div>
+    <picture><source srcset="img/rencana-light.webp" media="(prefers-color-scheme:light)"><img src="img/rencana-dark.webp" width="1080" height="832" loading="lazy" alt="Tab Strategi: rantai sebab dengan penggeser dan perkiraan hasil"></picture></div>
   <div class="f"><div><h3>Laporan panjang, kesimpulannya terkubur</h3><p>Ringkasan singkat menjelaskan posisi sekarang, penyebab terbesar, dan rencana yang berjalan. Siap dibaca sebelum rapat.</p></div>
-    <picture><source srcset="img/ringkas-light.webp" media="(prefers-color-scheme:light)"><img src="img/ringkas-dark.webp" width="1080" height="832" loading="lazy" alt="Tab Summary: ringkasan tertulis dan daftar penyebab terbesar"></picture></div>
+    <picture><source srcset="img/ringkas-light.webp" media="(prefers-color-scheme:light)"><img src="img/ringkas-dark.webp" width="1080" height="832" loading="lazy" alt="Tab Ringkasan: ringkasan tertulis dan daftar penyebab terbesar"></picture></div>
 </section>
 <section class="w">
   <h2>Setiap orang melihat sesuai haknya</h2>
@@ -111,13 +112,58 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 <section class="w">
   <h2>Coba ini di demo</h2>
   <ol class="g"><li class="c"><h3>Ikuti garis tebal</h3><p>Ketuk titik bercincin untuk masuk ke penyebab terbesar, lalu ulangi.</p></li>
-  <li class="c"><h3>Buka tab Strategy</h3><p>Geser garis di satu kartu dan lihat hasil rencananya berubah.</p></li>
-  <li class="c"><h3>Ganti Holding team di atas</h3><p>Pilih Company staff dan lihat data mana yang terkunci.</p></li></ol>
+  <li class="c"><h3>Buka tab Strategi</h3><p>Geser garis di satu kartu dan lihat hasil rencananya berubah.</p></li>
+  <li class="c"><h3>Ganti Tim holding di atas</h3><p>Pilih Staf perusahaan dan lihat data mana yang terkunci.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk grup Anda?</h2>
   <p>Ini demo konsep. Di perusahaan Anda, hubungan sebab dan porsinya disepakati dulu bersama tim, lalu diisi dengan data Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+(() => { const EN = {
+ "Urai · telusuri kenapa target meleset": "Urai · trace why a target is missed",
+ "Telusuri kenapa target meleset, sampai ke sumbernya": "Trace why a target is missed, down to its source",
+ "Untuk manajemen holding dan anak perusahaan. Mulai dari satu angka grup, ikuti penyebab terbesarnya, dan temukan bagian yang perlu dibenahi.": "For management of a holding and its subsidiaries. Start from one group figure, follow its biggest cause, and find the part that needs fixing.",
+ "Buka demo": "Open the demo",
+ "Langsung bisa dicoba, tanpa mendaftar.": "Try it right away, no sign-up.",
+ "Peta grup: enam anak perusahaan mengelilingi angka EBITDA grup, dengan penyebab terbesar ditandai garis tebal": "Group map: six subsidiaries around the group EBITDA figure, with the biggest cause marked by a thick line",
+ "Dari pertanyaan ke keputusan": "From question to decision",
+ "Rapat habis untuk mencari penyebab": "Meetings are spent looking for the cause",
+ "Setiap angka menunjukkan apa yang memengaruhinya dan seberapa besar porsinya. Ikuti garis tebal, dan Anda sampai ke penyebab terbesar.": "Every figure shows what drives it and how large each share is. Follow the thick line and you reach the biggest cause.",
+ "Peta sebab untuk efektivitas mesin, dengan mesin berhenti sebagai penyebab terbesar": "Cause map for equipment effectiveness, with downtime as the biggest cause",
+ "Perbaikan dipilih berdasarkan perasaan": "Fixes are chosen on gut feeling",
+ "Geser seberapa besar satu masalah dibenahi, lalu lihat perkiraan dampaknya pada angka di atasnya. Hitungannya sederhana, untuk membandingkan pilihan.": "Drag how much of one problem gets fixed, then see the estimated effect on the figures above it. The sums are simple, meant for comparing options.",
+ "Tab Strategi: rantai sebab dengan penggeser dan perkiraan hasil": "Strategy tab: a chain of causes with sliders and an estimated result",
+ "Laporan panjang, kesimpulannya terkubur": "Long reports bury the conclusion",
+ "Ringkasan singkat menjelaskan posisi sekarang, penyebab terbesar, dan rencana yang berjalan. Siap dibaca sebelum rapat.": "A short summary explains where things stand, the biggest cause and the plans under way. Ready to read before the meeting.",
+ "Tab Ringkasan: ringkasan tertulis dan daftar penyebab terbesar": "Summary tab: a written brief and a list of the biggest causes",
+ "Setiap orang melihat sesuai haknya": "Everyone sees what they are allowed to",
+ "Direksi holding": "Holding directors",
+ "Seluruh grup, termasuk masalah yang menular antarperusahaan.": "The whole group, including problems that spread between companies.",
+ "Direksi anak perusahaan": "Subsidiary directors",
+ "Data lengkap perusahaannya, tanpa angka rahasia perusahaan lain.": "Full data of their own company, without the confidential figures of others.",
+ "Kepala fungsi dan staf": "Function heads and staff",
+ "Angka di bidangnya. Data terbatas tampil dengan gembok.": "Figures in their own field. Restricted data shows a lock.",
+ "Coba ini di demo": "Try this in the demo",
+ "Ikuti garis tebal": "Follow the thick line",
+ "Ketuk titik bercincin untuk masuk ke penyebab terbesar, lalu ulangi.": "Tap the ringed dot to go into the biggest cause, then repeat.",
+ "Buka tab Strategi": "Open the Strategy tab",
+ "Geser garis di satu kartu dan lihat hasil rencananya berubah.": "Drag the line on one card and watch the plan result change.",
+ "Ganti Tim holding di atas": "Change Holding team at the top",
+ "Pilih Staf perusahaan dan lihat data mana yang terkunci.": "Pick Company staff and see which data is locked.",
+ "Cocok untuk grup Anda?": "Right for your group?",
+ "Ini demo konsep. Di perusahaan Anda, hubungan sebab dan porsinya disepakati dulu bersama tim, lalu diisi dengan data Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. In your company, the causes and their shares are first agreed with the team, then filled with your data. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The companies, people and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); }); document.title = e ? EN[J] : J;
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
