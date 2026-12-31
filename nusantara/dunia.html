@@ -51,7 +51,7 @@ header a.b{display:inline-flex;align-items:center;text-decoration:none;color:var
 table{border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);min-width:120px}th{color:var(--strong)}th small{display:block;font-weight:400}.nt{max-width:760px;margin-top:28px}
 @media(max-width:860px){.wrap{padding:18px 14px 32px}.wrap h2{font-size:22px}#tr{width:auto}.nd{display:block}.ch{margin:12px 0 0 16px;gap:12px}.al .cd{width:100%}#pg a{padding:0 6px;font-size:14px}.wrap .p{white-space:normal;text-align:left;padding:8px 14px}}
 </style></head><body>
-<header><h1 data-t="ttl"></h1><nav id="pg"><a class="b" href="index.html" data-t="p0"></a><a class="b" aria-current="page" href="dunia.html" data-t="p1"></a></nav><div class="sw" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button></div><button class="b" id="th" type="button"></button></header>
+<header><h1 data-t="ttl"></h1><nav id="pg"><a class="b" href="index.html" data-t="p0"></a><a class="b" aria-current="page" href="dunia.html" data-t="p1"></a><a class="b" href="agama.html" data-t="p2"></a><a class="b" href="cerita.html" data-t="p3"></a></nav><div class="sw" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button></div><button class="b" id="th" type="button"></button></header>
 <main><section id="tl"><div id="top" aria-live="polite"></div><svg id="ax" aria-hidden="true"></svg><div id="st"><svg id="v" role="group"></svg></div>
 <div id="ctl"><label><span data-t="year"></span><input id="mo" type="range" step="1"></label><span id="win"></span><button class="b" type="button" id="out" data-z="1.6">−</button><button class="b" type="button" id="in" data-z="0.625">+</button></div></section>
 <aside id="pn"></aside><div id="why" hidden></div></main>
@@ -59,7 +59,7 @@ table{border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-ali
 const $=i=>document.getElementById(i),by=k=>P.find(p=>p.k===k),ls={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const{ISL,FULL,WIN,REL}=CONF,LAB={on:['on this list existed','di daftar ini berdiri'],c:['Centre','Pusat'],r:['Religion','Agama'],p:['Came from','Penerus dari'],k:['Followed by','Dilanjutkan oleh'],...CONF.lab},SPAN=FULL[1]-FULL[0];
 let en=ls.get('tb-lang')==='en',win=[...FULL],mom=CONF.mom,S=by(CONF.first),W=0,drag=null;
-const L=(e,i)=>en?e:i,TXT={ttl:CONF.ttl,year:['Year','Tahun'],p0:['Nusantara','Nusantara'],p1:['World','Dunia']};
+const L=(e,i)=>en?e:i,TXT={ttl:CONF.ttl,year:['Year','Tahun'],p0:['Nusantara','Nusantara'],p1:['World','Dunia'],p2:['Religions','Agama'],p3:['Stories','Cerita']};
 // years before our era are negative numbers; there is no year 0
 const yr=t=>t<0?`${-t} ${L('BCE','SM')}`:t>=2026?L('now','sekarang'):String(t||1);
 const ab=()=>L('about ','sekitar '),span=p=>p.u.includes('x')?L('age unknown, still alive today','umur tidak diketahui, masih ada sekarang'):`${p.u.includes('a')?ab():''}${yr(p.a)} ${L('to','sampai')} ${p.u.includes('b')?ab():''}${yr(p.b)}`,cap=s=>s[0].toUpperCase()+s.slice(1);
