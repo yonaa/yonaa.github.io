@@ -34,7 +34,7 @@ body{background:var(--canvas);color:var(--text);font:400 17px/1.55 'Libre Frankl
 h1,h2,h3{color:var(--strong);text-wrap:balance}
 h1{font-size:clamp(34px,5.2vw,58px);line-height:1.1;letter-spacing:-.02em;max-width:19ch}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.2;letter-spacing:-.01em}
-.top{padding-top:clamp(48px,8vw,104px);padding-bottom:clamp(28px,4vw,44px)}
+.top{padding-top:clamp(76px,8vw,104px);padding-bottom:clamp(28px,4vw,44px)}
 .top p{font-size:clamp(18px,2vw,20px);max-width:56ch;margin-top:20px}
 nav{position:sticky;top:0;z-index:2;background:var(--canvas);border-bottom:1px solid var(--line)}
 nav .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
@@ -69,11 +69,33 @@ footer p{max-width:70ch}
 .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid var(--accent-g);border-radius:10px;color:var(--accent);font-weight:600;font-size:16px;text-decoration:none}.go:hover{background:var(--asoft)}.top .go{margin-bottom:24px}.next{padding-top:clamp(44px,6vw,72px)}
 .top{position:relative}#th{position:absolute;top:18px;right:24px}
 #th{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:auto;padding:0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer}
-@media(max-width:640px){#th{right:16px}}
+#lg{position:absolute;top:18px;right:76px;display:flex;border:1px solid var(--line);border-radius:10px}
+#lg button{min-width:44px;height:42px;padding:0 10px;background:none;border:0;border-radius:9px;color:var(--muted);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#lg button:hover{color:var(--accent)}#lg [aria-pressed=true]{background:var(--asoft);color:var(--accent)}
+#lg button:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+html[lang=id] span[lang=en],html[lang=en] span[lang=id]{display:none}
+@media(max-width:640px){#th{right:16px}#lg{right:68px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
 </style>
 <script>
+// Language: the same choice (tb-lang) as in the demos. ?lang=en in a link opens the page in English.
+(() => {
+  const K = 'tb-lang', T = { id: 'Demo lainnya', en: 'More demos' }, root = document.documentElement;
+  const read = () => { try { return localStorage.getItem(K) === 'en' ? 'en' : 'id'; } catch { return 'id'; } }, keep = l => { try { localStorage.setItem(K, l); } catch { } };
+  const set = l => {
+    root.lang = l; document.title = T[l];
+    document.querySelectorAll('#lg button').forEach(b => b.setAttribute('aria-pressed', b.lang === l));
+    document.querySelector('nav')?.setAttribute('aria-label', l === 'en' ? 'Areas' : 'Bidang');
+    document.querySelectorAll('a.card').forEach(a => { a.href = a.dataset.p + (l === 'en' ? 'demo/' : ''); }); // the introductions are in Indonesian only, so English goes straight to the demo
+    dispatchEvent(new Event('bahasa'));
+  };
+  const asked = new URLSearchParams(location.search).get('lang'); let now = asked === 'en' || asked === 'id' ? asked : read(); if (asked === now) keep(now);
+  root.lang = now;
+  addEventListener('DOMContentLoaded', () => { set(now); document.getElementById('lg').onclick = e => { const b = e.target.closest('button'); if (b) { keep(now = b.lang); set(now); } }; });
+  addEventListener('pageshow', e => { if (e.persisted) set(now = read()); });
+  addEventListener('storage', e => { if (e.key === K) set(now = read()); });
+})();
 (() => {
   const K = 'intro-theme', Q = '(prefers-color-scheme:light)', os = matchMedia(Q), rules = [...document.styleSheets].flatMap(s => [...s.cssRules]).filter(r => r.media && /prefers-color-scheme/.test(r.media.mediaText));
   const saved = () => { try { return localStorage.getItem(K); } catch { return null; } };
@@ -84,8 +106,8 @@ footer p{max-width:70ch}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const en = document.documentElement.lang === 'en', key = light() + (en ? 'en' : 'id'); if (b.dataset.l === key) return; b.dataset.l = key;
+    b.setAttribute('aria-label', en ? (light() ? 'Switch to dark mode' : 'Switch to light mode') : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
   set();
@@ -93,63 +115,63 @@ footer p{max-width:70ch}
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
   addEventListener('storage', e => { if (e.key === K) { now = saved(); set(); } });
-  os.addEventListener('change', set);
+  os.addEventListener('change', set); addEventListener('bahasa', set);
 })();
 </script>
 </head>
 <body>
-<header class="w top"><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="go" href="./">← Demo utama</a><h1>Demo lainnya</h1>
-<p>Ada 18 demo lagi untuk kebutuhan yang lebih khusus. Semuanya juga bisa langsung dicoba di browser, tanpa mendaftar.</p></header>
-<nav aria-label="Bidang"><div class="w"><a href="#operasi">Operasi dan lapangan</a><a href="#penjualan">Penjualan dan pengadaan</a><a href="#karyawan">Karyawan dan pelatihan</a><a href="#keputusan">Analisis dan keputusan</a></div></nav>
+<header class="w top"><div id="lg" role="group" aria-label="Bahasa / Language"><button type="button" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" lang="en" aria-label="English">EN</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="go" href="./"><span lang="id">← Demo utama</span><span lang="en">← Main demos</span></a><h1><span lang="id">Demo lainnya</span><span lang="en">More demos</span></h1>
+<p><span lang="id">Ada 18 demo lagi untuk kebutuhan yang lebih khusus. Semuanya juga bisa langsung dicoba di browser, tanpa mendaftar.</span><span lang="en">18 more demos for more specific needs. They also run right in your browser, without signing up.</span></p></header>
+<nav aria-label="Bidang"><div class="w"><a href="#operasi"><span lang="id">Operasi dan lapangan</span><span lang="en">Operations and field work</span></a><a href="#penjualan"><span lang="id">Penjualan dan pengadaan</span><span lang="en">Sales and purchasing</span></a><a href="#karyawan"><span lang="id">Karyawan dan pelatihan</span><span lang="en">Staff and training</span></a><a href="#keputusan"><span lang="id">Analisis dan keputusan</span><span lang="en">Analysis and decisions</span></a></div></nav>
 <main>
-<section class="w" id="operasi"><h2>Operasi dan lapangan</h2><ul>
-<li class="b"><a class="card" href="/dapur-raya/"><picture><source srcset="img/dapur-raya-light.webp" media="(prefers-color-scheme:light)"><img src="img/dapur-raya-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Dapur Raya</span><h3>Tahu dapur mana yang bermasalah sebelum pelanggan menelepon</h3><p>Untuk perusahaan katering dengan banyak dapur.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/alur-kerja/"><picture><source srcset="img/alur-kerja-light.webp" media="(prefers-color-scheme:light)"><img src="img/alur-kerja-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">AlurKerja</span><h3>Tahu di mana pekerjaan menunggu, sebelum menambah orang</h3><p>Untuk gudang, klinik, dan pabrik.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/pit-flow/"><picture><source srcset="img/pit-flow-light.webp" media="(prefers-color-scheme:light)"><img src="img/pit-flow-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">PitFlow</span><h3>Coba rencana shift di layar, sebelum mencobanya di tambang</h3><p>Untuk perencana dan manajer operasi tambang terbuka.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="d"><a class="card" href="/sld-review/"><picture><source srcset="img/sld-review-light.webp" media="(prefers-color-scheme:light)"><img src="img/sld-review-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">SLD Review</span><h3>AI menandai simbol di gambar listrik, tim Anda yang memastikan</h3><p>Untuk perusahaan listrik dan tim teknik.</p><span class="l">Indonesia dan Inggris</span></a></li>
+<section class="w" id="operasi"><h2><span lang="id">Operasi dan lapangan</span><span lang="en">Operations and field work</span></h2><ul>
+<li class="b"><a class="card" href="/dapur-raya/" data-p="/dapur-raya/"><picture><source srcset="img/dapur-raya-light.webp" media="(prefers-color-scheme:light)"><img src="img/dapur-raya-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Dapur Raya</span><h3><span lang="id">Tahu dapur mana yang bermasalah sebelum pelanggan menelepon</span><span lang="en">Know which kitchen has a problem before the customer calls</span></h3><p><span lang="id">Untuk perusahaan katering dengan banyak dapur.</span><span lang="en">For catering companies with many kitchens.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/alur-kerja/" data-p="/alur-kerja/"><picture><source srcset="img/alur-kerja-light.webp" media="(prefers-color-scheme:light)"><img src="img/alur-kerja-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">AlurKerja</span><h3><span lang="id">Tahu di mana pekerjaan menunggu, sebelum menambah orang</span><span lang="en">Know where work is waiting before you add people</span></h3><p><span lang="id">Untuk gudang, klinik, dan pabrik.</span><span lang="en">For warehouses, clinics and factories.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/pit-flow/" data-p="/pit-flow/"><picture><source srcset="img/pit-flow-light.webp" media="(prefers-color-scheme:light)"><img src="img/pit-flow-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">PitFlow</span><h3><span lang="id">Coba rencana shift di layar, sebelum mencobanya di tambang</span><span lang="en">Try a shift plan on screen before you try it in the mine</span></h3><p><span lang="id">Untuk perencana dan manajer operasi tambang terbuka.</span><span lang="en">For planners and operations managers of open pit mines.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="d"><a class="card" href="/sld-review/" data-p="/sld-review/"><picture><source srcset="img/sld-review-light.webp" media="(prefers-color-scheme:light)"><img src="img/sld-review-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">SLD Review</span><h3><span lang="id">AI menandai simbol di gambar listrik, tim Anda yang memastikan</span><span lang="en">AI marks the symbols in electrical drawings, your team confirms them</span></h3><p><span lang="id">Untuk perusahaan listrik dan tim teknik.</span><span lang="en">For electrical companies and engineering teams.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
 </ul></section>
-<section class="w" id="penjualan"><h2>Penjualan dan pengadaan</h2><ul>
-<li class="b"><a class="card" href="/promo-lens/"><picture><source srcset="img/promo-lens-light.webp" media="(prefers-color-scheme:light)"><img src="img/promo-lens-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Promo Lens</span><h3>Promo ramai belum tentu untung. Cek dulu sebelum mengulang</h3><p>Untuk tim dagang ritel.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="d"><a class="card" href="/gaid/"><picture><source srcset="img/gaid-light.webp" media="(prefers-color-scheme:light)"><img src="img/gaid-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Gaid</span><h3>Kirim rencana perjalanan yang benar-benar bisa dijalani</h3><p>Untuk travel agent dan operator tur.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="d"><a class="card" href="/jamuan/"><picture><source srcset="img/jamuan-light.webp" media="(prefers-color-scheme:light)"><img src="img/jamuan-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Jamuan</span><h3>Tahu acara mana yang untung sebelum diterima</h3><p>Untuk restoran yang menerima acara.</p><span class="l">Indonesia dan Inggris</span></a></li>
+<section class="w" id="penjualan"><h2><span lang="id">Penjualan dan pengadaan</span><span lang="en">Sales and purchasing</span></h2><ul>
+<li class="b"><a class="card" href="/promo-lens/" data-p="/promo-lens/"><picture><source srcset="img/promo-lens-light.webp" media="(prefers-color-scheme:light)"><img src="img/promo-lens-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Promo Lens</span><h3><span lang="id">Promo ramai belum tentu untung. Cek dulu sebelum mengulang</span><span lang="en">A busy promotion is not always a profitable one. Check before you repeat it</span></h3><p><span lang="id">Untuk tim dagang ritel.</span><span lang="en">For retail trading teams.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="d"><a class="card" href="/gaid/" data-p="/gaid/"><picture><source srcset="img/gaid-light.webp" media="(prefers-color-scheme:light)"><img src="img/gaid-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Gaid</span><h3><span lang="id">Kirim rencana perjalanan yang benar-benar bisa dijalani</span><span lang="en">Send travel plans that people can really follow</span></h3><p><span lang="id">Untuk travel agent dan operator tur.</span><span lang="en">For travel agents and tour operators.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="d"><a class="card" href="/jamuan/" data-p="/jamuan/"><picture><source srcset="img/jamuan-light.webp" media="(prefers-color-scheme:light)"><img src="img/jamuan-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Jamuan</span><h3><span lang="id">Tahu acara mana yang untung sebelum diterima</span><span lang="en">Know which events make money before you accept them</span></h3><p><span lang="id">Untuk restoran yang menerima acara.</span><span lang="en">For restaurants that host events.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
 </ul></section>
-<section class="w" id="karyawan"><h2>Karyawan dan pelatihan</h2><ul>
-<li class="b"><a class="card" href="/careers-portal/"><picture><source srcset="img/careers-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/careers-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Careers Portal</span><h3>Jangan kehilangan pelamar bagus karena terlalu lama menunggu</h3><p>Untuk tim rekrutmen.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/time-blocking/"><picture><source srcset="img/time-blocking-light.webp" media="(prefers-color-scheme:light)"><img src="img/time-blocking-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Time Blocking</span><h3>Sisakan waktu untuk pekerjaan penting, sebelum minggunya penuh</h3><p>Untuk tim yang kalendernya penuh rapat.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/kelana/"><picture><source srcset="img/kelana-light.webp" media="(prefers-color-scheme:light)"><img src="img/kelana-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Kelana</span><h3>Ujian kompetensi tetap jalan, walau internet di lokasi putus</h3><p>Untuk perusahaan dengan banyak depot atau cabang.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/silabus/"><picture><source srcset="img/silabus-light.webp" media="(prefers-color-scheme:light)"><img src="img/silabus-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Silabus</span><h3>Tahu kurikulum macet di meja siapa, sebelum kelasnya dibuka</h3><p>Untuk tim pelatihan perusahaan.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/rekanan-studio/"><picture><source srcset="img/rekanan-studio-light.webp" media="(prefers-color-scheme:light)"><img src="img/rekanan-studio-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Rekanan Studio</span><h3>Tahu pekerjaan mana yang belum ada orangnya</h3><p>Untuk studio kecil yang bekerja dengan banyak freelancer.</p><span class="l">Indonesia dan Inggris</span></a></li>
+<section class="w" id="karyawan"><h2><span lang="id">Karyawan dan pelatihan</span><span lang="en">Staff and training</span></h2><ul>
+<li class="b"><a class="card" href="/careers-portal/" data-p="/careers-portal/"><picture><source srcset="img/careers-portal-light.webp" media="(prefers-color-scheme:light)"><img src="img/careers-portal-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Careers Portal</span><h3><span lang="id">Jangan kehilangan pelamar bagus karena terlalu lama menunggu</span><span lang="en">Do not lose good applicants because they waited too long</span></h3><p><span lang="id">Untuk tim rekrutmen.</span><span lang="en">For recruitment teams.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/time-blocking/" data-p="/time-blocking/"><picture><source srcset="img/time-blocking-light.webp" media="(prefers-color-scheme:light)"><img src="img/time-blocking-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Time Blocking</span><h3><span lang="id">Sisakan waktu untuk pekerjaan penting, sebelum minggunya penuh</span><span lang="en">Keep time for important work before the week fills up</span></h3><p><span lang="id">Untuk tim yang kalendernya penuh rapat.</span><span lang="en">For teams with calendars full of meetings.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/kelana/" data-p="/kelana/"><picture><source srcset="img/kelana-light.webp" media="(prefers-color-scheme:light)"><img src="img/kelana-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Kelana</span><h3><span lang="id">Ujian kompetensi tetap jalan, walau internet di lokasi putus</span><span lang="en">Competency exams keep running, even when the site loses its internet</span></h3><p><span lang="id">Untuk perusahaan dengan banyak depot atau cabang.</span><span lang="en">For companies with many depots or branches.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/silabus/" data-p="/silabus/"><picture><source srcset="img/silabus-light.webp" media="(prefers-color-scheme:light)"><img src="img/silabus-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Silabus</span><h3><span lang="id">Tahu kurikulum macet di meja siapa, sebelum kelasnya dibuka</span><span lang="en">Know whose desk a curriculum is stuck on before the class opens</span></h3><p><span lang="id">Untuk tim pelatihan perusahaan.</span><span lang="en">For company training teams.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/rekanan-studio/" data-p="/rekanan-studio/"><picture><source srcset="img/rekanan-studio-light.webp" media="(prefers-color-scheme:light)"><img src="img/rekanan-studio-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Rekanan Studio</span><h3><span lang="id">Tahu pekerjaan mana yang belum ada orangnya</span><span lang="en">Know which jobs still have nobody assigned</span></h3><p><span lang="id">Untuk studio kecil yang bekerja dengan banyak freelancer.</span><span lang="en">For small studios that work with many freelancers.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
 </ul></section>
-<section class="w" id="keputusan"><h2>Analisis dan keputusan</h2><ul>
-<li class="b"><a class="card" href="/tuntas/"><picture><source srcset="img/tuntas-light.webp" media="(prefers-color-scheme:light)"><img src="img/tuntas-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Tuntas</span><h3>Satu perkara, dari kabar sampai keputusan</h3><p>Untuk pimpinan dan tim yang menangani masalah lintas perusahaan.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/cakrawala/"><picture><source srcset="img/cakrawala-light.webp" media="(prefers-color-scheme:light)"><img src="img/cakrawala-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Cakrawala</span><h3>Tahu apa kata orang, dan apa yang sebenarnya terjadi</h3><p>Untuk holding yang ingin tahu apa kata orang tentang perusahaannya.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/usut/"><picture><source srcset="img/usut-light.webp" media="(prefers-color-scheme:light)"><img src="img/usut-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Usut</span><h3>Periksa pemasok sebelum membayar</h3><p>Untuk tim audit dan pengadaan yang harus memastikan pemasoknya benar.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="b"><a class="card" href="/selisik/"><picture><source srcset="img/selisik-light.webp" media="(prefers-color-scheme:light)"><img src="img/selisik-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Selisik</span><h3>Putuskan dengan bukti, bukan firasat</h3><p>Untuk perusahaan yang harus memilih pemasok, mitra, atau langkah berikutnya.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/nalar-studio/"><picture><source srcset="img/nalar-studio-light.webp" media="(prefers-color-scheme:light)"><img src="img/nalar-studio-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Nalar Studio</span><h3>Tahu seberapa yakin sebuah kesimpulan, sebelum dijalankan</h3><p>Untuk tim yang mengambil keputusan dari data.</p><span class="l">Indonesia dan Inggris</span></a></li>
-<li class="s"><a class="card" href="/tayang/"><picture><source srcset="img/tayang-light.webp" media="(prefers-color-scheme:light)"><img src="img/tayang-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">Tayang</span><h3>Lihat kapan penonton pindah, dan siapa yang pindah</h3><p>Untuk stasiun TV, biro iklan, dan pengiklan.</p><span class="l">Indonesia dan Inggris</span></a></li>
+<section class="w" id="keputusan"><h2><span lang="id">Analisis dan keputusan</span><span lang="en">Analysis and decisions</span></h2><ul>
+<li class="b"><a class="card" href="/tuntas/" data-p="/tuntas/"><picture><source srcset="img/tuntas-light.webp" media="(prefers-color-scheme:light)"><img src="img/tuntas-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Tuntas</span><h3><span lang="id">Satu perkara, dari kabar sampai keputusan</span><span lang="en">One case, from first news to decision</span></h3><p><span lang="id">Untuk pimpinan dan tim yang menangani masalah lintas perusahaan.</span><span lang="en">For leaders and teams who handle problems across companies.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/cakrawala/" data-p="/cakrawala/"><picture><source srcset="img/cakrawala-light.webp" media="(prefers-color-scheme:light)"><img src="img/cakrawala-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Cakrawala</span><h3><span lang="id">Tahu apa kata orang, dan apa yang sebenarnya terjadi</span><span lang="en">Know what people say, and what is really happening</span></h3><p><span lang="id">Untuk holding yang ingin tahu apa kata orang tentang perusahaannya.</span><span lang="en">For holding groups that want to know what people say about their companies.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/usut/" data-p="/usut/"><picture><source srcset="img/usut-light.webp" media="(prefers-color-scheme:light)"><img src="img/usut-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Usut</span><h3><span lang="id">Periksa pemasok sebelum membayar</span><span lang="en">Check a supplier before you pay</span></h3><p><span lang="id">Untuk tim audit dan pengadaan yang harus memastikan pemasoknya benar.</span><span lang="en">For audit and purchasing teams who must be sure a supplier is genuine.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="b"><a class="card" href="/selisik/" data-p="/selisik/"><picture><source srcset="img/selisik-light.webp" media="(prefers-color-scheme:light)"><img src="img/selisik-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Selisik</span><h3><span lang="id">Putuskan dengan bukti, bukan firasat</span><span lang="en">Decide with evidence, not a hunch</span></h3><p><span lang="id">Untuk perusahaan yang harus memilih pemasok, mitra, atau langkah berikutnya.</span><span lang="en">For companies choosing a supplier, a partner or their next step.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/nalar-studio/" data-p="/nalar-studio/"><picture><source srcset="img/nalar-studio-light.webp" media="(prefers-color-scheme:light)"><img src="img/nalar-studio-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Nalar Studio</span><h3><span lang="id">Tahu seberapa yakin sebuah kesimpulan, sebelum dijalankan</span><span lang="en">Know how certain a conclusion is before you act on it</span></h3><p><span lang="id">Untuk tim yang mengambil keputusan dari data.</span><span lang="en">For teams that make decisions from data.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
+<li class="s"><a class="card" href="/tayang/" data-p="/tayang/"><picture><source srcset="img/tayang-light.webp" media="(prefers-color-scheme:light)"><img src="img/tayang-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">Tayang</span><h3><span lang="id">Lihat kapan penonton pindah, dan siapa yang pindah</span><span lang="en">See when viewers switch channels, and who they are</span></h3><p><span lang="id">Untuk stasiun TV, biro iklan, dan pengiklan.</span><span lang="en">For TV stations, ad agencies and advertisers.</span></p><span class="l"><span lang="id">Indonesia dan Inggris</span><span lang="en">English and Indonesian</span></span></a></li>
 </ul></section>
-<div class="w next"><a class="go" href="./">← Kembali ke demo utama</a></div>
+<div class="w next"><a class="go" href="./"><span lang="id">← Kembali ke demo utama</span><span lang="en">← Back to the main demos</span></a></div>
 </main>
 <script>addEventListener("pageshow",()=>{try{sessionStorage.daftar=/lainnya/.test(location.pathname)?"lainnya.html":""}catch{}})</script>
-<footer class="w"><p>Semua ini demo konsep. Perusahaan, orang, dan angkanya fiktif. Kalau ada yang menarik, balas pesan orang yang mengirim tautan ini.</p></footer>
+<footer class="w"><p><span lang="id">Semua ini demo konsep. Perusahaan, orang, dan angkanya fiktif. Kalau ada yang menarik, balas pesan orang yang mengirim tautan ini.</span><span lang="en">These are concept demos. The companies, people and numbers are fictional. If something interests you, reply to the person who sent you this link.</span></p></footer>
 <script>
 // Pointer glow for the cards, after MagicBento (React Bits). Idle when nothing moves; without it the cards keep a plain hover outline.
 (() => {
