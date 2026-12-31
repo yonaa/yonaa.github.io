@@ -252,7 +252,7 @@ html,body{height:100%}body{overflow:hidden}
 #view .dl{grid-template-columns:1fr 1fr;gap:14px 12px}#view .dl>div{position:relative;grid-column:1/-1}#view .dl>.half{grid-column:auto}
 #view .dl dt{margin:0}#view .dl dd{color:var(--strong);font-size:16px;font-weight:500}#view .dl .i{padding-left:42px;min-height:44px}#view .dl .i dt svg{position:absolute;left:2px;top:9px;color:var(--muted)}
 .dl .btn{position:absolute;right:0;bottom:0}
-.lastatt .list li{border:0;padding:8px 0}.hc{color:var(--c)}.lastatt .list li>span>svg{display:block}
+.lastatt .list li{border:0;padding:8px 0}.lastatt .list li>span>svg{display:block}
 .btn.full{width:100%}.pop.full{left:0;right:0;max-width:none!important}
 .fpop{width:320px;padding:10px 12px 12px}#phone .fpop button{width:auto;flex-direction:row}
 .fpop .over{padding:6px 0}.fpop .chip{all:unset;cursor:pointer;min-height:32px!important;padding:0 11px!important;border:1px solid var(--line2);border-radius:30px;display:inline-flex!important;align-items:center;font-size:13px;font-weight:600;gap:5px!important}
@@ -418,14 +418,14 @@ EMP.forEach((e, ei) => {
     if (!today && r < .05) return { d, kind: 'sick', note: 'Sick (letter attached)' };
     const type = wfhOk && (dow(d) === 5 || R() < .12) ? 'WFH' : e.dept === 'Sales' && R() < .25 ? 'Field' : 'Office';
     const late = R() > punctual ? ri(3, 48) : -ri(2, 25), inM = of.shift[0] + late, outM = of.shift[1] + ri(-5, 70);
-    if (today) { if (inM > NOW_MIN || (ei % 11 === 3)) return { d, kind: 'none' }; return { d, kind: 'in', type, inM, health: 'Healthy', zone: type === 'Office' ? 'Inside' : 'Outside' }; }
-    return { d, kind: 'in', type, inM, outM, health: R() < .04 ? 'Unwell' : 'Healthy', zone: type === 'Office' ? 'Inside' : 'Outside' };
+    if (today) { if (inM > NOW_MIN || (ei % 11 === 3)) return { d, kind: 'none' }; return { d, kind: 'in', type, inM, zone: type === 'Office' ? 'Inside' : 'Outside' }; }
+    R(); // unused draw: keeps the rest of the invented data as it was
+    return { d, kind: 'in', type, inM, outM, zone: type === 'Office' ? 'Inside' : 'Outside' };
   });
 });
 ATT[ME] = ATT[ME].filter(a => a.d !== TODAY_S).concat({ d: TODAY_S, kind: 'none' }); // the demo user has not clocked in yet
 ATT[ME].filter(a => a.kind === 'in' && a.d < TODAY_S).slice(-9).filter((a, i) => i % 4 === 1).forEach((a, i) => { a.inM = 8 * 60 + 30 + [14, 27, 9][i]; }); // a few late days for the demo user
 const todayOf = id => ATT[id].find(a => a.d === TODAY_S) || { kind: 'none' };
-EMP.map(e => todayOf(e.id)).filter(a => a.kind === 'in').forEach((a, i) => { if (i === 6 || i === 25) a.health = 'Unwell'; }); // two people came in unwell today
 { const a = todayOf('E06'); Object.assign(a, { kind: 'in', type: 'Field', zone: 'Outside' }); ATT.E30[ATT.E30.length - 1] = { d: TODAY_S, kind: 'sick', note: 'Sick (letter attached)' }; } // one customer visit and one person off sick today
 ['E05', 'E23', 'E41'].forEach(id => { const a = todayOf(id); a.kind = 'leave'; a.note = 'Annual leave'; });
 
@@ -512,9 +512,9 @@ const ID = {
   // status and kinds
   'Waiting': 'Menunggu', 'Approved': 'Disetujui', 'Rejected': 'Ditolak', 'Cancelled': 'Dibatalkan', 'Leave': 'Cuti', 'Expense': 'Klaim biaya', 'Overtime': 'Lembur', 'Medical claim': 'Klaim berobat', 'On leave': 'Sedang cuti', 'Not clocked in': 'Belum absen', 'Working from home': 'Kerja dari rumah', 'In the field': 'Di lapangan', 'In office': 'Di kantor', 'Sick': 'Sakit', 'No record': 'Tidak ada data', 'Late': 'Terlambat', 'On time': 'Tepat waktu',
   // clock in
-  'Location': 'Lokasi', 'Home address on file': 'Alamat rumah yang terdaftar', 'Home address on file. The distance check is skipped.': 'Alamat rumah yang terdaftar. Jaraknya tidak diperiksa.', 'Outside every office zone. Say where you are.': 'Di luar semua zona kantor. Tulis kamu sedang di mana.', 'Home': 'Rumah', 'Office': 'Kantor', 'Field': 'Lapangan', 'Field visit': 'Kunjungan lapangan', 'Where you are (required)': 'Kamu sedang di mana (wajib)', 'e.g. Distributor visit, Bekasi': 'mis. Kunjungan distributor, Bekasi', 'Working type': 'Tempat kerja', 'Personal health condition': 'Kondisi kesehatanmu', 
-  'Healthy': 'Sehat', 'Unwell': 'Kurang sehat', 'If you are sick, take sick leave instead of clocking in.': 'Kalau sakit, ajukan cuti sakit saja, tidak perlu absen masuk.', 'Request sick leave': 'Ajukan cuti sakit', 'Location zone': 'Zona lokasi', 'Inside zone': 'Di dalam zona', 'Other office': 'Kantor lain', 'At home': 'Di rumah', 'The demo makes a stand-in picture.': 'Demo memakai gambar pengganti.', 'Note (optional)': 'Catatan (opsional)', 'Add a note': 'Tulis catatan', 
-  'your health': 'kesehatanmu', 'where you are': 'lokasimu', 'Still needed': 'Belum diisi', 'Fill in the missing items first.': 'Lengkapi dulu yang belum diisi.', 'You’re clocked in': 'Kamu sudah absen masuk', 'Where': 'Di mana', 'Zone': 'Zona', 'Inside': 'Di dalam', 'Outside': 'Di luar', 'Outside zone': 'Di luar zona', 'Health': 'Kesehatan', 'It shows as late on your attendance.': 'Di data kehadiran tercatat terlambat.', 'Not yet': 'Nanti dulu',
+  'Location': 'Lokasi', 'Home address on file': 'Alamat rumah yang terdaftar', 'Home address on file. The distance check is skipped.': 'Alamat rumah yang terdaftar. Jaraknya tidak diperiksa.', 'Outside every office zone. Say where you are.': 'Di luar semua zona kantor. Tulis kamu sedang di mana.', 'Home': 'Rumah', 'Office': 'Kantor', 'Field': 'Lapangan', 'Field visit': 'Kunjungan lapangan', 'Where you are (required)': 'Kamu sedang di mana (wajib)', 'e.g. Distributor visit, Bekasi': 'mis. Kunjungan distributor, Bekasi', 'Working type': 'Tempat kerja', 
+  'Unwell': 'Kurang sehat', 'Feeling ill? Request sick leave': 'Sedang sakit? Ajukan cuti sakit', 'Location zone': 'Zona lokasi', 'Inside zone': 'Di dalam zona', 'Other office': 'Kantor lain', 'At home': 'Di rumah', 'The demo makes a stand-in picture.': 'Demo memakai gambar pengganti.', 'Note (optional)': 'Catatan (opsional)', 'Add a note': 'Tulis catatan', 
+  'where you are': 'lokasimu', 'Still needed': 'Belum diisi', 'Fill in the missing items first.': 'Lengkapi dulu yang belum diisi.', 'You’re clocked in': 'Kamu sudah absen masuk', 'Where': 'Di mana', 'Zone': 'Zona', 'Inside': 'Di dalam', 'Outside': 'Di luar', 'Outside zone': 'Di luar zona', 'Health': 'Kesehatan', 'It shows as late on your attendance.': 'Di data kehadiran tercatat terlambat.', 'Not yet': 'Nanti dulu',
   // attendance
   'last 6 weeks': '6 minggu terakhir', 'Days worked': 'Hari kerja', 'Average in': 'Rata-rata masuk', 'clock-in time': 'jam absen masuk', 'From home': 'Dari rumah', 'days': 'hari', 'Leave or sick': 'Cuti atau sakit', 'Holiday': 'Libur', 'Today': 'Hari ini', 'Weekend': 'Akhir pekan', 'Upcoming': 'Belum tiba', 'Tap a day for its times.': 'Ketuk satu tanggal untuk melihat jamnya.', 'Office and home days per week': 'Hari di kantor dan di rumah per minggu', 'Office or field': 'Kantor atau lapangan', 'Recent days': 'Hari terakhir', 'Day': 'Hari', 'Status': 'Status', 'In': 'Masuk', 'Out': 'Pulang', 'Sick (letter attached)': 'Sakit (ada surat dokter)', 'Not yet.': 'Belum tiba.', 'No attendance on this day.': 'Tidak ada absen di hari ini.',
   'Christmas Eve (collective leave)': 'Malam Natal (cuti bersama)', 'Christmas Day': 'Hari Natal', "New Year's Day": 'Tahun Baru', 'Regional holiday (demo)': 'Libur daerah (demo)',
@@ -662,7 +662,6 @@ const ICON = {
   cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', back: '<path d="M20 12H4M11 5l-7 7 7 7"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/>', filter: '<path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/>',
   gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', clip: '<path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7L9.5 17a1.7 1.7 0 0 1-2.4-2.4L15 7"/>',
   Office: '<path d="M9 21V4h7v17M3 21h18M9 10H5v11M16 9h3v12"/><path d="M12 8h1M12 12h1M12 16h1"/>', WFH: '<path d="M3 11 12 4l9 7v9H4z"/><path d="M10 20v-6h4v6"/>', Field: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M8 7v13M16 7v13"/>', leave: '<path d="M12 3v18M3 12a9 9 0 0 1 18 0z"/><path d="M12 21a2 2 0 0 0 4 0"/>', none: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  h1: '<path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20.5 9C20.5 15 12 20 12 20z"/><path d="m9 11.5 2.2 2.2L15.3 9.5"/>', h2: '<path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20.5 9C20.5 15 12 20 12 20z"/><path d="M12 9.5v3.2M12 15.3v.01"/>', h3: '<path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20.5 9C20.5 15 12 20 12 20z"/><path d="m10 10 4 4M14 10l-4 4"/>',
   ok: '<circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16 9.5"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16v.01"/>', id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.6-2.2 3-2.2s2.4.6 3 2.2M14.5 10H18M14.5 14H18"/>', drop: '<path d="M12 3s6.5 6.8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 9.8 12 3 12 3z"/>', phone: '<path d="M5 3h4l2 5-2.5 1.7a12 12 0 0 0 5.8 5.8L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
 };
 const ic = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -776,22 +775,22 @@ const home = () => { const e = me(), of = OF(e.office), a = myToday(), b = bal()
   <a class="card evcard" href="#ev-${ev.id}"><span class="over">Next event · ${fD(ev.d, false)}</span><b>${esc(ev.n)}</b><span class="muted s">${S.rsvp[ev.id] === 'going' ? '✓ You are going' : 'Tap to see the agenda and RSVP'}</span></a><p class="demo">${DEMO}</p></div>`; };
 
 /* ---------- Clock in ---------- */
-const HEALTH = [['Healthy', 'green', 'h1'], ['Unwell', 'orange', 'h2'], ['Sick', 'red', 'h3']], WTYPE = [['Office', 'accent', 'Office'], ['WFH', 'accent', 'WFH', 'Home'], ['Field', 'accent', 'Field']];
+const WTYPE = [['Office', 'accent', 'Office'], ['WFH', 'accent', 'WFH', 'Home'], ['Field', 'accent', 'Field']];
 const clockPage = () => { if (S.as !== ME) return page('Clock in', `<p class="muted">Switch to ${esc(EM(ME).n)}’s view to try clocking in.</p>`, { backTo: 'home' });
   if (S.clock) return page('Clock in', `<div class="note ok"><span>You clocked in at ${hm(S.clock.inM)}.</span></div>`, { backTo: 'home' });
-  const e = me(), of = OF(e.office), f = form.clock ||= { type: 'Office', office: e.office, health: '', note: '' };
+  const e = me(), of = OF(e.office), f = form.clock ||= { type: 'Office', office: e.office, note: '' };
   const zone = f.type === 'Office' ? (f.office === e.office ? [0, `40 m from ${OF(f.office).n}`] : [1, `You are at ${OF(f.office).short}, not your home office`]) : f.type === 'WFH' ? [2, 'Home address on file. The distance check is skipped.'] : [3, 'Outside every office zone. Say where you are.'];
   const sel = (k, label, opts) => `<div class="field"><span id="l-${k}">${label}</span><div class="pills" role="radiogroup" aria-labelledby="l-${k}">${opts.map(([v, c, i, l = v]) => `<button type="button" class="pill st-${c}" role="radio" aria-checked="${f[k] === v}" data-f="${k}:${v}" aria-label="${l}" title="${l}">${ic(i, 20)}${f[k] === v ? `<span>${l}</span>` : ''}</button>`).join('')}</div></div>`;
-  const late = NOW_MIN - of.shift[0], miss = [!f.health && 'your health', f.type === 'Field' && !f.note.trim() && 'where you are'].filter(Boolean);
+  const late = NOW_MIN - of.shift[0], miss = [f.type === 'Field' && !f.note.trim() && 'where you are'].filter(Boolean);
   return page('Clock in', `<form class="fm" data-form="clock" novalidate>
   <p class="when">${ic('cal', 18)}<b>${fD(TODAY_S)}</b> <span class="num">(${hm(of.shift[0])} – ${hm(of.shift[1])})</span></p>${late > 0 ? `<p class="s c"><span class="warnt">Now ${hm(NOW_MIN)}, ${late} min after shift start</span></p>` : ''}
   ${f.type === 'Office' ? selF('office', 'Location', OFFICES.map(o => [o.id, o.n, f.office === o.id])) : txtF('Location', f.type === 'WFH' ? 'Home address on file' : 'In the field')}
   ${mapStrip(f.type === 'Office' ? f.office : f.type, f.type === 'Office' ? OF(f.office).short : f.type === 'WFH' ? 'Home' : 'Field visit')}
   ${f.type === 'Field' ? `<label class="field"><span>Where you are (required)</span><input name="note" value="${esc(f.note)}" placeholder="e.g. Distributor visit, Bekasi"></label>` : ''}
-  ${sel('type', 'Working type', WTYPE)}${sel('health', 'Personal health condition', HEALTH)}
-  ${f.health === 'Sick' ? `<div class="note w"><span>If you are sick, take sick leave instead of clocking in. <a class="lk" href="#new-leave" data-sick>Request sick leave</a></span></div>` : ''}
+  ${sel('type', 'Working type', WTYPE)}
   <div class="field"><span>Location zone</span><div class="pills">${[['green', 'ok', 'Inside zone'], ['orange', 'alert', 'Other office'], ['blue', 'WFH', 'At home'], ['indigo', 'Field', 'In the field']].map(([c, i, l], n) => `<span class="pill st-${c} ${n === zone[0] ? 'on' : ''}" ${n === zone[0] ? '' : 'aria-hidden="true"'}>${ic(i, 20)}${n === zone[0] ? `<span>${l}</span>` : ''}</span>`).join('')}</div><small class="muted">${esc(zone[1])}</small></div>
   ${f.type === 'Field' ? '' : `<label class="field"><span>Note (optional)</span><input name="note" value="${esc(f.note)}" placeholder="Add a note"></label>`}
+  <p class="s c"><a class="lk" href="#new-leave" data-sick>Feeling ill? Request sick leave</a></p>
   <div class="wzb">${miss.length ? `<span class="s muted">Still needed: ${miss.join(', ')}</span>` : ''}<button class="btn" type="submit" ${miss.length ? 'aria-disabled="true"' : ''}>${ic('clockin', 18)} Clock in at ${hm(NOW_MIN)}</button></div></form>`, { backTo: 'home' }); };
 
 /* ---------- Attendance ---------- */
@@ -822,7 +821,7 @@ const person = id => { const e = EM(id); if (!e) return page('Not found', '<p>Th
   const a = todayFor(id), mineOrTeam = id === S.as || e.sup === S.as, last = ATT[id].filter(x => x.d < TODAY_S && x.kind === 'in').slice(-3).reverse(), tm = team(id);
   return page(esc(e.first), `${prof(e, `${badge(...where(id))}${a.kind === 'in' ? ` <span class="s muted">since ${hm(a.inM)}</span>` : ''}`)}
   <dl class="dl">${kv('Supervisor name', e.sup ? pl(e.sup) : '—')}${kv('Entity', `${esc(e.dept)} · ${esc(OF(e.office).n)}`)}</dl>
-  ${mineOrTeam ? `<section class="lastatt"><h2 class="lab">Last attendance</h2><ul class="list">${last.map(x => `<li><span role="img" aria-label="${x.type === 'WFH' ? 'Home' : x.type}" title="${x.type === 'WFH' ? 'Home' : x.type}">${ic(x.type, 24)}</span><span role="img" class="st-${x.health === 'Healthy' ? 'green' : 'orange'} hc" aria-label="${x.health}" title="${x.health}">${ic(x.health === 'Healthy' ? 'h1' : 'h2', 24)}</span><span class="grow">${fD(x.d)}<small class="muted num">${hm(x.inM)} – ${hm(x.outM)}</small></span>${badge(...DAYST({ ...x, late: lateBy(id, x) }))}</li>`).join('')}</ul></section>` : '<p class="s muted">Attendance history is visible to the person and their supervisor only.</p>'}
+  ${mineOrTeam ? `<section class="lastatt"><h2 class="lab">Last attendance</h2><ul class="list">${last.map(x => `<li><span role="img" aria-label="${x.type === 'WFH' ? 'Home' : x.type}" title="${x.type === 'WFH' ? 'Home' : x.type}">${ic(x.type, 24)}</span><span class="grow">${fD(x.d)}<small class="muted num">${hm(x.inM)} – ${hm(x.outM)}</small></span>${badge(...DAYST({ ...x, late: lateBy(id, x) }))}</li>`).join('')}</ul></section>` : '<p class="s muted">Attendance history is visible to the person and their supervisor only.</p>'}
   <dl class="dl">${kv('Phone', `<a class="lk" href="tel:${e.phone.replace(/-/g, '')}">${esc(e.phone)}</a>`, 'phone')}${kv('Employee ID', e.no, 'id')}${kv('Joined', `${fD(e.join)} · ${yrs(e.join)}`, 'cal')}</dl>
   ${tm.length ? `<section class="card"><h2>Team (${tm.length})</h2><ul class="list">${tm.map(x => `<li>${av(x)}<span class="grow">${pl(x.id)}<small class="muted">${esc(x.title)}</small></span>${badge(...where(x.id))}</li>`).join('')}</ul></section>` : ''}`, { backTo: 'people' }); };
 const prof = (e, more = '') => `<section class="prof">${av(e, 'xl')}<div><p class="strong">${esc(e.n)}</p><p class="s"><a class="mail" href="mailto:${e.email}">${esc(e.email)}</a></p><p class="s">${esc(e.title)}</p>${more ? `<p class="more">${more}</p>` : ''}</div></section>`;
@@ -984,7 +983,7 @@ document.addEventListener('click', e => {
   if (d.wh) { const [o, g] = d.wh.split('|'); flt = { q: '', dept: '', st: g, office: o }; location.hash = 'people'; return; }
   if (d.rf) { reqF = d.rf; return safe(); }
   if (d.day) { const a = ATT[S.as].find(x => x.d === d.day), st = HOLIDAYS[d.day] ? ['red', '★', HOLIDAYS[d.day]] : DAYST(a && { ...a, late: a.kind === 'in' ? lateBy(S.as, a) : 0 });
-    return dlg(`<div class="head"><h2>${fW(d.day)}</h2>${closeX}</div>${badge(...st)}${a && a.kind === 'in' ? `<dl class="dl" style="margin-top:12px"><dt>In</dt><dd class="num">${hm(a.inM)}</dd><dt>Out</dt><dd class="num">${hm(a.outM)}</dd><dt>Where</dt><dd>${a.type} · ${a.zone} zone</dd><dt>Health</dt><dd>${a.health}</dd></dl>` : `<p class="muted">${esc(a?.note || (d.day > TODAY_S ? 'Not yet.' : 'No attendance on this day.'))}</p>`}<div class="row"><button class="btn q" data-x>Close</button></div>`); }
+    return dlg(`<div class="head"><h2>${fW(d.day)}</h2>${closeX}</div>${badge(...st)}${a && a.kind === 'in' ? `<dl class="dl" style="margin-top:12px"><dt>In</dt><dd class="num">${hm(a.inM)}</dd><dt>Out</dt><dd class="num">${hm(a.outM)}</dd><dt>Where</dt><dd>${a.type} · ${a.zone} zone</dd></dl>` : `<p class="muted">${esc(a?.note || (d.day > TODAY_S ? 'Not yet.' : 'No attendance on this day.'))}</p>`}<div class="row"><button class="btn q" data-x>Close</button></div>`); }
   if (d.dec) { const [id, st] = d.dec.split(':'); if (st === 'approved') return decide(id, st);
     const r = R_(id); return dlg(`<div class="head"><h2>Reject ${id}</h2>${closeX}</div><dl class="dl"><dt>From</dt><dd>${esc(EM(r.by).n)}</dd><dt>${KIND[r.kind]}</dt><dd>${esc(reqLine(r))}</dd><dt>Reason</dt><dd>${whyT(r)}</dd></dl><form class="col" data-form="reject" data-id="${id}"><label class="field"><span>Reason (sent to ${esc(EM(R_(id).by).first)})</span><textarea name="why" rows="3" required></textarea></label><div class="row"><button class="btn dg" type="submit">Reject</button><button type="button" class="btn q" data-x>Keep</button></div></form>`); }
   if (d.cancel) { const r = R_(d.cancel); snap(); r.status = 'cancelled'; r.log.push([TODAY_S, 'Cancelled by you']); save(); safe(); return toast(`${r.id} cancelled.`, true); }
@@ -1007,10 +1006,10 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => { const f = e.target, k = f.dataset.form; if (!k) return; e.preventDefault();
   if (k === 'reject') { const why = f.elements.why.value.trim(); if (!why) return f.elements.why.focus(); return decide(f.dataset.id, 'rejected', why); }
-  if (k === 'clock') { const c = form.clock; if (!c.health || (c.type === 'Field' && !c.note.trim())) { safe(); return toast('Fill in the missing items first.'); }
-    const zone = c.type === 'Office' ? 'Inside' : 'Outside'; snap(); S.clock = { inM: NOW_MIN, type: c.type, office: c.office, health: c.health, zone, note: c.note }; save();
+  if (k === 'clock') { const c = form.clock; if (c.type === 'Field' && !c.note.trim()) { safe(); return toast('Fill in the missing items first.'); }
+    const zone = c.type === 'Office' ? 'Inside' : 'Outside'; snap(); S.clock = { inM: NOW_MIN, type: c.type, office: c.office, zone, note: c.note }; save();
     const late = NOW_MIN - OF(me().office).shift[0]; location.hash = 'home';
-    return dlg(`<div class="head"><h2>You’re clocked in</h2>${closeX}</div><p class="big num">${hm(NOW_MIN)}</p><dl class="dl"><dt>Where</dt><dd>${c.type === 'Office' ? esc(OF(c.office).n) : c.type === 'WFH' ? 'Home' : asIs(c.note)}</dd><dt>Zone</dt><dd>${zone}</dd><dt>Health</dt><dd>${c.health}</dd></dl>${late > 0 ? `<div class="note w"><span>${late} minutes after shift start. It shows as late on your attendance.</span></div>` : ''}<div class="row"><button class="btn" data-x>Done</button><button class="btn q" data-act="undoclock">Undo</button></div>`); }
+    return dlg(`<div class="head"><h2>You’re clocked in</h2>${closeX}</div><p class="big num">${hm(NOW_MIN)}</p><dl class="dl"><dt>Where</dt><dd>${c.type === 'Office' ? esc(OF(c.office).n) : c.type === 'WFH' ? 'Home' : asIs(c.note)}</dd><dt>Zone</dt><dd>${zone}</dd></dl>${late > 0 ? `<div class="note w"><span>${late} minutes after shift start. It shows as late on your attendance.</span></div>` : ''}<div class="row"><button class="btn" data-x>Done</button><button class="btn q" data-act="undoclock">Undo</button></div>`); }
   if (k === 'req') { const kind = f.dataset.k, [, errs, block, make] = FORMS[kind](); tried = true;
     if (block.length) { safe(); return; }
     snap(); const id = 'RQ-' + (2700 + S.reqs.length); S.reqs.push({ id, by: S.as, at: TODAY_S, ...make(), status: 'pending', log: [[TODAY_S, 'Sent']] }); delete form[kind]; tried = false; save(); location.hash = 'r-' + id; toast(`${KIND[kind]} sent to ${EM(BOSS).n}.`, true); }
