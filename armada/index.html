@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -85,7 +86,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo">Armada</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo">Armada</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Tahu kendaraan mana yang siap, sebelum jadwalnya tiba</h1>
@@ -119,5 +120,54 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar.": "Try it right away, no sign-up.",
+ "Armada · tahu kendaraan mana yang siap berangkat": "Armada · know which vehicles are ready to depart",
+ "Tahu kendaraan mana yang siap, sebelum jadwalnya tiba": "Know which vehicles are ready before their schedule arrives",
+ "Untuk perusahaan transportasi dan logistik dengan banyak depo. Kesiapan bus, truk, kapal, dan pesawat terlihat bersama alasan dan jadwalnya.": "For transport and logistics companies with many depots. See how ready the buses, trucks, ships and planes are, along with the reasons and the schedule.",
+ "Peta depo dengan status kesiapan, dan ringkasan 148 dari 215 armada siap dipakai": "Depot map with readiness status, and a summary: 148 of 215 fleet items ready for use",
+ "Tiga hal yang membuat jadwal meleset": "Three things that throw a schedule off",
+ "Kendaraan ternyata belum siap": "The vehicle turns out not to be ready",
+ "Setiap depo dan divisi punya status siap, terbatas, atau tidak siap. Penyebabnya ikut tertulis: perawatan, rusak, atau menunggu suku cadang.": "Every depot and division is marked ready, limited or not ready. The cause is written next to it: maintenance, broken, or waiting for spare parts.",
+ "Halaman situasi: kesiapan per wilayah dan hal yang perlu tindakan": "Situation page: readiness by region and what needs action",
+ "Perawatan menumpuk di waktu yang sama": "Maintenance piles up at the same time",
+ "Jadwal perawatan 60 hari ke depan dan antrean perbaikan ada di satu halaman, jadi bisa digeser sebelum bentrok.": "The next 60 days of maintenance and the repair queue are on one page, so work can be moved before it clashes.",
+ "Rencana kerja: antrean perbaikan dan jadwal perawatan per pekan": "Work plan: repair queue and maintenance schedule by week",
+ "Laporan depo terlambat, keputusan ikut terlambat": "Depot reports are late, so decisions are late too",
+ "Depo yang belum melapor muncul di daftar tindakan, dan pengingat bisa dikirim dari sana.": "Depots that have not reported show up in the action list, and you can send a reminder from there.",
+ "Ringkasan kesiapan dan daftar yang perlu tindakan": "Readiness summary and the list of what needs action",
+ "Setiap orang melihat bagiannya": "Everyone sees their part",
+ "Pimpinan": "Management",
+ "Kesiapan semua armada dan hal yang perlu diputuskan.": "Readiness of the whole fleet and what needs a decision.",
+ "Operator depo": "Depot operator",
+ "Mengisi laporan dan melihat kendaraan di deponya.": "Fills in the report and sees the vehicles at their depot.",
+ "Tim perawatan": "Maintenance team",
+ "Antrean perbaikan dan jadwal beberapa pekan ke depan.": "The repair queue and the schedule for the coming weeks.",
+ "Ketuk satu depo di peta": "Tap a depot on the map",
+ "Lihat kendaraan yang siap dan yang tidak.": "See which vehicles are ready and which are not.",
+ "Buka Rencana kerja": "Open Work plan",
+ "Lihat pekan mana yang paling padat.": "See which week is the busiest.",
+ "Buka Realisasi keberangkatan": "Open Completed departures",
+ "Bandingkan rencana dengan yang benar-benar berangkat.": "Compare the plan with what really departed.",
+ "Cocok untuk armada Anda?": "Right for your fleet?",
+ "Ini demo konsep. Jenis kendaraan, batas siap, dan alur laporannya bisa disesuaikan dengan perusahaan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The vehicle types, readiness limits and reporting steps can be adapted to your company. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Ganti ke mode gelap": "Switch to dark mode",
+ "Ganti ke mode terang": "Switch to light mode"
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); tl(); };
+  const th = document.getElementById('th'), tl = () => { const id = Object.keys(EN).find(k => EN[k] === th.title) || th.title, t = document.documentElement.lang === 'en' ? EN[id] || id : id; if (t !== th.title) { th.title = t; th.setAttribute('aria-label', t); } }; new MutationObserver(tl).observe(th, { attributeFilter: ['title'] });
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
