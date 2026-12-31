@@ -492,7 +492,7 @@ const ID = {
   'Want approval sooner?': 'Mau lebih cepat disetujui?', 'Upload clear scans, and make sure the bank account is in the company name.': 'Unggah scan yang jelas, dan pastikan rekening atas nama perusahaan.',
   'documents need checking': 'dokumen perlu dicek', 'flag': 'tanda', 'See all': 'Lihat semua', 'Open': 'Buka',
   'Expiry dates must be in the future.': 'Tanggal berlaku harus di masa depan.', 'Reminder sent to': 'Pengingat dikirim ke', 'Demo': 'Demo',
-  'Renewed': 'Diperbarui', 'Bank change approved': 'Perubahan rekening disetujui', 'Bank change rejected': 'Perubahan rekening ditolak', 'Change request sent': 'Permintaan perubahan terkirim',
+  'Renewed': 'Diperbarui', 'Bank change approved': 'Perubahan rekening disetujui', 'Bank change rejected': 'Perubahan rekening ditolak', 'Call confirmed by': 'Telepon dikonfirmasi oleh', 'A second person must approve. The person who called cannot.': 'Harus disetujui orang kedua. Yang menelepon tidak boleh menyetujui.', 'Save the call, ask for approval': 'Simpan hasil telepon, minta persetujuan', 'Called the finance contact, change confirmed': 'Menelepon kontak keuangan, perubahan dikonfirmasi', 'Waiting for a second approver': 'Menunggu penyetuju kedua', 'Opened the full account number': 'Membuka nomor rekening lengkap', 'Recorded in the audit log': 'Tercatat di log audit', 'Account number not used by another vendor': 'Nomor rekening belum dipakai vendor lain', 'Same account as': 'Rekening sama dengan', 'Show': 'Tampilkan', 'Change request sent': 'Permintaan perubahan terkirim',
   'Registration rejected': 'Registrasi ditolak', 'Vendor approved': 'Vendor disetujui', 'Revision requested from vendor': 'Revisi diminta ke vendor', 'Moved to due diligence': 'Masuk due diligence', 'Moved to approval': 'Masuk persetujuan', 'Review started': 'Review dimulai', 'Resubmitted': 'Terkirim ulang',
   'Your first approval is recorded. Head of Procurement signs next.': 'Persetujuan pertama tercatat. Berikutnya Head of Procurement.',
   'Approvals': 'Persetujuan', 'Officer review': 'Review officer', 'Head of Procurement sign-off': 'Tanda tangan Head of Procurement',
@@ -740,7 +740,7 @@ const trackResult = v => {
 /* ---------- procurement side ---------- */
 const PIPE = ['submitted', 'review', 'revision', 'dd', 'approval'];
 const checks = v => {
-  const dup = S.vendors.find(x => x.id !== v.id && x.npwp === v.npwp), bl = BLACKLIST.find(b => b.npwp === v.npwp);
+  const dup = S.vendors.find(x => x.id !== v.id && x.npwp === v.npwp), bl = BLACKLIST.find(b => b.npwp === v.npwp), same = S.vendors.find(x => x.id !== v.id && x.bank.acct && x.bank.acct === v.bank.acct);
   const need = DOCS.filter(d => docRequired(d, v)).map(d => d.k), miss = need.filter(k => !v.docs.some(d => d.k === k));
   const expd = v.docs.filter(d => docState(d) === 'exp');
   return [
@@ -748,6 +748,7 @@ const checks = v => {
     { l: 'NPWP not registered to another vendor', ok: !dup, x: dup ? `${t('Same NPWP as')} <button class="lk" data-go="vendor-${dup.id}">${esc(dup.name)}</button>` : '' },
     { l: 'Not on the blacklist', ok: !bl, x: bl ? esc(bl.why) : '' },
     { l: 'Bank holder = legal name', ok: norm(v.bank.holder) === norm(v.name), x: norm(v.bank.holder) !== norm(v.name) ? esc(v.bank.holder) : '' },
+    { l: 'Account number not used by another vendor', ok: !same, x: same ? `${t('Same account as')} <button class="lk" data-go="vendor-${same.id}">${esc(same.name)}</button>` : '' },
     { l: 'No conflict of interest declared', ok: !v.coi, w: 1, x: v.coi ? `${t('Declared')}: ${esc(t(v.coiNote))}` : '' },
     { l: 'Required documents present', ok: !miss.length, x: miss.map(docN).join(', ') },
     { l: 'No expired documents', ok: !expd.length, x: expd.map(d => docN(d.k)).join(', ') },
@@ -811,7 +812,7 @@ const pVendor = id => {
     <dt>${t('Director')}</dt><dd>${esc(v.director)}</dd><dt>${t('Owners')}</dt><dd>${v.owners.map(o => `${esc(o.name)} <span class="num muted">${o.pct}%</span>`).join(', ')}</dd>
     <dt>${t('Sales contact')}</dt><dd>${esc(v.contact.name)} · ${esc(v.contact.email)} · <span class="num">${esc(v.contact.phone)}</span></dd><dt>${t('Finance contact')}</dt><dd>${esc(v.finContact.name)} · ${esc(v.finContact.email)}</dd>
     <dt>${t('Categories')}</dt><dd>${v.cats.map(c => `<button class="lk" data-go="vendors-${c}">${esc(catN(c))}</button>`).join(', ')}</dd><dt>${t('Areas')}</dt><dd>${v.areas.map(a => esc(t(a))).join(', ')}</dd><dt>${t('Lead time')}</dt><dd class="num">${v.lead} ${t('days')}</dd><dt>${t('Terms')}</dt><dd>${esc(v.terms)}</dd>
-    <dt>${t('Bank account')}</dt><dd>${esc(v.bank.bank)} <span class="num">${esc(v.bank.acct)}</span> · ${esc(v.bank.holder)}</dd></dl></section>`;
+    <dt>${t('Bank account')}</dt><dd>${esc(v.bank.bank)} <span class="num">${mask(v.bank.acct)}</span> <button class="lk s" id="acct">${t('Show')}</button> · ${esc(v.bank.holder)}</dd></dl></section>`;
   if (tab === 'Documents') body = `<section class="card">${docTable(v)}</section>`;
   if (tab === 'Performance') {
     const avg = k => (v.pos.reduce((a, p) => a + p[k], 0) / v.pos.length);
@@ -830,12 +831,13 @@ const bankPanel = v => {
   return `<section class="card" style="border:1px solid var(--danger)"><div class="head"><h2>${t('Bank account change')}</h2><span class="badge st-red"><i></i>${t('Waiting for Finance verification')}</span></div>
   <div class="cmp"><span></span><span class="h">${t('Current')}</span><span class="h">${t('Requested')}</span>
   <span class="muted s">${t('Bank')}</span><span>${esc(b.from.bank)}</span><span class="strong">${esc(b.to.bank)}</span>
-  <span class="muted s">${t('Account')}</span><span class="num">${esc(b.from.acct)}</span><span class="num strong">${esc(b.to.acct)}</span>
+  <span class="muted s">${t('Account')}</span><span class="num">${mask(b.from.acct)}</span><span class="num strong">${esc(b.to.acct)}</span>
   <span class="muted s">${t('Account holder name')}</span><span>${esc(b.from.holder)}</span><span class="strong ${ok ? '' : 'd-t'}">${esc(b.to.holder)}</span></div>
   <div class="ck"><b class="${ok ? 'p' : 'f'}">${ok ? I.ok : I.x}</b><span>${t('Bank holder = legal name')}</span></div>
   <div class="ck"><b class="w">!</b><span>${t('Requested by')} ${esc(b.by)} · ${fD(b.req)}. ${t('Finance approval required.')}</span></div>
-  <label class="chk"><input type="checkbox" id="cb-call"><span>${t('I called the finance contact on the number we already hold (not one from this request) and they confirmed the change.')}</span></label>
-  <div class="row wrap"><button class="btn" id="bk-ok" disabled>${t('Approve change')}</button><button class="btn dg" id="bk-no">${t('Reject change')}</button></div></section>`;
+  ${b.call ? `<div class="ck"><b class="p">${I.ok}</b><span>${t('Call confirmed by')} ${esc(who(b.call.who))} · ${fD(b.call.t)}</span></div><p class="s muted">${t('A second person must approve. The person who called cannot.')}</p>
+  <div class="row wrap"><button class="btn" id="bk-ok">${t('Approve as')} ${esc(who('s4'))} <span class="badge">${t('Demo')}</span></button><button class="btn dg" id="bk-no">${t('Reject change')}</button></div></section>` : `<label class="chk"><input type="checkbox" id="cb-call"><span>${t('I called the finance contact on the number we already hold (not one from this request) and they confirmed the change.')}</span></label>
+  <div class="row wrap"><button class="btn" id="bk-call" disabled>${t('Save the call, ask for approval')}</button><button class="btn dg" id="bk-no">${t('Reject change')}</button></div></section>`}`;
 };
 const reviewTab = v => {
   const C = checks(v), fails = C.filter(c => !c.ok && !c.w).length, warns = C.filter(c => !c.ok && c.w).length;
@@ -913,7 +915,7 @@ document.addEventListener('input', e => {
   if (el.dataset.note) { const v = V(route().slice(7)); v.docs.find(d => d.k === el.dataset.note).note = el.value; save(); const ok = v.docs.every(d => d.st !== 'rev' || d.note.trim()); const b = $('#a-rev'); if (b) b.disabled = !(ok && v.docs.every(d => d.st !== 'pending')); }
   if (el.id === 'qs') { qs = el.value; const p = el.selectionStart; render(); const n = $('#qs'); n.focus(); n.setSelectionRange(p, p); }
   if (el.id === 'vs') { vs2 = el.value; const p = el.selectionStart; render(); const n = $('#vs'); n.focus(); n.setSelectionRange(p, p); }
-  if (el.id === 'cb-call') $('#bk-ok').disabled = !el.checked;
+  if (el.id === 'cb-call') $('#bk-call').disabled = !el.checked;
 });
 document.addEventListener('change', e => {
   const el = e.target, f = el.files?.[0];
@@ -979,7 +981,9 @@ document.addEventListener('click', e => {
   if (b.id === 'a-rej') rejectDlg(v);
   if (b.id === 'susp') dlg(`<h2>${t('Suspend vendor')}</h2><p><b class="strong">${esc(v.name)}</b><br><span class="s muted">${esc(t(v.type))} · ${esc(v.city)} · ${v.cats.map(catN).map(esc).join(', ')}</span></p>${fld('sr', t('Reason'), '', { area: 1, req: 1, hint: t('The vendor sees this reason.') })}<div class="row"><button class="btn dg">${t('Suspend')}</button><button type="button" class="btn q" data-x>${t('Cancel')}</button></div>`, f => { const r = f.querySelector('textarea').value.trim(); if (!r) { f.querySelector('.field').classList.add('err'); return false; } snap(); v.status = 'suspended'; v.reason = r; log(v, ME_STAFF, 'Suspended: ' + r); save(); toast(t('Vendor suspended'), 1); render(); });
   if (b.id === 'react') { snap(); v.status = 'active'; v.reason = ''; log(v, ME_STAFF, 'Reactivated'); save(); toast(t('Vendor reactivated'), 1); render(); }
-  if (b.id === 'bk-ok') { snap(); const bc = v.bankChange; v.bank = { ...bc.to }; bc.st = 'approved'; log(v, 's4', 'Bank account changed (verified by call-back)'); save(); toast(t('Bank change approved'), 1); render(); }
+  if (b.id === 'bk-call') { snap(); v.bankChange.call = { who: ME_STAFF, t: iso(TODAY) }; log(v, ME_STAFF, 'Called the finance contact, change confirmed'); save(); toast(t('Waiting for a second approver'), 1); render(); }
+  if (b.id === 'acct') { b.previousElementSibling.textContent = v.bank.acct; b.remove(); log(v, ME_STAFF, 'Opened the full account number'); save(); toast(t('Recorded in the audit log')); }
+  if (b.id === 'bk-ok' && v.bankChange?.call) { snap(); const bc = v.bankChange; v.bank = { ...bc.to }; bc.st = 'approved'; log(v, 's4', 'Bank account changed (verified by call-back)'); save(); toast(t('Bank change approved'), 1); render(); }
   if (b.id === 'bk-no') { snap(); v.bankChange.st = 'rejected'; log(v, 's4', 'Bank account change rejected'); save(); toast(t('Bank change rejected'), 1); render(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop) { pop = null; shell(); } });

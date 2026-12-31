@@ -579,6 +579,7 @@ const IDP = [
   asli(`(− )?${RP}`, (m, r) => (m || '') + uang(r)), pola('(−?[\\d½]+) days?', n => `${n} hari`), pola('(\\d+) (?:person|people)', n => `${n} orang`), pola(`${N} hours?`, n => `${n} jam`), pola('(\\d+) months?', n => `${n} bulan`), pola('(\\d+) requests?', n => `${n} pengajuan`), pola('(\\d+) yr (\\d+) mo', (y, m) => `${y} thn ${m} bln`), pola('(\\d+) unread', n => `${n} belum dibaca`), pola('(\\d+) late', n => `${n} terlambat`), pola('(\\d+) (office|home)', (n, k) => `${n} ${k === 'home' ? 'di rumah' : 'di kantor'}`),
   asli('· (.+)', t => `· ${K(t)}`), asli('(.+) ✕', t => `${K(t)} ✕`), asli('(.+) \\((morning|afternoon)\\)', (t, p) => `${K(t)} (${K(p)})`), asli('(BPJS \\w+) \\((\\d)%\\)', (b, n) => `${b} (${n}%)`), asli('Bank Nusantara Demo · (.+)', n => `Bank Nusantara Demo · ${n}`),
   // shell and home
+  pola('Overtime on working days that week: ([\\d.]+) of (\\d+) hours', (a, b) => `Lembur hari kerja minggu itu: ${a.replace('.', ',')} dari ${b} jam`), pola('Over the weekly limit of (\\d+) hours\\. ([\\d.]+) hours left this week\\.', (a, b) => `Melewati batas ${a} jam per minggu. Sisa minggu ini ${b.replace('.', ',')} jam.`),
   pola(`The demo clock is (.+), ${JAM}`, (d, j) => `Jam demo: ${K(d)}, ${j}`), asli('Demo controls, viewing as (.+)', n => `Pengaturan demo, dilihat sebagai ${n}`), asli('Now viewing as (.+)', n => `Sekarang dilihat sebagai ${n}`), asli('Clocking in is shown for (.+)’s view', n => `Absen masuk hanya ada di tampilan ${n}`), pola('· (\\d+) min late', n => `· terlambat ${n} menit`), pola(`Not clocked in yet. Your shift started at ${JAM}`, j => `Belum absen masuk. Shift-mu mulai pukul ${j}`),
   asli('left of (.+)', x => `tersisa dari ${/^\d+$/.test(x) ? x : K(x)}`), asli(`${HR} used(?:, ${HR} waiting for approval)?`, (a, b) => `Terpakai ${K(a)}${b ? `, ${K(b)} menunggu persetujuan` : ''}`), asli(`${HR} waiting for approval`, a => `${K(a)} menunggu persetujuan`), asli(`Next holiday: (.+), ${TGL}`, (l, d) => `Libur berikutnya: ${K(l)}, ${K(d)}`),
   // clock in and out
@@ -689,6 +690,7 @@ const R_ = id => S.reqs.find(r => r.id === id);
 const badge = (c, sym, t, title = '') => `<span class="badge st-${c}"${title ? ` title="${esc(title)}"` : ''}><b class="bi" aria-hidden="true">${sym}</b>${esc(t)}</span>`;
 const RS = { pending: ['orange', '○', 'Waiting'], approved: ['green', '✓', 'Approved'], rejected: ['red', '✕', 'Rejected'], cancelled: ['grey', '–', 'Cancelled'] };
 const rsB = s => badge(...RS[s]);
+const OT_WEEK = 18; // hours on working days, Monday to Sunday
 const KIND = { leave: 'Leave', expense: 'Expense', overtime: 'Overtime', claim: 'Medical claim', advance: 'Salary advance' };
 const myToday = () => S.as === ME ? (S.clock ? { kind: 'in', ...S.clock, outM: S.out?.outM } : { kind: 'none' }) : todayOf(S.as);
 const todayFor = id => id === ME ? (S.clock ? { kind: 'in', ...S.clock, outM: S.out?.outM } : { kind: 'none' }) : todayOf(id);
@@ -862,11 +864,12 @@ const FORMS = {
     ${selF('cat', 'Type', Object.keys(EXP_CATS).map(c => [c, c, f.cat === c]), `Limit ${rp(lim)}`)}
     ${txtF('Bank account no.', 'Bank Nusantara Demo · ' + mask(me().bank.slice(-10)))}${fileF('receipt', 'Receipt', f.receipt)}
     <label class="field"><span>Note</span><input name="reason" value="${esc(f.reason)}" placeholder="What was it for"></label>`, errs, block, () => ({ kind: 'expense', cat: f.cat, amount: amt, receipt: f.receipt, reason: f.reason || '—' })]; },
-  overtime: () => { const f = form.overtime ||= { date: addDays(TODAY_S, -1), hours: 2, reason: '' }, wk = isWorkday(f.date), max = wk ? 4 : 8;
-    const errs = [f.date > TODAY_S && 'Overtime is asked for after it is worked.', (f.hours < 1 || f.hours > max) && `Between 1 and ${max} hours on a ${wk ? 'working day' : 'day off'}.`, !f.reason.trim() && 'Say what you worked on.'].filter(Boolean);
+  overtime: () => { const f = form.overtime ||= { date: addDays(TODAY_S, -1), hours: 2, reason: '' }, wk = isWorkday(f.date), max = wk ? 4 : 8, mon = addDays(f.date, -((dow(f.date) + 6) % 7)), used = S.reqs.filter(r => r.kind === 'overtime' && r.by === me().id && ['pending', 'approved'].includes(r.status) && isWorkday(r.date) && r.date >= mon && r.date <= addDays(mon, 6)).reduce((n, r) => n + r.hours, 0), over = wk && used + +f.hours > OT_WEEK;
+    const errs = [f.date > TODAY_S && 'Overtime is asked for after it is worked.', (f.hours < 1 || f.hours > max) && `Between 1 and ${max} hours on a ${wk ? 'working day' : 'day off'}.`, over && `Over the weekly limit of ${OT_WEEK} hours. ${Math.max(0, OT_WEEK - used)} hours left this week.`, !f.reason.trim() && 'Say what you worked on.'].filter(Boolean);
     return [`${dateF('date', 'Date worked', f.date)}${calBox('date', f.date, { max: TODAY_S })}
     <div class="g2 tight"><label class="field"><span>Hours</span><input type="number" name="hours" min="1" max="${max}" step="0.5" value="${f.hours}"></label>${txtF('Estimated pay', rp(f.hours * 48500))}</div>
     <p class="s muted">${wk ? 'Working day: up to 4 hours' : 'Day off: up to 8 hours'}. Paid at 1.5× the hourly rate (demo).</p>
+    ${wk ? `<p class="s muted">Overtime on working days that week: ${used} of ${OT_WEEK} hours</p>` : ''}
     <label class="field"><span>Work done</span><input name="reason" value="${esc(f.reason)}" placeholder="What you worked on"></label>`, errs, errs, () => ({ kind: 'overtime', date: f.date, hours: +f.hours, reason: f.reason })]; },
   claim: () => { const f = form.claim ||= { cat: 'Outpatient', amount: '', receipt: '', reason: '' }, amt = +String(f.amount).replace(/\D/g, ''), left = CARE.limit - careUsed();
     const errs = [!amt && 'Enter the amount.', amt > left && `Only ${rp(left)} of your yearly limit is left.`, !f.receipt && 'Attach the invoice.'].filter(Boolean);

@@ -22,7 +22,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Libre Franklin',system-ui,sans-serif}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{color:var(--strong);line-height:1.2;text-wrap:balance}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em}h2{font-size:22px}h3{font-size:16px}
 button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px}button:hover{border-color:var(--accg)}:focus-visible{outline:2px solid var(--accg);outline-offset:2px}
-select{min-height:44px;width:100%;background:var(--in);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+select,input:not([type=radio]){font:inherit;color:inherit;min-height:44px;width:100%;background:var(--in);border:1px solid var(--line);border-radius:10px;padding:0 12px}
 .go{border-color:var(--accg);color:var(--acc);font-weight:600}.go:hover{background:var(--soft)}.m{color:var(--muted)}.bad{color:var(--bad)}.good{color:var(--good)}.sm{font-size:14px}.link{border:0;padding:0;min-height:0;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px;text-align:left}.link:hover{color:var(--acc)}
 header{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;max-width:1360px;margin:auto;padding:14px 24px}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--strong)}.logo i{width:22px;height:22px;border:2.5px solid var(--accg);border-radius:50%}
 nav{display:flex;gap:4px}nav button{border-color:transparent;font-weight:600}nav button[aria-current]{background:var(--soft);color:var(--acc)}.kanan{margin-left:auto;display:flex;gap:8px;align-items:center}.seg{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}.seg button{border:0;min-height:36px;padding:0 12px;border-radius:7px;font-size:14px;font-weight:600}.seg [aria-pressed=true]{background:var(--soft);color:var(--acc)}
@@ -49,6 +49,7 @@ dialog{width:min(560px,calc(100vw - 32px));max-height:86dvh;overflow:auto;backgr
 footer{max-width:1360px;margin:auto;padding:0 24px 40px;font-size:14px;color:var(--muted)}
 @media(max-width:900px){.dua{grid-template-columns:1fr}.isi2{grid-column:1;grid-row:auto}.pas{order:3}.tempat{display:none}}
 @media(max-width:560px){header,main{padding-left:16px;padding-right:16px}nav{order:3;width:100%}nav button{flex:1;padding:0 8px}.panel{padding:18px 16px}.brs{grid-template-columns:92px minmax(0,1fr)}.lebar .brs{grid-template-columns:128px minmax(0,1fr)}.opsi label{grid-template-columns:20px minmax(0,1fr)}.opsi .hsl{grid-column:2;text-align:left}}
+.jamk{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.jamk legend{margin-bottom:8px;font-size:14px;color:var(--muted)}.jamk label{font-size:14px;display:grid;gap:4px}#hasil{display:grid;gap:14px}button:disabled{opacity:.5;cursor:default}dialog .opsi{margin-top:0}
 </style>
 </head>
 <body>
@@ -113,9 +114,11 @@ const ORDERS = [
   { id: 'P-438', c: 'Tambang Batu Hitam', n: ['Gearbox penghancur', 'Crusher gearbox'], due: 18, done: 0, s: [['bubut', 5], ['frais', 8], ['rakit', 10], ['cek', 2]] },
   { id: 'P-439', c: 'Gula Mekar Sari', n: ['Roda gigi cacing', 'Worm gear'], due: 15, done: 0, s: [['bubut', 6], ['frais', 9], ['gerinda', 5], ['cek', 1]] },
   { id: 'P-440', c: 'Baja Karya Timur', n: ['Rol pelurus, 6 buah', 'Straightening rolls, 6 pcs'], due: 16, done: 0, s: [['bubut', 9], ['gerinda', 8], ['cek', 1]] }];
-const START = { prio: ORDERS.map(o => o.id), ot: {}, force: {}, due: {}, down: { cnc: [0, D + 4] }, log: [] };
+const START = { prio: ORDERS.map(o => o.id), ot: {}, force: {}, due: {}, down: { cnc: [0, D + 4] }, baru: [], log: [] };
 const M = Object.fromEntries(MACHINES.map(m => [m.id, m])), O = Object.fromEntries(ORDERS.map(o => [o.id, o])), dayOf = x => Math.floor(x / D), copy = x => JSON.parse(JSON.stringify(x));
 const dueOf = (st, id) => st.due[id] ?? O[id].due, endDay = x => dayOf(x - 1e-6);
+// demo orders plus the ones added by the user
+const semua = st => { for (const o of st.baru || []) O[o.id] = o; return ORDERS.concat(st.baru || []); };
 // working time of one machine: closed after hour H (or H + OT on overtime days) and while it is down
 function windows(st, m, from) {
   const w = [], x = st.down[m];
@@ -129,11 +132,11 @@ function windows(st, m, from) {
 function work(st, m, from, h) { const W = windows(st, m, from); let s = null; for (const [a, b] of W) { s ??= a; if (b - a >= h - 1e-6) return [s, a + h]; h -= b - a; } return [s, Infinity]; }
 // List scheduling after Giffler and Thompson: take the machine that could finish something first, give it to the waiting order highest in st.prio
 function schedule(st) {
-  const free = Object.fromEntries(MACHINES.map(m => [m.id, 0])), next = {}, ready = {}, jobs = [];
-  for (const o of ORDERS) { next[o.id] = o.done; ready[o.id] = 0; }
+  const free = Object.fromEntries(MACHINES.map(m => [m.id, 0])), next = {}, ready = {}, jobs = [], ORD = semua(st);
+  for (const o of ORD) { next[o.id] = o.done; ready[o.id] = 0; }
   for (;;) {
     const opt = [];
-    for (const o of ORDERS) {
+    for (const o of ORD) {
       const i = next[o.id]; if (i >= o.s.length) continue;
       const [k, h] = o.s[i], f = st.force[o.id + '/' + i], r = ready[o.id];
       if (f === 'luar') { const e = (dayOf(r) + 2) * D + H; opt.push({ o: o.id, i, k, m: 'luar', r, s: r, e }); continue; }
@@ -144,7 +147,7 @@ function schedule(st) {
     const a = opt.reduce((x, y) => y.e < x.e - 1e-6 ? y : x), pick = a.m === 'luar' ? a : opt.filter(x => x.m === a.m && x.s < a.e - 1e-6).sort((x, y) => st.prio.indexOf(x.o) - st.prio.indexOf(y.o))[0];
     jobs.push(pick); next[pick.o]++; ready[pick.o] = pick.e; if (pick.m !== 'luar') free[pick.m] = pick.e;
   }
-  const R = {}; for (const o of ORDERS) { const l = jobs.filter(j => j.o === o.id), end = l.at(-1).e, due = dueOf(st, o.id); R[o.id] = { id: o.id, jobs: l, end, day: endDay(end), due, late: Math.max(0, endDay(end) - due), slack: due - endDay(end) }; }
+  const R = {}; for (const o of ORD) { const l = jobs.filter(j => j.o === o.id), end = l.at(-1).e, due = dueOf(st, o.id); R[o.id] = { id: o.id, jobs: l, end, day: endDay(end), due, late: Math.max(0, endDay(end) - due), slack: due - endDay(end) }; }
   const late = Object.values(R).filter(r => r.late).sort((a, b) => b.late - a.late || a.due - b.due);
   return { jobs, R, late, days: late.reduce((n, r) => n + r.late, 0), biaya: Object.values(st.ot).reduce((n, l) => n + l.length * OT * COST.lembur, 0) + jobs.filter(j => j.m === 'luar').reduce((n, j) => n + O[j.o].s[j.i][1] * COST.luar, 0) };
 }
@@ -171,10 +174,15 @@ function ideas(st, S, id) {
   const rank = x => x.S.days * 1e9 + x.cost + x.worse.length, seen = new Set(), l = out.filter(x => x.me.late < S.R[id].late && x.S.days <= S.days + 1).sort((a, b) => rank(a) - rank(b)).filter(x => { const k = x.type === 'pindah' || x.type === 'luar' ? x.type + x.j.i : x.type; return !seen.has(k) && seen.add(k); }).slice(0, 4);
   add('mundur', {}, n => { n.due[id] = S.R[id].day; }); return [...l, out.at(-1)];
 }
+// a new order tried two ways: behind everything already promised, or in front of it
+function coba(st, S, o) {
+  return ['antre', 'dahulu'].map(cara => { const n = copy(st); n.baru = [...(n.baru || []), o]; n.prio = cara === 'antre' ? [...n.prio, o.id] : [o.id, ...n.prio];
+    const T = schedule(n), rugi = Object.keys(S.R).filter(id => T.R[id].late > S.R[id].late); return { cara, st: n, S: T, me: T.R[o.id], rugi }; });
+}
 const KEY = 'tepati-v1', $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';'), ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
 let en = ls.get('tb-lang') === 'en', terang = ls.get('intro-theme') ? ls.get('intro-theme') === 'light' : matchMedia('(prefers-color-scheme:light)').matches;
 let st = copy(START), undo = [], S, pilih = null, opsi = 0, fokus = null, hal = 'masalah', dari = 0, saring = 'semua', per = 'mesin', memo = {};
-try { const x = JSON.parse(ls.get(KEY)); if (x?.st?.prio?.length === ORDERS.length) { st = x.st; undo = x.undo || []; } } catch { }
+try { const x = JSON.parse(ls.get(KEY)); if (x?.st?.prio?.length === ORDERS.length + (x.st.baru?.length || 0)) { st = x.st; undo = x.undo || []; } } catch { }
 const t = (a, b) => en ? b : a, L = p => p[+en], nm = id => L(O[id].n), mn = id => id === 'luar' ? t('Bengkel lain', 'Another workshop') : L(M[id].n), rp = n => n ? 'Rp' + (en ? ' ' : '') + n.toLocaleString(en ? 'en-US' : 'id-ID') : 'Rp0';
 const tgl = (d, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Intl.DateTimeFormat(en ? 'en-GB' : 'id-ID', { ...o, timeZone: 'UTC' }).format(CAL[Math.min(d, DAYS - 1)]);
 // the clock: work starts at 08:00, one hour of lunch after four hours
@@ -210,7 +218,8 @@ function masalah() {
   const n = S.late.length, ketat = Object.values(S.R).filter(r => !r.late && r.slack === 0); if (!S.R[pilih]?.late) { pilih = S.late[0]?.id ?? null; opsi = 0; }
   const X = pilih ? memo[pilih] ??= ideas(st, S, pilih) : [], x = X[opsi], r = S.R[pilih];
   const rows = x && [...new Set([...S.R[pilih].jobs, ...x.S.R[pilih].jobs].map(j => j.m).filter(m => m !== 'luar').concat(x.type === 'lembur' ? x.m : []))].sort((a, b) => MACHINES.indexOf(M[a]) - MACHINES.indexOf(M[b]));
-  return `<div class="kepala"><h1>${n ? t(`${n} pesanan akan terlambat`, `${n} order${n > 1 ? 's' : ''} will be late`) : t('Semua pesanan selesai tepat waktu', 'Every order will be on time')}</h1><dl class="angka"><div><dt>${t('Tepat waktu', 'On time')}</dt><dd>${t(`${ORDERS.length - n} dari ${ORDERS.length}`, `${ORDERS.length - n} of ${ORDERS.length}`)}</dd></div><div><dt>${t('Jumlah keterlambatan', 'Total delay')}</dt><dd>${hr(S.days)}</dd></div><div><dt>${t('Biaya tambahan', 'Extra cost')}</dt><dd>${rp(S.biaya)}</dd></div></dl></div>
+  return `<div class="kepala"><h1>${n ? t(`${n} pesanan akan terlambat`, `${n} order${n > 1 ? 's' : ''} will be late`) : t('Semua pesanan selesai tepat waktu', 'Every order will be on time')}</h1><dl class="angka"><div><dt>${t('Tepat waktu', 'On time')}</dt><dd>${t(`${semua(st).length - n} dari ${semua(st).length}`, `${semua(st).length - n} of ${semua(st).length}`)}</dd></div><div><dt>${t('Jumlah keterlambatan', 'Total delay')}</dt><dd>${hr(S.days)}</dd></div><div><dt>${t('Biaya tambahan', 'Extra cost')}</dt><dd>${rp(S.biaya)}</dd></div></dl></div>
+<div class="alat"><button class="go" data-tambah>${t('Tambah pesanan', 'Add an order')}</button><span class="m sm">${t('Hitung dulu tanggal yang bisa dijanjikan.', 'Work out a date you can promise first.')}</span></div>
 <div class="dua"><div class="daftar">${n ? `<h3>${t('Perlu keputusan', 'Needs a decision')}</h3>${S.late.map(kartu).join('')}` : ''}</div>${ketat.length ? `<div class="daftar pas"><h3>${t('Pas di tanggal janji', 'Right on the promised date')}</h3>${ketat.map(r => kartu(r).replace('data-pilih', 'data-pesanan')).join('')}</div>` : ''}
 <div class="daftar isi2">${x ? `<div class="panel"><div><h2>${pes(pilih)}</h2><p>${t(`Selesai ${tgl(r.day)}, padahal dijanjikan ${tgl(r.due)}.`, `Done on ${tgl(r.day)}, but promised for ${tgl(r.due)}.`)} ${sebab(pilih)}</p></div>
 <div><h3 id="ops">${t('Apa yang bisa dilakukan?', 'What can you do?')}</h3><div class="opsi" role="radiogroup" aria-labelledby="ops">${X.map((x, i) => `<label><input type="radio" name="opsi" value="${i}" ${i === opsi ? 'checked' : ''}><b>${esc(judul(x))}${i === 0 && X.length > 1 ? `<span class="tag">${t('Paling sedikit terlambat', 'Least delay overall')}</span>` : ''}</b><span class="hsl ${x.type !== 'mundur' && !x.me.late ? 'good' : ''}">${hasil(x)}</span><span class="ket">${esc(akibat(x))}</span></label>`).join('')}</div></div>
@@ -232,12 +241,25 @@ function mesin() {
 // side panel for one order; the page behind it stays usable
 function laci() {
   const e = $('#sisi'); e.hidden = !fokus; document.documentElement.classList.toggle('dorong', !!fokus && hal === 'jadwal'); if (!fokus) { e.innerHTML = ''; return; }
-  const hm = d => tgl(d, { day: 'numeric', month: 'short' }), id = fokus, o = O[id], r = S.R[id], lain = ORDERS.filter(q => q.c === o.c && q.id !== id); e.setAttribute('aria-label', nm(id));
+  const hm = d => tgl(d, { day: 'numeric', month: 'short' }), id = fokus, o = O[id], r = S.R[id], lain = semua(st).filter(q => q.c === o.c && q.id !== id); e.setAttribute('aria-label', nm(id));
   e.innerHTML = `<div class="baris"><div><h2>${esc(nm(id))}</h2><p class="m">${id} · ${esc(o.c)}</p></div><button class="ikon" data-tutup aria-label="${t('Tutup', 'Close')}">✕</button></div><dl class="duo"><div><dt>${t('Janji', 'Due')}</dt><dd>${tgl(r.due)}</dd></div><div><dt>${t('Perkiraan selesai', 'Expected done')}</dt><dd class="${r.late ? 'bad' : ''}">${tgl(r.day)}</dd></div></dl>${r.late ? `<div><p><b class="bad">${t(`Terlambat ${hr(r.late)}.`, `${hr(r.late)} late.`)}</b> ${sebab(id)}</p><button class="go" data-pilih="${id}" style="margin-top:14px">${t('Cari solusinya', 'Find a solution')}</button></div>` : ''}<div><h3>${t('Tahap', 'Steps')}</h3><ol class="thp">${o.s.map(([k], i) => { const j = r.jobs.find(q => q.i === i); return `<li><b>${L(KINDS[k])}</b>${j ? `<span class="${endDay(j.e) > r.due ? 'bad' : 'm'}">${hm(dayOf(j.s))}, ${jam(j.s)} – ${endDay(j.e) === dayOf(j.s) ? '' : hm(endDay(j.e)) + ', '}${jam(j.e, 1)}</span>${mn(j.m) === L(KINDS[k]) ? '' : `<span class="m">${mn(j.m)}</span>`}` : `<span class="good">${t('Selesai', 'Done')}</span>`}</li>`; }).join('')}</ol></div>${lain.length ? `<div><h3>${t('Pesanan lain dari', 'Other orders from')} ${esc(o.c)}</h3><ul class="lain">${lain.map(q => `<li>${pes(q.id)}<span class="${S.R[q.id].late ? 'bad' : 'm'}">${t('janji', 'due')} ${tgl(S.R[q.id].due)}</span></li>`).join('')}</ul></div>` : ''}`;
 }
 function dialogHenti(m) {
   $('#dlg').innerHTML = `<form method="dialog" data-form="${m}"><h2>${t(`${mn(m)} berhenti`, `${mn(m)} stops`)}</h2><label class="isian">${t('Mulai', 'From')}<select name="a">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<option value="${d}">${d ? tgl(d) : t('Hari ini', 'Today')}</option>`).join('')}</select></label><label class="isian">${t('Berapa lama', 'For how long')}<select name="n">${[[.5, t('Setengah hari', 'Half a day')], [1, hr(1)], [2, hr(2)], [3, hr(3)], [5, hr(5)]].map(([v, n]) => `<option value="${v}" ${v === 1 ? 'selected' : ''}>${n}</option>`).join('')}</select></label><p class="m sm">${t('Jadwal dihitung ulang. Pekerjaan di mesin itu dilanjutkan setelah mesin jalan lagi.', 'The schedule is worked out again. Work on that machine goes on after it runs again.')}</p><p id="akibat" role="status"></p><div class="aksi"><button class="go" value="ok">${t('Simpan', 'Save')}</button><button value="">${t('Batal', 'Cancel')}</button></div></form>`;
   dampakHenti($('#dlg form')); $('#dlg').showModal();
+}
+// new order: the date it can be promised, and who pays for it, before anything is saved
+const URUT = ['las', 'bubut', 'frais', 'gerinda', 'balans', 'rakit', 'cek']; // ponytail: fixed step order, free order when a real workshop needs it
+function dialogBaru() {
+  $('#dlg').innerHTML = `<form method="dialog" data-baru><h2>${t('Pesanan baru', 'New order')}</h2><label class="isian">${t('Pelanggan', 'Customer')}<input name="c" required maxlength="60" list="plg" autocomplete="off"></label><datalist id="plg">${[...new Set(semua(st).map(o => o.c))].map(c => `<option value="${esc(c)}">`).join('')}</datalist><label class="isian">${t('Barang', 'Item')}<input name="n" required maxlength="60" autocomplete="off"></label><fieldset class="jamk"><legend>${t('Jam kerja per tahap. Kosongkan yang tidak perlu.', 'Working hours per step. Leave out what is not needed.')}</legend>${URUT.map(k => `<label>${L(KINDS[k])}<input name="h_${k}" type="number" inputmode="decimal" min="0" max="80" step="0.5"></label>`).join('')}</fieldset><div id="hasil" role="status"></div><div class="aksi"><button class="go" value="ok">${t('Simpan pesanan', 'Save order')}</button><button value="" formnovalidate>${t('Batal', 'Cancel')}</button></div></form>`;
+  hitungBaru($('#dlg form')); $('#dlg').showModal();
+}
+const isiBaru = f => { const v = k => f.elements[k].value.trim(), no = 441 + (st.baru?.length || 0); return { id: 'P-' + no, c: v('c'), n: [v('n'), v('n')], due: 0, done: 0, s: URUT.map(k => [k, Math.min(80, +v('h_' + k) || 0)]).filter(([, h]) => h > 0) }; };
+function hitungBaru(f) {
+  const o = isiBaru(f), e = $('#hasil'), cara = f.elements.cara?.value || 'antre', go = f.querySelector('.go'); go.disabled = !o.s.length;
+  if (!o.s.length) { e.innerHTML = `<p class="m">${t('Isi jam kerja minimal satu tahap untuk melihat tanggalnya.', 'Enter the hours of at least one step to see the date.')}</p>`; return; }
+  const X = coba(st, S, o), min = X.find(x => x.cara === cara).me.day, d = f.elements.due ? Math.max(min, f.dataset.ubah ? +f.elements.due.value : min) : min;
+  e.innerHTML = `<div class="opsi" role="radiogroup" aria-label="${t('Urutan pengerjaan', 'Place in the queue')}">${X.map(x => `<label><input type="radio" name="cara" value="${x.cara}" ${x.cara === cara ? 'checked' : ''}><b>${x.cara === 'antre' ? t('Antre di belakang', 'Join the queue') : t('Dahulukan', 'Put it first')}</b><span class="hsl">${t('selesai', 'done')} ${tgl(x.me.day)}</span><span class="ket ${x.rugi.length ? 'bad' : ''}">${x.rugi.length ? t(`Membuat ${x.rugi.length} pesanan lain lebih terlambat: `, `Makes ${x.rugi.length} other order${x.rugi.length > 1 ? 's' : ''} later: `) + esc(dan(x.rugi.slice(0, 3).map(nm))) + (x.rugi.length > 3 ? t(', dan lainnya', ', and more') : '') + '.' : t('Tidak merugikan pesanan lain.', 'No other order gets worse.')}</span></label>`).join('')}</div><label class="isian">${t('Tanggal janji', 'Promised date')}<select name="due">${Array.from({ length: Math.max(1, Math.min(15, DAYS - min)) }, (_, i) => min + i).map(v => `<option value="${v}" ${v === d ? 'selected' : ''}>${tgl(v)}${v === min ? t(' (paling cepat)', ' (earliest)') : ''}</option>`).join('')}</select></label>`;
 }
 // what the stop does to due dates, shown before it is saved
 const henti = f => { const m = f.dataset.form, a = +f.elements.a.value, n = +f.elements.n.value, x = copy(st); x.down[m] = [a * D, n < 1 ? a * D + H / 2 : (a + n - 1) * D + H]; return x; };
@@ -250,8 +272,9 @@ function gambar() {
   if (k === 'opsi') $('input[name=opsi]:checked')?.focus({ preventScroll: true }); else if (k) document.querySelector(`[${k.name}="${CSS.escape(k.value)}"]`)?.focus({ preventScroll: true }); if (sx && $('.geser')) $('.geser').scrollLeft = sx; if (sy && $('.geser')) $('.geser').scrollTop = sy;
 }
 const ke = h => { hal = ['masalah', 'jadwal', 'mesin'].includes(h) ? h : 'masalah'; };
-document.addEventListener('change', e => { if (e.target.form?.dataset.form) dampakHenti(e.target.form); if (e.target.name === 'opsi') { opsi = +e.target.value; gambar(); } });
-document.addEventListener('submit', e => { const m = e.target.dataset.form; if (!m || !e.submitter?.value) return; const a = +e.target.elements.a.value, x = henti(e.target); const was = S.late.length; ubah(x, [`${M[m].n[0]} berhenti mulai ${tglL(a, 0)}`, `${M[m].n[1]} down from ${tglL(a, 1)}`]); kabar(S.late.length > was ? t(`Sekarang ${S.late.length} pesanan akan terlambat.`, `Now ${S.late.length} orders will be late.`) : t('Jadwal dihitung ulang.', 'The schedule has been worked out again.')); });
+document.addEventListener('input', e => { const f = e.target.form; if (f && 'baru' in f.dataset && e.target.name.startsWith('h_')) hitungBaru(f); });
+document.addEventListener('change', e => { const fb = e.target.form; if (fb && 'baru' in fb.dataset) { if (e.target.name === 'due') fb.dataset.ubah = 1; if (e.target.name === 'cara') { delete fb.dataset.ubah; hitungBaru(fb); $('#hasil input:checked').focus(); } return; } if (e.target.form?.dataset.form) dampakHenti(e.target.form); if (e.target.name === 'opsi') { opsi = +e.target.value; gambar(); } });
+document.addEventListener('submit', e => { if ('baru' in e.target.dataset) { const f = e.target; if (!e.submitter?.value) return; const o = isiBaru(f); if (!o.s.length) return e.preventDefault(); o.due = +f.elements.due.value; const x = coba(st, S, o).find(x => x.cara === f.elements.cara.value); ubah(x.st, [`Pesanan baru: ${o.n[0]}, janji ${tglL(o.due, 0)}`, `New order: ${o.n[0]}, due ${tglL(o.due, 1)}`]); fokus = o.id; gambar(); return kabar(t('Pesanan masuk jadwal.', 'The order is in the schedule.')); } const m = e.target.dataset.form; if (!m || !e.submitter?.value) return; const a = +e.target.elements.a.value, x = henti(e.target); const was = S.late.length; ubah(x, [`${M[m].n[0]} berhenti mulai ${tglL(a, 0)}`, `${M[m].n[1]} down from ${tglL(a, 1)}`]); kabar(S.late.length > was ? t(`Sekarang ${S.late.length} pesanan akan terlambat.`, `Now ${S.late.length} orders will be late.`) : t('Jadwal dihitung ulang.', 'The schedule has been worked out again.')); });
 const dua = f => { const o = en, r = []; for (en of [false, true]) r.push(f()); en = o; return r; }, tglL = (d, e) => dua(() => tgl(d))[e];
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) { if (e.target.id === 'dlg') e.target.close(); return; } const d = b.dataset;
@@ -262,7 +285,7 @@ document.addEventListener('click', e => {
   else if (d.pilih) { fokus = null; pilih = d.pilih; opsi = 0; if (hal !== 'masalah') { hal = 'masalah'; history.pushState(0, '', '#masalah'); } gambar(); if (innerWidth <= 900) $('.panel')?.scrollIntoView({ block: 'start' }); }
   else if (d.pesanan || d.fokus) { const id = d.pesanan || d.fokus; if (id === fokus) return tutup(); fokus = id; gambar(); $('#sisi').scrollTop = 0; if (!e.detail || b.closest('#sisi')) $('#sisi [data-tutup]').focus(); }
   else if ('terapkan' in d) { const x = memo[pilih][opsi], id = pilih; ubah(x.st, dua(() => `${nm(id)}: ${judul(x)}`)); kabar(S.late.length ? t(`Diterapkan. Tinggal ${S.late.length} pesanan yang terlambat.`, `Applied. ${S.late.length} order${S.late.length > 1 ? 's' : ''} still late.`) : t('Diterapkan. Semua pesanan tepat waktu.', 'Applied. Every order is on time.')); }
-  else if ('batal' in d && undo.length) { st = undo.pop(); pilih = null; opsi = 0; memo = {}; simpan(); gambar(); kabar(t('Dibatalkan.', 'Undone.')); }
+  else if ('tambah' in d) dialogBaru(); else if ('batal' in d && undo.length) { st = undo.pop(); pilih = null; opsi = 0; memo = {}; simpan(); gambar(); kabar(t('Dibatalkan.', 'Undone.')); }
   else if (d.per) { per = d.per; gambar(); } else if (d.saring) { saring = d.saring; gambar(); } else if (d.geser) { dari = Math.max(0, Math.min(10, dari + +d.geser)); gambar(); }
   else if (d.henti) dialogHenti(d.henti); else if (d.jalan) { const x = copy(st), m = d.jalan; delete x.down[m]; ubah(x, [`${M[m].n[0]} jalan lagi`, `${M[m].n[1]} running again`]); kabar(t('Jadwal dihitung ulang.', 'The schedule has been worked out again.')); }
   else if ('ulang' in d) { st = copy(START); undo = []; pilih = fokus = null; opsi = dari = 0; memo = {}; simpan(); gambar(); kabar(t('Data demo kembali seperti semula.', 'Demo data is back to the start.')); }
