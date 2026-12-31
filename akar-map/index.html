@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}
 </style>
 <script>
 (() => {
@@ -71,11 +72,11 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
     rules.forEach(r => { r.media.mediaText = m; });
     document.querySelectorAll('picture source').forEach(s => { if (s.media !== m) s.media = m; });
     const b = document.getElementById('th'); if (!b) return;
-    if (b.dataset.l === String(light())) return; b.dataset.l = light();
-    b.setAttribute('aria-label', light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
+    const l = light() + document.documentElement.lang; if (b.dataset.l === l) return; b.dataset.l = l;
+    b.setAttribute('aria-label', document.documentElement.lang === 'en' ? (light() ? 'Switch to dark' : 'Switch to light') : light() ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'); b.title = b.getAttribute('aria-label');
     b.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${light() ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/>' : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/>'}</svg>`;
   };
-  set();
+  set(); addEventListener('bahasa', set);
   new MutationObserver((_, o) => { set(); if (document.readyState !== 'loading') o.disconnect(); }).observe(document, { childList: true, subtree: true });
   addEventListener('DOMContentLoaded', () => { set(); document.getElementById('th').onclick = () => { now = light() ? 'dark' : 'light'; try { localStorage.setItem(K, now); } catch { } set(); }; });
   addEventListener('pageshow', e => { if (e.persisted) { now = saved(); set(); } });
@@ -85,12 +86,12 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="16" cy="7" r="4"></circle><circle cx="6" cy="25" r="4"></circle><circle cx="26" cy="25" r="4"></circle><path d="M16 11v6M16 17L8 22M16 17l8 5"></path></svg>Akar Map</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><svg width="26" height="26" style="color:var(--accent)" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="16" cy="7" r="4"></circle><circle cx="6" cy="25" r="4"></circle><circle cx="26" cy="25" r="4"></circle><path d="M16 11v6M16 17L8 22M16 17l8 5"></path></svg>Akar Map</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Dari file Excel ke peta penyebab, dalam hitungan menit</h1>
   <p class="lead">Untuk manajer dan analis yang laporannya masih di Excel. Masukkan filenya, lalu telusuri metrik mana yang meleset, di wilayah mana, dan di produk mana.</p>
-  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Inggris.</span></div>
+  <div class="cta"><a class="btn" href="demo/">Buka demo</a><span class="m">Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.</span></div>
   <picture><source srcset="img/utama-light.webp" media="(prefers-color-scheme:light)"><img src="img/utama-dark.webp" width="2304" height="1440" alt="Peta metrik: titik di luar target ditandai merah, dengan daftar metrik dari yang terburuk"></picture>
 </div>
 <section class="w">
@@ -111,13 +112,59 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 <section class="w">
   <h2>Coba ini di demo</h2>
   <ol class="g"><li class="c"><h3>Ketuk titik merah di peta</h3><p>Ikuti dari metrik ke wilayah, lalu ke produk.</p></li>
-  <li class="c"><h3>Buka Links</h3><p>Terima atau tolak usulan hubungan.</p></li>
-  <li class="c"><h3>Coba file Anda sendiri</h3><p>Buka Columns, lalu pilih file Excel atau CSV.</p></li></ol>
+  <li class="c"><h3>Buka Hubungan</h3><p>Terima atau tolak usulan hubungan.</p></li>
+  <li class="c"><h3>Coba file Anda sendiri</h3><p>Buka Kolom, lalu pilih file Excel atau CSV.</p></li></ol>
 </section>
 <div class="w"><div class="end"><h2>Cocok untuk laporan Anda?</h2>
   <p>Ini demo konsep. Cara membaca file, target, dan ringkasannya bisa disesuaikan dengan laporan perusahaan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.</p>
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Akar Map · dari Excel ke peta penyebab": "Akar Map · from Excel to a map of causes",
+ "Buka demo": "Open the demo",
+ "Dari file Excel ke peta penyebab, dalam hitungan menit": "From an Excel file to a map of causes, in minutes",
+ "Untuk manajer dan analis yang laporannya masih di Excel. Masukkan filenya, lalu telusuri metrik mana yang meleset, di wilayah mana, dan di produk mana.": "For managers and analysts whose reports still live in Excel. Open the file, then trace which metric is off, in which region and in which product.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Peta metrik: titik di luar target ditandai merah, dengan daftar metrik dari yang terburuk": "Map of metrics: points off target are marked red, next to a list of metrics from the worst down",
+ "Dari tabel ke jawaban": "From table to answer",
+ "File perusahaan bentuknya beda-beda": "Every company's file looks different",
+ "Kolom tanggal, wilayah, angka, dan target dikenali otomatis, termasuk bulan yang berjajar ke samping. Kalau ada yang keliru, tinggal diganti.": "Date, region, number and target columns are recognised for you, even when the months run across the sheet. If something is wrong, just change it.",
+ "Halaman kolom: setiap kolom Excel dikenali sebagai tanggal, kelompok, angka, atau target": "Columns page: each Excel column is recognised as a date, group, number or target",
+ "Dua angka bergerak bersama, tapi belum tentu sebab": "Two numbers move together, but that is not proof of a cause",
+ "Hubungan hanya diusulkan dari data. Orang yang paham pekerjaannya yang memutuskan mana yang benar sebab.": "The data only suggests links. The people who know the work decide which ones are real causes.",
+ "Usulan hubungan antar metrik dengan tombol konfirmasi": "Suggested links between metrics with buttons to confirm them",
+ "Kesimpulan harus ditulis ulang tiap bulan": "The conclusion is rewritten every month",
+ "Ringkasan singkat menyebut posisi, letak selisih terbesar, dan perbaikan yang sedang berjalan. Tinggal disalin ke laporan.": "A short summary says where you stand, where the largest gap sits and which fixes are under way. Just copy it into the report.",
+ "Tab ringkasan: posisi, arah selisih, dan perbaikan yang berjalan": "Summary tab: position, where the gap leads and the fixes under way",
+ "Setiap orang mendapat jawabannya": "Everyone gets their answer",
+ "Manajer": "Manager",
+ "Melihat metrik yang meleset dan di mana letaknya.": "Sees which metrics are off and where.",
+ "Analis": "Analyst",
+ "Mengatur kolom dan hubungan tanpa menulis rumus.": "Sets up columns and links without writing formulas.",
+ "Tim IT": "IT team",
+ "File dibaca di browser dan tidak diunggah ke mana pun.": "The file is read in the browser and is not uploaded anywhere.",
+ "Coba ini di demo": "Try this in the demo",
+ "Ketuk titik merah di peta": "Tap a red point on the map",
+ "Ikuti dari metrik ke wilayah, lalu ke produk.": "Follow it from metric to region, then to product.",
+ "Buka Hubungan": "Open Links",
+ "Terima atau tolak usulan hubungan.": "Accept or dismiss a suggested link.",
+ "Coba file Anda sendiri": "Try your own file",
+ "Buka Kolom, lalu pilih file Excel atau CSV.": "Open Columns, then choose an Excel or CSV file.",
+ "Cocok untuk laporan Anda?": "Right for your reports?",
+ "Ini demo konsep. Cara membaca file, target, dan ringkasannya bisa disesuaikan dengan laporan perusahaan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. How files are read, the targets and the summary can be adapted to your company's reports. If something looks interesting or not quite right, reply to the person who sent you this link.",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); dispatchEvent(new Event('bahasa')); };
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
