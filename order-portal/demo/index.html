@@ -327,6 +327,8 @@ const STAFF = [
   { id: 'f2', name: 'Lestari Wulandari', role: 'AR Officer', c: '#aa322b' },
 ];
 const ME = 'a1', FIN = 'f1';
+// how an order reached the staff member who typed it in
+const VIA = { phone: 'Phone', wa: 'WhatsApp', visit: 'Visit' };
 const DRIVERS = [
   { n: 'Joko Pranoto', plate: 'B 9142 KCX', wh: 'CKR' }, { n: 'Slamet Hidayat', plate: 'B 9387 KCX', wh: 'CKR' }, { n: 'Rizky Ramadhan', plate: 'B 9561 PKL', wh: 'CKR' },
   { n: 'Wayan Sudarma', plate: 'L 9023 UZ', wh: 'SBY' }, { n: 'Agus Setiawan', plate: 'L 9187 UZ', wh: 'SBY' },
@@ -453,7 +455,7 @@ SPECS.forEach((s, i) => {
   const lines = s.l ? s.l.map(([p, q]) => mkLine(c, p, q)) : randLines(c);
   const date = s.date != null ? iso(addD(TODAY, s.date)) : s.st === 'placed' || s.st === 'draft' ? nextRouteDay(c, addD(TODAY, 1)) : nextRouteDay(c, created);
   const tm = s.tm || 420 + Math.floor(rnd() * 480), mm = String(created.getMonth() + 1).padStart(2, '0');
-  const o = { id: 'o' + (i + 1), no: `ORD-${String(created.getFullYear()).slice(2)}${mm}-${String(101 + i * 3).padStart(4, '0')}`, cust: c.id, outlet: Math.floor(rnd() * c.outlets.length), created: ct, tm: hm(tm), by, wh: r.wh, date, st: s.st, lines, notes: '',
+  const o = { id: 'o' + (i + 1), no: `ORD-${String(created.getFullYear()).slice(2)}${mm}-${String(101 + i * 3).padStart(4, '0')}`, cust: c.id, outlet: Math.floor(rnd() * c.outlets.length), created: ct, tm: hm(tm), by, via: by === 'portal' || s.st === 'draft' ? '' : Object.keys(VIA)[i % 3], wh: r.wh, date, st: s.st, lines, notes: '',
     po: c.poReq || rnd() < .55 ? `PO/${c.name.split(' ').map(w => w[0]).join('').slice(0, 3).toUpperCase()}/${String(created.getFullYear()).slice(2)}${mm}/${String(100 + Math.floor(rnd() * 800))}` : '',
     hold: null, pay: {}, ship: null, pod: null, inv: null, cancel: null, log: [] };
   const pic = c.pic[0].n, L = (t, mins, who, a, x) => o.log.push({ t, tm: hm(mins), who, a, x: x || '' });
@@ -602,6 +604,8 @@ const ID = {
   'COD payment collected': 'Pembayaran COD diterima', 'Transfer proof uploaded': 'Bukti transfer diunggah', 'Payment verified against bank mutation': 'Pembayaran dicocokkan dengan mutasi bank', 'Return approved, credit note issued': 'Retur disetujui, nota kredit terbit',
   'Credit hold: overdue invoice': 'Tertahan kredit: faktur lewat jatuh tempo', 'Credit hold: over credit limit': 'Tertahan kredit: melebihi limit', 'Draft saved': 'Draf disimpan', 'System': 'Sistem',
   'Dark': 'Gelap', 'Light': 'Terang', 'AR': 'Piutang', 'All open': 'Semua terbuka', 'Short stock': 'Stok kurang', 'Partly delivered, not invoiced': 'Terkirim sebagian, belum ditagih',
+  'How did the order reach you?': 'Order ini masuk lewat apa?', 'Phone': 'Telepon', 'Visit': 'Kunjungan', 'Choose phone, WhatsApp or visit': 'Pilih telepon, WhatsApp, atau kunjungan', 'Entered by': 'Diinput oleh', 'by': 'oleh', 'Came from': 'Masuk lewat', 'Order source': 'Asal order', 'Source not recorded': 'Asal tidak dicatat',
+  'The customer sees this name and the source on the order.': 'Pelanggan melihat nama dan asal ini di order.', 'entered this order for you': 'menginput order ini untuk Anda', 'Not what you asked for? Cancel it before we confirm it, or call': 'Tidak sesuai permintaan Anda? Batalkan sebelum kami konfirmasi, atau telepon',
 };
 /* ---------- spacing: Comfort or Compact, same file in every Time Blocking app ----------
    Compact is the default with a mouse on a wide window. Touch screens start on Comfort; phones always use it.
@@ -672,6 +676,9 @@ const CST = { draft: 'Draft', placed: 'Received', confirmed: 'Being prepared', p
 const holdOn = o => o.hold && !o.hold.ok && o.st === 'placed';
 const stB = (o, cust) => `<span class="badge st-${ST[o.st].h}"><i></i>${esc(t(cust ? CST[o.st] : ST[o.st].n))}</span>${holdOn(o) ? ` <span class="badge st-red"><i></i>${t(cust ? 'Credit review' : 'Credit hold')}</span>` : ''}${!cust && proofWait(o) ? ` <span class="badge st-purple"><i></i>${t('Proof to verify')}</span>` : ''}`;
 const badge = (h, l) => `<span class="badge st-${h}"><i></i>${esc(l)}</span>`;
+// orders typed in by staff: who and from where (older saved orders have no source)
+const onBehalf = o => o.by !== 'portal' && !o.parent;
+const viaT = o => o.via ? t(VIA[o.via]) : t('Source not recorded');
 const proofWait = o => o.pay?.proof && !o.pay.ok && !['cancelled'].includes(o.st);
 const live = o => !['draft', 'cancelled'].includes(o.st);
 let undoSnap = null, pop = null;
@@ -859,8 +866,8 @@ const placeCart = () => {
   save(); go('my-' + o.id); toast(`${t('Order placed')} · ${o.no}${o.hold ? ' · ' + t('waiting for credit review') : ''}`, 1);
 };
 const newOrder = (c, lines, x, st = 'placed') => {
-  const id = 'o' + (++S.seq), o = { id, no: 'ORD-2612-' + String(S.seq).padStart(4, '0'), cust: c.id, outlet: x.outlet || 0, created: TD, tm: hm(NOW_MIN), by: x.by, wh: routeOf(c).wh, date: x.date, st, lines, notes: x.notes || '', po: x.po || '', hold: null, pay: {}, ship: null, pod: null, inv: null, cancel: null, log: [] };
-  log(o, st === 'draft' ? 'Draft saved' : 'Order placed', x.by === 'portal' ? 'Customer portal' : 'Entered by sales', x.by === 'portal' ? c.pic[0].n : ME);
+  const id = 'o' + (++S.seq), o = { id, no: 'ORD-2612-' + String(S.seq).padStart(4, '0'), cust: c.id, outlet: x.outlet || 0, created: TD, tm: hm(NOW_MIN), by: x.by, via: x.via || '', wh: routeOf(c).wh, date: x.date, st, lines, notes: x.notes || '', po: x.po || '', hold: null, pay: {}, ship: null, pod: null, inv: null, cancel: null, log: [] };
+  log(o, st === 'draft' ? 'Draft saved' : 'Order placed', x.by === 'portal' ? 'Customer portal' : 'Entered by sales', x.by === 'portal' ? c.pic[0].n : x.by);
   S.orders.push(o);
   if (st === 'placed') holdCheck(o);
   return o;
@@ -870,7 +877,7 @@ const holdCheck = o => { const c = CU(o.cust), cr = credit(c); if (cr.hold) { o.
 const ordersMine = () => {
   const c = me(), os = myOrders(), vs = S.invs.filter(v => v.cust === c.id).sort((a, b) => b.date.localeCompare(a.date));
   return `<div class="title"><div class="col" style="gap:6px"><span class="over">${esc(c.name)}</span><h1>${t('My orders')}</h1></div></div>
-  <section class="card"><table class="tbl stk"><thead><tr><th>${t('Order')}</th><th>${t('Placed')}</th><th>${t('Delivery')}</th><th>${t('Your PO')}</th><th>${t('Status')}</th><th class="r">${t('Total')}</th></tr></thead><tbody>${os.map(o => `<tr class="hov" data-go="my-${o.id}"><td data-l="${t('Order')}"><a class="lk num" href="#my-${o.id}">${esc(o.no)}</a></td><td data-l="${t('Placed')}">${fD(o.created)}</td><td data-l="${t('Delivery')}">${fW(o.date)}<div class="s muted">${esc(outN(c, o.outlet))}</div></td><td data-l="${t('Your PO')}" class="num s">${esc(o.po || '—')}</td><td data-l="${t('Status')}">${stB(o, 1)}</td><td data-l="${t('Total')}" class="num r">${rp(ordVal(o))}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card"><table class="tbl stk"><thead><tr><th>${t('Order')}</th><th>${t('Placed')}</th><th>${t('Delivery')}</th><th>${t('Your PO')}</th><th>${t('Status')}</th><th class="r">${t('Total')}</th></tr></thead><tbody>${os.map(o => `<tr class="hov" data-go="my-${o.id}"><td data-l="${t('Order')}"><a class="lk num" href="#my-${o.id}">${esc(o.no)}</a></td><td data-l="${t('Placed')}">${fD(o.created)}${onBehalf(o) ? `<div class="s muted">${t('by')} ${esc(who(o.by))}${o.via ? ' · ' + viaT(o) : ''}</div>` : ''}</td><td data-l="${t('Delivery')}">${fW(o.date)}<div class="s muted">${esc(outN(c, o.outlet))}</div></td><td data-l="${t('Your PO')}" class="num s">${esc(o.po || '—')}</td><td data-l="${t('Status')}">${stB(o, 1)}</td><td data-l="${t('Total')}" class="num r">${rp(ordVal(o))}</td></tr>`).join('')}</tbody></table></section>
   <section class="card"><h2>${t('Invoices')}</h2>${vs.length ? `<table class="tbl stk"><thead><tr><th>${t('Invoice')}</th><th>${t('Issued')}</th><th>${t('Due')}</th><th>${t('Status')}</th><th class="r">${t('Amount')}</th></tr></thead><tbody>${vs.map(v => `<tr class="hov" data-go="inv-${v.id}"><td data-l="${t('Invoice')}"><a class="lk num" href="#inv-${v.id}">${esc(v.no)}</a></td><td data-l="${t('Issued')}">${fD(v.date)}</td><td data-l="${t('Due')}">${fD(v.due)}</td><td data-l="${t('Status')}">${invStat(v)}</td><td data-l="${t('Amount')}" class="num r">${rp(v.amt - v.cn)}</td></tr>`).join('')}</tbody></table>` : `<p class="muted">${t('No invoices yet.')}</p>`}</section>`;
 };
 const lineTable = (o, cust) => {
@@ -888,6 +895,7 @@ const myOrder = id => {
   const needProof = c.terms === 'PRE' && !o.pay?.ok && ['placed', 'confirmed'].includes(o.st);
   return `<div class="title"><div class="col" style="gap:6px">${back('orders', t('My orders'))}<span class="over">${o.po ? t('Your PO') + ' ' + esc(o.po) : t('Order')}</span><h1 class="num">${esc(o.no)}</h1><span class="row wrap">${stB(o, 1)}</span></div>
   <div class="row wrap"><button class="btn" data-reorder="${o.id}">${t('Reorder')}</button>${o.st === 'placed' ? `<button class="btn dg" data-ccancel="${o.id}">${t('Cancel order')}</button>` : ''}${canRet ? `<button class="btn q" data-ret="${o.id}">${t('Report a problem')}</button>` : ''}</div></div>
+  ${onBehalf(o) ? `<div class="note a">${I.info}<div class="grow"><div class="strong">${esc(who(o.by))} ${t('entered this order for you')}</div><div class="s">${t('Came from')}: ${viaT(o)} · ${fD(o.created)} <span class="num">${esc(o.tm)}</span>${o.st === 'placed' ? `. ${t('Not what you asked for? Cancel it before we confirm it, or call')} <span class="num">${esc(CO.phone)}</span>.` : ''}</div></div></div>` : ''}
   ${needProof ? `<div class="note ${o.pay?.proof ? 'a' : 'w'}">${I.info}<div class="grow"><div class="strong">${o.pay?.proof ? t('Transfer proof received. Finance is matching it with our bank statement.') : t('Please transfer the total so we can pack your order.')}</div><div class="s">${CO.bank} · <span class="num strong">${rp(ordVal(o))}</span> · ${t('reference')} <span class="num">${esc(o.no)}</span></div></div>${o.pay?.proof ? '' : `<button class="btn sm" data-proof="${o.id}">${I.up} ${t('Upload transfer proof')}</button>`}</div>` : ''}
   ${o.st === 'shipped' ? `<div class="note a">${I.truck}<div><div class="strong">${t('On the way')} · ${t('arrives')} ${dayN(o.date)} ${esc(o.ship.eta)}</div><div class="s">${t('Driver')} ${esc(o.ship.drv)} · ${esc(o.ship.plate)} · ${t('left the warehouse at')} <span class="num">${esc(o.ship.tm)}</span></div></div></div>` : ''}
   <div class="rv"><div class="col" style="gap:15px"><section class="card"><h2>${t('Status')}</h2>${otl(o)}</section>
@@ -981,7 +989,7 @@ const ords = () => {
   ${ddw('fp', `<span class="lbl muted s">${t('Sales rep')}</span> <span>${esc(ofp ? who(ofp) : t('All'))}</span>`, [['', t('All reps')], ...reps.map(s => [s.id, s.name])].map(([v, l]) => `<button type="button" role="menuitemradio" aria-checked="${ofp === v}" data-ofp="${v}"><span class="strong">${esc(l)}</span>${v ? `<small>${esc(t(staff(v).role))}</small>` : ''}</button>`).join(''), 'l')}
   ${ofr || ofp || oq ? `<button class="btn sm q" id="oclr">${t('Clear filters')}</button>` : ''}<span class="sp"></span>${conf.length ? `<label class="chk"><input type="checkbox" id="selall" ${conf.length && conf.every(o => sel.has(o.id)) ? 'checked' : ''}> ${t('Select all to confirm')}</label>` : ''}</div>
   ${sel.size ? `<div class="note a"><span class="grow strong">${sel.size} ${t('selected')}</span><button class="btn sm" id="bulk">${t('Confirm selected')}</button><button class="btn sm q" id="selclr">${t('Clear')}</button></div>` : ''}
-  <section class="card">${rows.length ? `<table class="tbl stk"><thead><tr><th></th><th>${t('Order')}</th><th>${t('Customer')}</th><th>${t('Delivery')}</th><th>${t('Status')}</th><th class="r">${t('Value')}</th></tr></thead><tbody>${rows.map(o => { const c = CU(o.cust), can = o.st === 'placed' && !holdOn(o); return `<tr class="hov" data-go="ord-${o.id}"><td data-l="">${can ? `<input type="checkbox" class="sel" data-sel="${o.id}" ${sel.has(o.id) ? 'checked' : ''} aria-label="${t('Select')} ${esc(o.no)}" style="width:20px;height:20px;accent-color:var(--accent-g)">` : ''}</td><td data-l="${t('Order')}"><a class="lk num" href="#ord-${o.id}">${esc(o.no)}</a><div class="s muted">${fD(o.created)} · ${o.by === 'portal' ? t('Portal') : esc(who(o.by))}</div></td><td data-l="${t('Customer')}"><a class="lk" href="#cust-${c.id}">${esc(c.name)}</a><div class="s muted">${esc(outN(c, o.outlet))}</div></td><td data-l="${t('Delivery')}"><span class="${late(o) ? 'd-t strong' : ''}">${fW(o.date)}</span><div class="s muted">${esc(rN(c.route))}</div></td><td data-l="${t('Status')}">${stB(o)}</td><td data-l="${t('Value')}" class="num r">${rp(ordVal(o))}</td></tr>`; }).join('')}</tbody></table>` : `<div class="empty"><p>${t('No orders match.')}</p><button class="btn sm q" id="oclr">${t('Clear filters')}</button></div>`}</section>`;
+  <section class="card">${rows.length ? `<table class="tbl stk"><thead><tr><th></th><th>${t('Order')}</th><th>${t('Customer')}</th><th>${t('Delivery')}</th><th>${t('Status')}</th><th class="r">${t('Value')}</th></tr></thead><tbody>${rows.map(o => { const c = CU(o.cust), can = o.st === 'placed' && !holdOn(o); return `<tr class="hov" data-go="ord-${o.id}"><td data-l="">${can ? `<input type="checkbox" class="sel" data-sel="${o.id}" ${sel.has(o.id) ? 'checked' : ''} aria-label="${t('Select')} ${esc(o.no)}" style="width:20px;height:20px;accent-color:var(--accent-g)">` : ''}</td><td data-l="${t('Order')}"><a class="lk num" href="#ord-${o.id}">${esc(o.no)}</a><div class="s muted">${fD(o.created)} · ${o.by === 'portal' ? t('Portal') : esc(who(o.by)) + (o.via ? ' · ' + viaT(o) : '')}</div></td><td data-l="${t('Customer')}"><a class="lk" href="#cust-${c.id}">${esc(c.name)}</a><div class="s muted">${esc(outN(c, o.outlet))}</div></td><td data-l="${t('Delivery')}"><span class="${late(o) ? 'd-t strong' : ''}">${fW(o.date)}</span><div class="s muted">${esc(rN(c.route))}</div></td><td data-l="${t('Status')}">${stB(o)}</td><td data-l="${t('Value')}" class="num r">${rp(ordVal(o))}</td></tr>`; }).join('')}</tbody></table>` : `<div class="empty"><p>${t('No orders match.')}</p><button class="btn sm q" id="oclr">${t('Clear filters')}</button></div>`}</section>`;
 };
 
 /* ---------- internal: order detail + actions ---------- */
@@ -1010,6 +1018,7 @@ const ordView = id => {
   <div class="rv"><div class="col" style="gap:15px"><section class="card"><div class="head"><h2>${t('Lines')}</h2><span class="s muted">${t('Warehouse')} ${esc(WH[o.wh])}</span></div>${lineTable(o)}</section>${retCard(o)}
   <section class="card"><h2>${t('Activity')}</h2>${logList(o)}</section></div>
   <aside><section class="card"><h3>${t('Customer')}</h3><a class="lk" href="#cust-${c.id}">${esc(c.name)}</a><span class="s muted">${esc(t(TIERS[c.tier].n))} · ${esc(t(TERMS[c.terms].n))} · ${t('Rep')} ${esc(who(c.rep))}</span>${crBar(c)}<span class="s">${esc(c.pic[0].n)} · ${esc(t(c.pic[0].role))} · <span class="num">${esc(c.pic[0].phone)}</span></span></section>
+  ${o.parent ? '' : `<section class="card"><h3>${t('Order source')}</h3><dl class="dl s"><dt>${t('Entered by')}</dt><dd>${o.by === 'portal' ? esc(c.name) : `${esc(who(o.by))}<div class="muted">${esc(t(staff(o.by)?.role || ''))}</div>`}</dd><dt>${t('Came from')}</dt><dd>${o.by === 'portal' ? t('Customer portal') : viaT(o)}</dd></dl></section>`}
   <section class="card"><h3>${t('Delivery')}</h3><dl class="dl s"><dt>${t('Outlet')}</dt><dd>${esc(outN(c, o.outlet))}<div class="muted">${esc(c.outlets[o.outlet]?.a)}</div></dd><dt>${t('Date')}</dt><dd class="${late(o) ? 'd-t strong' : ''}">${fW(o.date)}</dd><dt>${t('Route')}</dt><dd>${esc(rN(c.route))}</dd>${o.ship ? `<dt>${t('Driver')}</dt><dd>${esc(o.ship.drv)} · ${esc(o.ship.plate)}</dd><dt>${t('ETA')}</dt><dd class="num">${esc(o.ship.eta)}</dd>` : ''}${o.pod ? `<dt>${t('Proof of delivery')}</dt><dd>${esc(o.pod.by)} · ${fD(o.pod.t)} <span class="num">${esc(o.pod.tm)}</span><div class="muted">${esc(o.pod.photo)}</div></dd>` : ''}${o.notes ? `<dt>${t('Notes')}</dt><dd>${esc(o.notes)}</dd>` : ''}</dl></section>
   <section class="card"><h3>${t('Totals')}</h3>${totals(o.lines)}${v ? `<div class="row" style="justify-content:space-between"><a class="link num" href="#inv-${v.id}">${esc(v.no)}</a>${invStat(v)}</div>` : ''}</section></aside></div>`;
 };
@@ -1107,7 +1116,9 @@ const entry = () => {
   const cr = credit(c, x.total);
   return `<div class="title"><div class="col" style="gap:6px"><span class="over">${t('On behalf of a customer')}</span><h1>${t('New order')}</h1></div><p class="s muted dsk"><span class="kbd">Enter</span> ${t('adds the first match')} · <span class="kbd">/</span> ${t('jumps to product search')}</p></div>
   <form id="nef" class="rv" novalidate><div class="col" style="gap:15px">
-  <section class="card"><div class="head"><div><a class="lk" href="#cust-${c.id}" style="font-size:18px">${esc(c.name)}</a><div class="s muted">${esc(c.code)} · ${esc(t(TIERS[c.tier].n))} · ${esc(t(TERMS[c.terms].n))} · ${esc(rN(c.route))} · ${t('ships from')} ${esc(WH[wh])}</div></div><button type="button" class="btn sm q" id="chc">${t('Change customer')}</button></div></section>
+  <section class="card"><div class="head"><div><a class="lk" href="#cust-${c.id}" style="font-size:18px">${esc(c.name)}</a><div class="s muted">${esc(c.code)} · ${esc(t(TIERS[c.tier].n))} · ${esc(t(TERMS[c.terms].n))} · ${esc(rN(c.route))} · ${t('ships from')} ${esc(WH[wh])}</div></div><button type="button" class="btn sm q" id="chc">${t('Change customer')}</button></div>
+  <div class="field ${E.via ? 'err' : ''}"><span class="req">${t('How did the order reach you?')}</span>${viaPick(e.via)}${E.via ? `<span class="em">${esc(E.via)}</span>` : ''}</div>
+  ${fld('by', t('Entered by'), e.by || ME, { attr: 'data-e', select: STAFF.filter(s => s.id === ME || s.id[0] === 's').map(s => [s.id, `${s.name} · ${t(s.role)}`]), hint: t('The customer sees this name and the source on the order.') })}</section>
   <section class="card"><label class="field" for="sq"><span>${t('Add product')}</span><input id="sq" class="search" style="width:100%" value="${esc(sq)}" placeholder="${t('SKU or name, e.g. milk or D02')}" autocomplete="off"></label>
   ${ms.length ? `<div class="res">${ms.map((p, i) => `<button type="button" data-addp="${p.id}" class="${i ? '' : 'hi'}"><span><span class="strong">${esc(pn(p.id))}</span> <span class="num s muted">${esc(p.sku)}</span></span><span class="num strong">${rp(priceFor(p, c))}</span><span class="s muted">${esc(p.pack)} · ${t('MOQ')} ${p.moq} · ${t('Cikarang')} <span class="num">${nf(avail(p.id, 'CKR'))}</span> · ${t('Surabaya')} <span class="num">${nf(avail(p.id, 'SBY'))}</span></span><span>${lvB(p.id, wh)}</span></button>`).join('')}</div>` : q ? `<p class="s muted">${t('No products match.')}</p>` : ''}
   ${e.lines.length ? `<table class="tbl stk"><thead><tr><th>${t('Product')}</th><th class="r">${t('Qty')}</th><th class="r">${t('Unit price')}</th><th class="r">${t('Available')} ${esc(WH[wh])}</th><th class="r">${t('Amount')}</th><th></th></tr></thead><tbody>${lines.map((l, i) => { const p = P(l.p), av = avail(l.p, wh), err = E['q' + i]; return `<tr><td data-l="${t('Product')}"><a class="lk" href="#prod-${l.p}">${esc(pn(l.p))}</a><div class="s muted">${esc(p.sku)} · ${esc(p.pack)} · ${t('MOQ')} ${p.moq}</div>${err ? `<div class="s d-t strong">${esc(err)}</div>` : ''}</td><td data-l="${t('Qty')}" class="r"><input class="q" id="eq-${i}" data-eq="${i}" inputmode="numeric" value="${l.q}" aria-label="${t('Quantity')} ${esc(pn(l.p))}"></td><td data-l="${t('Unit price')}" class="num r">${rp(l.pr)}${c.contract[l.p] != null ? `<div class="s" style="color:var(--h-purple)">${t('Contract')}</div>` : l.pr < l.list ? `<div class="s muted"><s>${rp(l.list)}</s></div>` : ''}</td><td data-l="${t('Available')}" class="num r ${av < l.q ? 'd-t strong' : ''}">${nf(av)}</td><td data-l="${t('Amount')}" class="num r strong">${rp(l.pr * l.q)}</td><td data-l=""><button type="button" class="ghost" data-erm="${i}" aria-label="${t('Remove')}">${I.x}</button></td></tr>`; }).join('')}</tbody></table>` : `<p class="muted">${t('No lines yet. Search above and press Enter.')}</p>`}
@@ -1119,8 +1130,15 @@ const entry = () => {
   <button class="btn dsk">${t('Place order')} · <span class="num">${rp(x.total)}</span></button><button type="button" class="btn q" id="edraft">${t('Save as draft')}</button></section></aside>
   <div class="sbar mob" style="grid-column:1/-1"><div class="grow"><div class="s muted">${t('Total incl. PPN')}</div><div class="big num">${rp(x.total)}</div></div><button class="btn">${t('Place order')}</button></div></form>`;
 };
+const viaPick = (cur, name = 'via') => `<div class="opt row wrap" style="flex-direction:row;align-items:stretch" role="radiogroup" aria-label="${t('How did the order reach you?')}">${Object.entries(VIA).map(([k, n]) => `<label><input type="radio" name="${name}" data-k="via" value="${k}" ${cur === k ? 'checked' : ''}><span class="strong">${t(n)}</span></label>`).join('')}</div>`;
+const viaDlg = o => dlg(`<h2>${t('Place order')} <span class="num">${esc(o.no)}</span></h2><div class="field"><span class="req">${t('How did the order reach you?')}</span>${viaPick('')}<span class="em" id="vem" role="alert"></span></div>${dlgBtns(t('Place order'))}`, f => {
+  const v = f.querySelector('[name=via]:checked')?.value; if (!v) { f.querySelector('#vem').textContent = t('Choose phone, WhatsApp or visit'); return false; }
+  snap(); o.via = v; placeDraft(o);
+});
+const placeDraft = o => { o.st = 'placed'; log(o, 'Order placed', 'Entered by sales', o.by); holdCheck(o); save(); toast(`${o.no} ${t('placed')}`, 1); reR(); };
 const valEntry = () => {
   const e = S.ent, c = entC(), E = {}, x = calc(cLines(c, e.lines), l => l.q);
+  if (!VIA[e.via]) E.via = t('Choose phone, WhatsApp or visit');
   if (!e.lines.length) E.lines = t('Add at least one product');
   e.lines.forEach((l, i) => { if (!(l.q >= P(l.p).moq)) E['q' + i] = `${t('Minimum order quantity is')} ${P(l.p).moq}`; });
   if (e.lines.length && x.net < MIN_ORDER) E.min = `${t('Minimum order is')} ${rp(MIN_ORDER)} ${t('before tax. Add')} ${rp(MIN_ORDER - x.net)} ${t('more.')}`;
@@ -1131,8 +1149,8 @@ const valEntry = () => {
 const addEntry = pid => { const e = S.ent, l = e.lines.find(x => x.p === pid); if (l) l.q += P(pid).moq; else e.lines.push({ p: pid, q: P(pid).moq }); sq = ''; save(); reR(); $('#sq')?.focus(); };
 const placeEntry = draft => {
   const e = S.ent, c = entC(); e.tried = 1; const E = valEntry();
-  if (!draft && Object.keys(E).length) { save(); reR(); return; }
-  snap(); const o = newOrder(c, cLines(c, e.lines), { outlet: +e.outlet, date: e.date || routeDates(c).ok[0].d, po: e.po.trim(), notes: e.notes.trim(), by: ME }, draft ? 'draft' : 'placed');
+  if (!draft && Object.keys(E).length) { save(); reR(); $('.em')?.scrollIntoView?.({ block: 'center' }); return; }
+  snap(); const o = newOrder(c, cLines(c, e.lines), { outlet: +e.outlet, date: e.date || routeDates(c).ok[0].d, po: e.po.trim(), notes: e.notes.trim(), by: staff(e.by) ? e.by : ME, via: e.via }, draft ? 'draft' : 'placed');
   S.ent = { cust: '', outlet: 0, date: '', po: '', notes: '', lines: [], tried: 0 }; save(); go('ord-' + o.id);
   toast(`${o.no} ${draft ? t('saved as draft') : t('placed')}${o.hold ? ' · ' + t('Credit hold') : ''}`, 1);
 };
@@ -1237,7 +1255,7 @@ document.addEventListener('input', e => {
   const el = e.target, d = el.dataset;
   if (d.cq && el.value.trim() !== '') { setQ(d.cq, +el.value.replace(/\D/g, '')); save(); keepFocus(reR); return; }
   if (d.k && route() === 'cart' && el.type !== 'radio') { cart()[d.k] = el.value; save(); return; }
-  if (d.e) { S.ent[d.e] = el.tagName === 'SELECT' ? +el.value : el.value; save(); return; }
+  if (d.e) { S.ent[d.e] = d.e === 'outlet' ? +el.value : el.value; save(); return; }
   if (d.eq != null && el.value.trim() !== '') { S.ent.lines[+d.eq].q = +el.value.replace(/\D/g, '') || 0; save(); keepFocus(reR); return; }
   if (d.ck) { S.chk[d.ck === 'cno' ? 'no' : 'id'] = el.value; return; }
   if (el.id === 'ps') { pq = el.value; keepFocus(reR); }
@@ -1249,8 +1267,8 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target, d = el.dataset;
-  if (el.type === 'radio' && d.k) { if (route() === 'new') S.ent[d.k] = el.value; else cart()[d.k] = d.k === 'outlet' ? +el.value : el.value; save(); reR(); return; }
-  if (d.e && el.tagName === 'SELECT') { S.ent[d.e] = +el.value; save(); return; }
+  if (el.type === 'radio' && d.k && !el.closest('#dlg')) { if (route() === 'new') S.ent[d.k] = el.value; else cart()[d.k] = d.k === 'outlet' ? +el.value : el.value; save(); reR(); return; }
+  if (d.e && el.tagName === 'SELECT') { S.ent[d.e] = d.e === 'outlet' ? +el.value : el.value; save(); return; }
   if (d.sel) { el.checked ? sel.add(d.sel) : sel.delete(d.sel); reR(); return; }
   if (el.id === 'selall') { const ids = $$('[data-sel]').map(x => x.dataset.sel); if (el.checked) ids.forEach(i => sel.add(i)); else sel.clear(); reR(); return; }
   if (el.id === 'pfile' && el.files?.[0]) { $('#pfn').textContent = el.files[0].name; }
@@ -1259,7 +1277,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && pop) { pop = null; reR(); return; }
   const el = e.target;
   if (e.key === 'Enter' && el.id === 'sq') { e.preventDefault(); const b = $('[data-addp]'); if (b) addEntry(b.dataset.addp); return; }
-  if (e.key === 'Enter' && el.id === 'cq') { e.preventDefault(); const b = $('[data-pickc]'); if (b) { S.ent.cust = b.dataset.pickc; S.ent.lines = []; S.ent.date = ''; S.ent.outlet = 0; cq = ''; save(); reR(); $('#sq')?.focus(); } return; }
+  if (e.key === 'Enter' && el.id === 'cq') { e.preventDefault(); const b = $('[data-pickc]'); if (b) { S.ent.cust = b.dataset.pickc; S.ent.lines = []; S.ent.date = ''; S.ent.outlet = 0; S.ent.via = ''; cq = ''; save(); reR(); $('#sq')?.focus(); } return; }
   if (e.key === 'Enter' && el.dataset?.eq != null) { e.preventDefault(); $('#sq')?.focus(); return; }
   if (e.key === '/' && route() === 'new' && !/INPUT|TEXTAREA|SELECT/.test(el.tagName)) { e.preventDefault(); $('#sq')?.focus(); }
 });
@@ -1319,7 +1337,7 @@ document.addEventListener('click', e => {
     if (!o) return;
     if (d.act === 'confirm') confirmDlg(o);
     if (d.act === 'approve') { snap(); o.hold.ok = { who: FIN, t: TD }; log(o, 'Credit hold released', '', FIN); save(); toast(`${t('Approved by')} ${who(FIN)}`, 1); reR(); }
-    if (d.act === 'place') { snap(); o.st = 'placed'; log(o, 'Order placed', 'Entered by sales'); holdCheck(o); save(); toast(`${o.no} ${t('placed')}`, 1); reR(); }
+    if (d.act === 'place') { if (o.via) { snap(); placeDraft(o); } else viaDlg(o); }
     if (d.act === 'verify') verifyDlg(o);
     if (d.act === 'pack') { snap(); o.st = 'packed'; log(o, 'Picked and packed', '', o.wh === 'CKR' ? 'w1' : 'w2'); save(); toast(`${o.no} ${t('packed')}`, 1); reR(); }
     if (d.act === 'ship') shipDlg(o);

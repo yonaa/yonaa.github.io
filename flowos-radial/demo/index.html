@@ -120,6 +120,13 @@ h2{font-size:16px;font-weight:700;margin:0 0 10px;color:var(--strong)}
 .map{position:relative}.wrap{overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}.wrap.zoomed{touch-action:none}.wrap.drag,.wrap.drag .rn{cursor:grabbing}
 .dp .rn text{stroke:none}.dp .n2{fill-opacity:1}.rn.q .nm,.rn.q .nm2,.rn.q .sub{visibility:hidden}.rn.q .hit{pointer-events:none}
 .lk{stroke-width:calc(var(--w)*var(--ls,1))}.lk.sh{stroke-dasharray:none;opacity:.35}
+/* map or ranked bars: same focus, same place */
+.mtop{flex:none;display:flex;align-items:center;gap:10px}.mtop .trail{flex:1}.mtop .seg{flex:none;margin:0;background:var(--surface)}
+.bars-on :is(.wrap,.zm,.legend){display:none}
+.bv{flex:1;min-height:0;overflow:auto;padding:10px 12px 20px 8px}.bv:focus{outline:none}.bv .meta b{color:var(--strong);font-size:18px}.bv .read{margin:12px 0 8px}
+.bar.rk{grid-template-columns:22px minmax(0,1fr) auto;gap:4px 10px;padding:10px 8px;width:100%;margin:0}
+.rk .no{color:var(--muted);font-weight:700}.rk .n{white-space:normal}.rk .n small{white-space:normal}.rk .v{font-size:16px;font-weight:700;color:var(--strong)}
+.rk i,.rk .c{grid-column:2/-1}.rk .c{text-align:left;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}.rk .c b{color:var(--text)}
 .zm{position:absolute;left:25px;bottom:64px;display:flex;flex-direction:column;gap:5px}.zm button{min-height:36px;min-width:36px;padding:0;font-size:18px;line-height:1;border:1px solid var(--line2);border-radius:10px;background:var(--canvas);color:var(--text);font-weight:700;cursor:pointer}.zm button:hover{border-color:var(--accent-g);color:var(--accent)}.zm button:disabled{opacity:.45;cursor:default}
 .rn:focus-visible{outline:2px solid var(--accent-g);outline-offset:2px}
 .rn .hit{fill:transparent}
@@ -160,7 +167,7 @@ h2{font-size:16px;font-weight:700;margin:0 0 10px;color:var(--strong)}
  .pop{left:0;right:auto}
  #q{flex:1 1 150px;min-width:150px;width:auto}
 }
-@media(max-width:520px){.legend .wide{display:none}.ph .sub,.ph .hlab,.ph .more{font-size:calc(var(--fs)*.9px)}.dd small{display:none}.card,.rc{padding:15px}.row{grid-template-columns:minmax(0,1fr) 96px 64px 12px}.row svg{display:none}.bar{grid-template-columns:90px minmax(0,1fr) 84px}.bar .c{display:none}.cb{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 46px}}
+@media(max-width:520px){.mtop{flex-wrap:wrap}.mtop .trail{flex:1 0 100%}.mtop .seg{flex:1;max-width:none}.bv{padding:5px 0 15px}.bar.rk{grid-template-columns:22px minmax(0,1fr) auto}.bar.rk .c{display:flex}.legend .wide{display:none}.ph .sub,.ph .hlab,.ph .more{font-size:calc(var(--fs)*.9px)}.dd small{display:none}.card,.rc{padding:15px}.row{grid-template-columns:minmax(0,1fr) 96px 64px 12px}.row svg{display:none}.bar{grid-template-columns:90px minmax(0,1fr) 84px}.bar .c{display:none}.cb{grid-template-columns:minmax(0,1.3fr) minmax(40px,1fr) 46px}}
 /* tabs: Metric, Strategy, Summary */
 .side{display:flex;flex-direction:column;min-height:0}
 .tabs,.seg{display:flex;gap:5px;padding:5px;background:var(--surface);border-radius:15px}
@@ -224,7 +231,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .compact .dd{min-height:36px}.compact .ghost{width:36px;height:36px;min-height:36px}.compact .pop button{min-height:32px}
 .compact input:not([type=range]){height:36px;font-size:14px}
 .compact .map{padding:8px 0 10px 20px;gap:5px}.compact .trail{min-height:40px}.compact .trail button{min-height:32px}.compact .trail .cur{padding:5px 10px}
-.compact .panel{padding:10px 20px 30px;gap:10px}.compact .card,.compact .rc{padding:15px}
+.compact .mtop .seg{padding:3px}.compact .mtop .seg button{min-height:32px}.compact .panel{padding:10px 20px 30px;gap:10px}.compact .card,.compact .rc{padding:15px}
 .compact h1{font-size:24px}.compact .big strong{font-size:28px}.compact .rc h3{font-size:18px;margin:2px 0 6px}
 .compact .row,.compact .bar,.compact .init{min-height:36px;padding:3px 8px}
 /* Ribbon: one metric over time, see ribbon.js */
@@ -274,7 +281,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </header>
 <main>
  <section class="map" aria-label="Root-cause map">
-  <nav class="trail" id="trail" aria-label="Focus trail"></nav>
+  <div class="mtop"><nav class="trail" id="trail" aria-label="Focus trail"></nav><div class="seg" id="vws" role="group" aria-label="Show causes as"><button type="button" data-vw="m" aria-pressed="true">Map</button><button type="button" data-vw="b" aria-pressed="false">Bars</button></div></div>
+  <div class="bv" id="bv" tabindex="-1" role="region" aria-label="Causes as ranked bars" hidden></div>
   <div class="wrap"><div class="sq"><svg id="rad" viewBox="-580 -580 1160 1160" role="img" aria-label="Focus with its causes on the left and effects on the right"></svg><div class="ctr" id="ctr"></div></div></div>
   <div class="zm" role="group" aria-label="Zoom"><button type="button" id="zi" title="Zoom in" aria-label="Zoom in">+</button><button type="button" id="zo" title="Zoom out" aria-label="Zoom out">−</button><button type="button" id="zr" title="Back to the first view" aria-label="Back to the first view">⟲</button></div>
   <div class="legend"><span><i class="dot d-on"></i>On track</span><span><i class="dot d-w"></i>Watch</span><span><i class="dot d-off"></i>Off track</span><span><i class="dot d-nd"></i>No data</span><span><b>Thick line, ringed dot</b> = biggest cause, click it next</span><span class="wide">Each ring outwards = one step further</span><span class="wide">Esc = back</span><span><b>Drag</b> = move the map</span><span class="hm-m"><b>Scroll</b> = zoom</span><span class="hm-t"><b>Pinch</b> = zoom</span></div>
@@ -692,6 +700,7 @@ for(const dim in SL)SEG[dim][1].forEach((nm,ix)=>{const k=ekey(dim,ix);ENT[k]={k
 LN.forEach((n,p)=>{for(let j=0;j<n;j++){const k=lkey(p,j);ENT[k]={k,t:'e',dim:'line',p,j,name:SEG.plant[1][p]+' Line '+(j+1),short:'Line '+(j+1),kind:KIND.line,m:MI.oee,owner:'p-'+(p===1?'yoga':'hendra'),parent:ekey('plant',p)}}});
 const PLANTM=M.filter(m=>m.dim==='plant');
 
+let vw='m';try{if(localStorage.getItem('urai-view')==='b')vw='b'}catch(e){} // m = map, b = ranked bars
 let tfull=false,P=N-1,cmp='bud',F='g',trail=['g'],prevF=null,POS={},busy=false,CC={};
 const val=(m,t)=>SER[m.id].a[t];
 const cv=(m,t)=>cmp==='bud'?SER[m.id].b[t]:(t>=12?SER[m.id].a[t-12]:null);
@@ -884,6 +893,7 @@ function pathTo(k){
 const R2=400,V=580;let R1=245;let CR=128,OP={};
 const GV={nd:'var(--muted)',on:'var(--up)',w:'var(--warn)',off:'var(--danger)','':'var(--link)'};
 function drawRadial(fresh){
+ if(vw==='b')return;
  const svg=$('rad'),w=svg.clientWidth||700,sc=w/(2*V),ph=matchMedia('(max-width:520px)').matches,fs=Math.max(17,(ph?12.5:12)/sc),SPAN=140;
  R1=ph?300:245;svg.style.setProperty('--fs',f1(fs));CR=ph?178:sc<.5?140:128;
  const n=node(F),cs=vis(F),ef=vef(F),top=cs.length&&cs[0].raw>0?cs[0].k:null;
@@ -1031,14 +1041,14 @@ function glide(to,ms=380){const a={...cam},id=++camT;if(RM()){cam=to;hold();late
 const step=f=>{const k=clp(cam.k*f,kMin(),KMAX),q=k/cam.k;glide({k,x:cam.x*q,y:cam.y*q},260)};
 $('zi').onclick=()=>step(1.6);$('zo').onclick=()=>step(1/1.6);$('zr').onclick=()=>glide({x:0,y:0,k:1});
 {const w=document.querySelector('.wrap'),P=new Map;let mv=0,pd=0;const uv=(x,y)=>{const r=$('rad').getBoundingClientRect(),s=unit();return[(x-r.left)/s-V,(y-r.top)/s-V]};
- w.parentNode.addEventListener('wheel',e=>{if(busy||e.target.closest('.trail')||!e.ctrlKey&&matchMedia('(max-width:900px)').matches)return;e.preventDefault();zoomAt(Math.exp(-clp(e.deltaY*(e.deltaMode?16:1),-80,80)*(e.ctrlKey?.012:.0035)),...uv(e.clientX,e.clientY))},{passive:false});
+ w.parentNode.addEventListener('wheel',e=>{if(busy||vw==='b'||e.target.closest('.trail')||!e.ctrlKey&&matchMedia('(max-width:900px)').matches)return;e.preventDefault();zoomAt(Math.exp(-clp(e.deltaY*(e.deltaMode?16:1),-80,80)*(e.ctrlKey?.012:.0035)),...uv(e.clientX,e.clientY))},{passive:false});
  w.addEventListener('pointerdown',e=>{if(e.button)return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)mv=0;pd=0});
  document.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o||busy)return;const n=[e.clientX,e.clientY];P.set(e.pointerId,n);
   if(P.size===1){mv+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(mv>6){camT++;w.classList.add('drag');const s=unit();cam.x+=(n[0]-o[0])/s;cam.y+=(n[1]-o[1])/s;hold();later()}}
   else{mv=99;const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoomAt(d/pd,...uv((a[0]+b[0])/2,(a[1]+b[1])/2));pd=d}});
  for(const t of['pointerup','pointercancel'])document.addEventListener(t,e=>{P.delete(e.pointerId);pd=0;w.classList.remove('drag')});
  w.addEventListener('click',e=>{if(mv>6&&e.detail){e.stopPropagation();mv=0}});
- document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.target.closest('input,dialog,.panel'))return;if(e.key==='+'||e.key==='=')step(1.6);else if(e.key==='-')step(1/1.6);else if(e.key==='0')$('zr').click()})}
+ document.addEventListener('keydown',e=>{if(vw==='b'||e.metaKey||e.ctrlKey||e.target.closest('input,dialog,.panel'))return;if(e.key==='+'||e.key==='=')step(1.6);else if(e.key==='-')step(1/1.6);else if(e.key==='0')$('zr').click()})}
 function drawCenter(){
  const n=node(F),c=$('ctr'),s=sr(n),p=dparts(n),st=statN(n);
  const tri=p&&p.cl?`<em class="tri g-${st}">${p.cl==='bad'?'▼':'▲'}</em>`:'';
@@ -1129,9 +1139,19 @@ function spark(s){
 }
 const rows=(ks,z)=>(ks=ks.filter(k=>acc(k)>0)).length?`<div class="rows">${ks.map(k=>{const n=node(k),st=statN(n);return `<button class="row" data-go="${k}"><span class="n">${n.name}<small>${kindOf(n)}</small></span>${spark(acc(k)<2?null:sr(n))}<span class="v">${valTxt(n)}</span><span class="c">${acc(k)<2?'':cnt(n)?'on track':dl(n)}</span><i class="dot d-${st}" title="${SN[st]||''}"></i></button>`}).join('')}</div>`:'<p class="empty">None in the model.</p>';
 const inits=list=>(list=list.filter(i=>acc('i-'+i.id)>0)).length?list.map(i=>acc('i-'+i.id)<2?`<button class="init" data-go="i-${i.id}"><span>${i.n}</span><span class="st">Locked</span></button>`:`<button class="init" data-go="i-${i.id}"><span>${i.n}</span><span class="st ${i.st==='On plan'?'ok':i.st==='Late'?'bad':'warn'}">${i.st}</span><small>${P_(i.owner).n} · due ${i.due}</small><span class="prog" title="${i.pg}% done"><b style="width:${i.pg}%"></b></span></button>`).join(''):'<p class="empty">No initiative covers this yet.</p>';
-function causeRows(k){
+// big = the ranked view beside the map: rank, value, gap and status in words, bar in the status colour
+function causeRows(k,big){
  const cs=vis(k);if(!cs.length)return '<p class="empty">No upstream cause in the model.</p>';
+ if(big)return `<div class="bars">${cs.map((c,i)=>{const n=node(c.k),st=n.t==='x'?'':statN(n),top=i===0&&c.raw>0,lk=acc(c.k)<2;return `<button class="bar rk${top?' top':''}" data-go="${c.k}"><span class="no">${i+1}</span><span class="n">${n.name}<small>${top?'Suggested next · ':''}${kindOf(n)}</small></span><span class="v">${share(c)}</span><i><b style="width:${f1(c.pct)}%;background:${SV[st]}"></b></i><span class="c">${n.t==='x'?'':`<b>${valTxt(n)}${!lk&&cnt(n)?' on track':''}</b>`}${!lk&&dparts(n)?`<span>${dl(n)} vs ${cname()}</span>`:''}${st?`<span class="${SC[st]}">${SN[st]}</span>`:''}</span></button>`}).join('')}</div>`;
  return `<div class="bars">${cs.map((c,i)=>{const n=node(c.k);return `<button class="bar cb${i===0&&c.raw>0?' top':''}" data-go="${c.k}"><span class="n">${n.name}<small>${i===0&&c.raw>0?'Suggested next · ':''}${kindOf(n)}</small></span><i><b style="width:${f1(c.pct)}%"></b></i><span class="v">${c.band||nf(c.pct,0)+'%'}</span><span class="c">${n.t==='x'?'':acc(c.k)<2||cnt(n)?valTxt(n):dl(n)}</span></button>`}).join('')}</div>`;
+}
+function drawBars(){
+ const on=vw==='b',v=$('bv');v.hidden=!on;v.parentNode.classList.toggle('bars-on',on);
+ document.querySelectorAll('[data-vw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vw===vw));
+ if(!on){v.innerHTML='';return}
+ const n=node(F),s=sr(n),st=statN(n),p=dparts(n),cs=vis(F),had=v.contains(document.activeElement);
+ v.innerHTML=`<h2>${cs.length?'Causes of '+n.name+', largest first':n.name}</h2><div class="meta">${s?`<b>${valTxt(n)}${cnt(n)?' on track':''}</b>`:''}${p?`<span>${dl(n)} vs ${cname()}</span>`:''}${st?`<span class="pill ${SC[st]}">${SN[st]}</span>`:''}${isRoot(n)?'<span class="pill">Root cause</span>':''}</div>${cs.length?`<p class="read">${cs[0].raw>0?`Share of the gap${cnt(n)?'':' to '+cname()}, ${ml(P)}. Choose a cause to make it the focus.`:'None of these adds to the gap.'}</p>`:''}${causeRows(F,1)}`;
+ if(F!==prevF)v.scrollTop=0;if(had)v.focus({preventScroll:true});
 }
 /* ---------- ribbon: one metric over time, point or drag to read each value. Same file in every Time Blocking app ----------
    Idea: React Bits ActivityRibbon (reactbits.dev), David Haz, MIT + Commons Clause. Plain JS, needs ribbon.css.
@@ -1288,7 +1308,7 @@ function vFocus(n){
  h+=defOf(n);
  if(s){jobs.push(()=>vari('cv',s));h+=trend(s,`${n.t==='e'?n.m.n+' at '+n.name:n.t==='g'?n.m.n:cnt(n)?'Metrics on track':'Last 24 months'}, to ${ml(P)}`)+chartBox('cv',s.c?`Monthly gap to ${cname()}`:'Metrics off track')}
  h+=brk(n);
- if(n.t!=='p'&&n.t!=='i')h+=`<h2>${n.t==='g'?'Subsidiaries · share of the EBITDA gap':'Caused by · share of the gap'}</h2>${causeRows(n.k)}`;
+ if(n.t!=='p'&&n.t!=='i'&&vw==='m')h+=`<h2>${n.t==='g'?'Subsidiaries · share of the EBITDA gap':'Caused by · share of the gap'}</h2>${causeRows(n.k)}`;
  if(n.t==='g'){const gm=d=>rows(M.filter(m=>m.dom===d).map(m=>'m-'+m.id));h+=`<h2>Shared external drivers · hit several companies at once</h2>${gm('ext')}<h2>Group performance</h2>${gm('g_fin')}<h2>Capital & returns</h2>${gm('g_cap')}<h2>Group ESG & safety</h2>${gm('g_esg')}`}
  h+=`<h2>Affects</h2>${rows(effects(n.k))}`;
  if(!root)h+=`<h2>Initiatives</h2>${inits(iniOf(n))}`;
@@ -1301,7 +1321,7 @@ function render(){
  const n=node(F);
  $('panel').innerHTML=(role==='grp'?'':`<p class="note asn">Viewing as <b>${ROLES[role].n}</b>, ${CN(ROLES[role].co).short}. Locked items show a name and status only. This is a display demo, not real security.</p>`)+(tab==='s'?vStrategy():tab==='y'?vSummary(n):vFocus(n))+`<p class="note">Sample data: a fictional holding and six subsidiaries, invented and internally consistent. ${M.length} metrics, ${Object.keys(ENT).length} sites and segments, ${Object.keys(PPL).length} people, ${INI.length} initiatives. Months Jan 2024 to Nov 2026.${tab==='s'?' The plan is a simple estimate: gaps close in straight proportion along the chain.':''}</p>`;if(tab==='m')cards($('panel'));paint();
  const c=coOf(n);$('coName').textContent=c==='grp'?GRP.name:GRP.short+' · '+CN(c).name;
- drawTrail();drawRadial(F!==prevF);drawCenter();prevF=F;
+ drawTrail();drawBars();drawRadial(F!==prevF);drawCenter();prevF=F;
  jobs.forEach(f=>f());
 }
 
@@ -1503,9 +1523,10 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter')find()});
 document.addEventListener('click',e=>{
  if(e.target.closest('.more-t')){tfull=true;drawTrail();return}
  const tb=e.target.closest('[data-tab]');if(tb){setTab(tb.dataset.tab);if(!tb.dataset.go){render();return}}
+ const vb=e.target.closest('[data-vw]');if(vb){if(vb.dataset.vw===vw||busy)return;vw=vb.dataset.vw;try{localStorage.setItem('urai-view',vw)}catch(e){}prevF=null;render();return}
  const g=e.target.closest('[data-go]');if(!g)return;tfull=false;
  if(g.classList.contains('rn'))fly(g.dataset.go,g);else go(g.dataset.go);
- if(g.closest('.panel')){$('panel').scrollTop=0;if(matchMedia('(max-width:900px)').matches)scrollTo({top:0})}
+ if(g.closest('.panel,.bv')){$('panel').scrollTop=0;if(matchMedia('(max-width:900px)').matches)scrollTo({top:0})}
 });
 document.addEventListener('keydown',e=>{
  const g=e.target.closest&&e.target.closest('g.rn');
