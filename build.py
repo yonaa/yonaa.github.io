@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Reads the title, lead and picture of every live introduction page and writes index.html + img/.
-Run after an introduction changes: python3 build.py   (needs Pillow)"""
-import html, io, json, re, urllib.request
+"""Reads the title, lead and picture of every introduction page in this folder (copied by paket-offline/tayang.py), in both languages,
+and writes index.html, lainnya.html and img/. Run after an introduction changes: python3 build.py   (needs Pillow)"""
+import html, json, re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
@@ -27,29 +27,34 @@ def two(a, b=None, esc=html.escape):
     if b is None and a not in ENG: raise SystemExit(f'en.json has no English for: {a}')
     return f'<span lang="id">{esc(a)}</span><span lang="en">{esc(b or ENG[a])}</span>'
 
-def get(url):
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return r.read()
+def eng(page, text):
+    """the English the introduction itself uses for a text, else en.json"""
+    m = re.search(re.escape(json.dumps(text, ensure_ascii=False)) + r'\s*[:,]\s*("(?:[^"\\]|\\.)*")', page)
+    if not m and text not in ENG: raise SystemExit(f'no English for: {text}')
+    return json.loads(m[1]) if m else ENG[text]
 
 def read(repo):
-    s = get(SITE + repo + '/').decode()
+    s = (HERE / repo / 'index.html').read_text()
     def one(p):
         m = re.search(p, s, re.S)
         if not m: raise SystemExit(f'{repo}: nothing found for {p}')
         return html.unescape(re.sub('<.*?>', '', m[1])).strip()
-    pic = one(r'og:image" content="([^"]+)"')
+    pic = one(r'og:image" content="([^"]+)"').replace(SITE, '')
     for t in ('dark', 'light'):
-        i = Image.open(io.BytesIO(get(pic.replace('-dark.', f'-{t}.')))).convert('RGB')
-        i.crop((0, 0, i.width, min(i.height, i.width * 10 // 16))).resize((800, 500), Image.LANCZOS).save(HERE / 'img' / f'{repo}-{t}.webp', quality=80)
-    return {'name': one(r'<title>(.*?)</title>').split(' · ')[0], 'h': one(r'<h1[^>]*>(.*?)</h1>'), 'who': one(r'class="lead">(.*?)</p>').split('. ')[0].rstrip('.')}
+        for l in ('', '-en'):
+            i = Image.open(HERE / pic.replace('-dark.', f'-{t}{l}.')).convert('RGB')
+            i.crop((0, 0, i.width, min(i.height, i.width * 10 // 16))).resize((800, 500), Image.LANCZOS).save(HERE / 'img' / f'{repo}-{t}{l}.webp', quality=80)
+    first = lambda x: x.split('. ')[0].rstrip('.') + '.'
+    h, lead = one(r'<h1[^>]*>(.*?)</h1>'), one(r'class="lead">(.*?)</p>')
+    return {'name': one(r'<title>(.*?)</title>').split(' · ')[0], 'h': two(h, eng(s, h)), 'who': two(first(lead), first(eng(s, lead)))}
 
 # bento sizes by position, 4 columns: b = 2x2, d = 2x1, x = full row, s = 1x1. Every length here fills its rows.
 SIZES = {1: ['d x'], 2: 'dd', 3: 'bdd', 4: 'bssd', 5: 'bssss', 6: 'bssbss'}
 
 def card(repo, lang, d, size):
     e = html.escape
-    return f'''<li class="{size}"><a class="card" href="/{repo}/" data-p="/{repo}/"><picture><source srcset="img/{repo}-light.webp" media="(prefers-color-scheme:light)"><img src="img/{repo}-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
-<span class="n">{e(d['name'])}</span><h3>{two(d['h'])}</h3><p>{two(d['who'] + '.', ENG.get(d['who'], '') + '.' if d['who'] in ENG else None)}</p><span class="l">{two(lang)}</span></a></li>'''
+    return f'''<li class="{size}"><a class="card" href="/{repo}/"><picture><source srcset="img/{repo}-light.webp" media="(prefers-color-scheme:light)"><img src="img/{repo}-dark.webp" width="800" height="500" loading="lazy" alt=""></picture>
+<span class="n">{e(d['name'])}</span><h3>{d['h']}</h3><p>{d['who']}</p><span class="l">{two(lang)}</span></a></li>'''
 
 if __name__ == '__main__':
     repos = [r for g in GROUPS for r, _ in g[2]]
@@ -57,7 +62,7 @@ if __name__ == '__main__':
         data = dict(zip(repos, ex.map(read, repos)))
     n = len(UTAMA); more = len(repos) - n
     PAGES = {
-        'index.html': (True, 'Demo', f'{n} demo untuk masalah kerja sehari-hari', 'Masalah mana yang mirip dengan di tempat Anda?', f'Ada {n} demo yang bisa langsung dicoba di browser, tanpa mendaftar. Pilih satu untuk membaca ringkasannya dulu, lalu buka demonya.', f'{n} demos you can try right in your browser, without signing up.', '', f'<a class="go" href="lainnya.html">{two(f"Lihat {more} demo lainnya →", f"See {more} more demos →")}</a>'),
+        'index.html': (True, 'Demo', f'{n} demo untuk masalah kerja sehari-hari', 'Masalah mana yang mirip dengan di tempat Anda?', f'Ada {n} demo yang bisa langsung dicoba di browser, tanpa mendaftar. Pilih satu untuk membaca ringkasannya dulu, lalu buka demonya.', f'{n} demos you can try right in your browser, without signing up. Pick one to read a short summary first, then open the demo.', '', f'<a class="go" href="lainnya.html">{two(f"Lihat {more} demo lainnya →", f"See {more} more demos →")}</a>'),
         'lainnya.html': (False, 'Demo lainnya', f'{more} demo lainnya', 'Demo lainnya', f'Ada {more} demo lagi untuk kebutuhan yang lebih khusus. Semuanya juga bisa langsung dicoba di browser, tanpa mendaftar.', f'{more} more demos for more specific needs. They also run right in your browser, without signing up.', f'<a class="go" href="./">{two("← Demo utama")}</a>', f'<a class="go" href="./">{two("← Kembali ke demo utama")}</a>'),
     }
     for f, (utama, title, og, h1, lead, lead_en, up, down) in PAGES.items():

@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}@media(max-width:360px){header .w{gap:6px;padding-left:16px;padding-right:16px}header .logo i{display:none}}
 </style>
 <script>
 (() => {
@@ -85,7 +86,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo">Risk Register</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo">Risk Register</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Risiko dipantau setiap bulan, bukan hanya saat audit</h1>
@@ -119,5 +120,54 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Ganti ke mode gelap": "Switch to dark mode",
+ "Ganti ke mode terang": "Switch to light mode",
+ "Risk Register · risiko yang terpantau setiap bulan": "Risk Register · risks watched every month",
+ "Risiko dipantau setiap bulan, bukan hanya saat audit": "Risks watched every month, not only at audit time",
+ "Untuk tim manajemen risiko dan direksi. Risiko, tindakan, penanggung jawab, dan tanda bahayanya ada di satu tempat.": "For risk management teams and directors. The risks, actions, owners and warning signs are in one place.",
+ "Beranda: risiko yang perlu perhatian, tugas, dan peta risiko": "Home page: risks that need attention, tasks and the risk map",
+ "Tiga hal yang sering terlewat": "Three things that are often missed",
+ "Daftar risiko jarang diperbarui": "The risk list is rarely updated",
+ "Setiap risiko punya pemilik, tingkat sebelum dan sesudah tindakan, dan status persetujuan.": "Every risk has an owner, a level before and after action, and an approval status.",
+ "Daftar risiko dengan pemilik, tingkat, dan status": "Risk list with owner, level and status",
+ "Tanda bahaya terlambat dibaca": "Warning signs are read too late",
+ "Indikator diisi tiap bulan dan warnanya berubah saat melewati batas. Yang melampaui toleransi harus dinaikkan ke atasan.": "Indicators are filled in every month and change colour when they pass a limit. Anything beyond tolerance must be escalated.",
+ "Pemantauan indikator risiko per bulan": "Monthly monitoring of risk indicators",
+ "Rencana tindakan tidak ditagih": "Nobody follows up the action plans",
+ "Tindakan, biaya, dan kemajuannya terlihat per bulan, termasuk yang terlambat.": "Actions, costs and progress are shown by month, including the late ones.",
+ "Rencana penanganan dengan kemajuan tiap bulan": "Treatment plan with progress for each month",
+ "Setiap orang tahu tugasnya": "Everyone knows their task",
+ "Pemilik risiko": "Risk owner",
+ "Mengisi indikator dan menjalankan tindakan.": "Fills in the indicators and carries out the actions.",
+ "Tim manajemen risiko": "Risk management team",
+ "Meninjau, mengembalikan, atau meneruskan.": "Reviews, returns or passes on.",
+ "Direksi": "Directors",
+ "Melihat risiko teratas dan yang melewati batas.": "See the top risks and the ones beyond the limits.",
+ "Ketuk satu kotak di peta risiko": "Tap a box on the risk map",
+ "Lihat risiko di dalamnya.": "See the risks inside it.",
+ "Buka Lanjutan, lalu KRI & pemantauan": "Open Advanced, then KRI & monitoring",
+ "Lihat indikator yang melewati batas.": "See the indicators that passed a limit.",
+ "Ganti pengguna di kiri bawah": "Change the user at the bottom left",
+ "Lihat tugas yang berbeda untuk tiap peran.": "See how the tasks differ for each role.",
+ "Cocok untuk perusahaan Anda?": "Right for your company?",
+ "Ini demo konsep. Kriteria, batas toleransi, dan alur persetujuannya bisa mengikuti kebijakan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The criteria, tolerance limits and approval steps can follow your policy. If something looks interesting or not quite right, reply to the person who sent you this link."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); tl(); };
+  const th = document.getElementById('th'), tl = () => { const id = Object.keys(EN).find(k => EN[k] === th.title) || th.title, t = document.documentElement.lang === 'en' ? EN[id] || id : id; if (t !== th.title) { th.title = t; th.setAttribute('aria-label', t); } }; new MutationObserver(tl).observe(th, { attributeFilter: ['title'] });
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

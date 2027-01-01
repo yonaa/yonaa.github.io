@@ -1,0 +1,1 @@
+import{d as i,c as e,F as n,i as c,h as r,a as t,T as m,t as d}from"./index-BuRB4znE.js";const u={key:0,class:"nl"},k=i({__name:"NumberedList",props:{items:{}},setup(s){return(o,p)=>s.items.length?(t(),e("ol",u,[(t(!0),e(n,null,c(s.items,(a,l)=>(t(),e("li",{key:l},[m(o.$slots,"default",{item:a},()=>[r(d(a),1)])]))),128))])):(t(),e(n,{key:1},[r("—")],64))}});export{k as _};

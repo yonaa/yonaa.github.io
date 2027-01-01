@@ -4,12 +4,12 @@
   let from = ''; try { from = sessionStorage.daftar === 'lainnya.html' ? 'lainnya.html' : ''; } catch {} // back to the list the visitor came from
   const home = new URL('./' + from, document.currentScript.src).href, bar = document.querySelector('header > .w > .logo');
   const a = document.createElement('a'), css = document.createElement('style');
-  let en = false; try { en = !bar && localStorage.getItem('tb-lang') === 'en'; } catch {} // introductions (bar) are in Indonesian only
-  a.id = 'backhome'; a.href = home; a.innerHTML = `← <span>${en ? 'All demos' : 'Semua demo'}</span>`; a.lang = en ? 'en' : 'id';
+  const label = () => { let en = false; try { en = localStorage.getItem('tb-lang') === 'en'; } catch {} a.firstElementChild.textContent = en ? 'All demos' : 'Semua demo'; a.lang = en ? 'en' : 'id'; a.setAttribute('aria-label', en ? 'Back to all demos' : 'Kembali ke semua demo'); };
+  a.id = 'backhome'; a.href = home; a.innerHTML = '← <span></span>'; label();
+  document.addEventListener('click', () => setTimeout(label)); addEventListener('storage', label); // the language can change while the page is open
   css.textContent = bar
     ? '#backhome{color:inherit;font-size:14px;font-weight:500;text-decoration:none;opacity:.75;white-space:nowrap;padding:10px 0;margin-inline-end:auto}#backhome:hover{opacity:1;text-decoration:underline}@media(max-width:480px){#backhome{font-size:0}#backhome::before{content:"←";font-size:20px;padding:8px}#backhome{margin-inline-end:0}}'
     : '#backhome{position:fixed;left:0;top:50%;z-index:2147483000;display:flex;align-items:center;height:48px;margin-top:-24px;padding:0 5px 0 3px;background:#1a1a1a;color:#fff;border:1px solid #6b6b6b;border-left:0;border-radius:0 10px 10px 0;font:500 13px/1 "Libre Franklin",system-ui,sans-serif;text-decoration:none;white-space:nowrap;opacity:.85}#backhome span{display:none;margin-left:6px}#backhome.open,#backhome:hover,#backhome:focus-visible{opacity:1;padding-right:14px}#backhome.open span,#backhome:hover span,#backhome:focus-visible span{display:inline}#backhome:focus-visible{outline:2px solid #f58020;outline-offset:2px}@media print{#backhome{display:none}}';
-  a.setAttribute('aria-label', en ? 'Back to all demos' : 'Kembali ke semua demo');
   let seen; try { seen = sessionStorage.backhome; sessionStorage.backhome = 1; } catch {}
   if (!bar && !seen) { a.className = 'open'; setTimeout(() => a.classList.remove('open'), 2500); } // label once per visit, then tucked into the margin so it covers nothing
   document.head.append(css);

@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}@media(max-width:360px){header .w{gap:6px;padding-left:16px;padding-right:16px}header .logo i{display:none}}
 </style>
 <script>
 (() => {
@@ -85,7 +86,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>Order Portal</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>Order Portal</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Pelanggan memesan sendiri, tim Anda tidak lagi menyalin dari chat</h1>
@@ -119,5 +120,54 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Dua sisi, satu data": "Two sides, one set of data",
+ "Ganti ke mode gelap": "Switch to dark mode",
+ "Ganti ke mode terang": "Switch to light mode",
+ "Order Portal · pesanan B2B tanpa salah catat": "Order Portal · B2B orders without copying mistakes",
+ "Pelanggan memesan sendiri, tim Anda tidak lagi menyalin dari chat": "Customers place their own orders, so your team stops copying them from chat",
+ "Untuk distributor dan grosir. Pelanggan melihat harga, stok, dan jadwal kirimnya sendiri. Tim Anda tinggal mengonfirmasi.": "For distributors and wholesalers. Customers see their own prices, stock and delivery days. Your team only has to confirm.",
+ "Beranda pelanggan: pesanan berjalan, sisa kredit, dan pesan ulang": "Customer home page: open orders, remaining credit and quick reorder",
+ "Tiga hal yang membuat pesanan bermasalah": "Three things that cause trouble with orders",
+ "Pesanan dari chat salah catat": "Orders from chat are copied wrongly",
+ "Pelanggan memilih dari katalog dengan harga dan stoknya sendiri. Pesanan rutin masuk ke keranjang dengan sekali ketuk.": "Customers choose from a catalog with their own prices and stock. A regular order goes into the cart with one tap.",
+ "Katalog produk dengan harga pelanggan dan status stok": "Product catalog with customer prices and stock status",
+ "Masalah baru ketahuan saat barang dikirim": "Problems only show up when the goods ship",
+ "Kredit tertahan, stok kurang, dan pengiriman terlambat muncul di dashboard pagi itu juga.": "Credit holds, short stock and late deliveries are on the dashboard that same morning.",
+ "Dashboard admin: pesanan yang perlu perhatian dan jadwal kirim": "Admin dashboard: orders that need attention and the delivery schedule",
+ "Tagihan lewat jatuh tempo tidak terpantau": "Nobody is watching the overdue invoices",
+ "Piutang dikelompokkan menurut umurnya, jadi jelas siapa yang perlu ditagih dulu.": "Receivables are grouped by age, so it is clear who to chase first.",
+ "Piutang menurut umur dan daftar tagihan": "Receivables by age and the list of invoices",
+ "Pelanggan": "Customers",
+ "Memesan dan melacak kiriman kapan saja.": "Order and track deliveries at any time.",
+ "Tim sales dan admin": "Sales and admin team",
+ "Mengurus yang bermasalah, bukan menyalin pesanan.": "Deals with the problems instead of copying orders.",
+ "Keuangan": "Finance",
+ "Melihat piutang dan batas kredit.": "Sees receivables and credit limits.",
+ "Pesan ulang dari beranda": "Reorder from the home page",
+ "Lalu tekan Buat order (Place order).": "Then press Place order.",
+ "Pindah ke Sales & admin": "Switch to Sales & admin",
+ "Buka Order, lalu konfirmasi pesanan yang baru masuk.": "Open Orders, then confirm an order that just came in.",
+ "Buka Piutang (Receivables)": "Open Receivables",
+ "Lihat tagihan yang lewat jatuh tempo.": "See the overdue invoices.",
+ "Cocok untuk usaha distribusi Anda?": "Right for your distribution business?",
+ "Ini demo konsep. Harga per pelanggan, rute kirim, dan aturan kreditnya bisa disesuaikan. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The prices per customer, delivery routes and credit rules can be adapted. If something looks interesting or not quite right, reply to the person who sent you this link."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); tl(); };
+  const th = document.getElementById('th'), tl = () => { const id = Object.keys(EN).find(k => EN[k] === th.title) || th.title, t = document.documentElement.lang === 'en' ? EN[id] || id : id; if (t !== th.title) { th.title = t; th.setAttribute('aria-label', t); } }; new MutationObserver(tl).observe(th, { attributeFilter: ['title'] });
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>

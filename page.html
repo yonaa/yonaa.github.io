@@ -78,7 +78,7 @@ html[lang=id] span[lang=en],html[lang=en] span[lang=id]{display:none}
     root.lang = l; document.title = T[l];
     document.querySelectorAll('#lg button').forEach(b => b.setAttribute('aria-pressed', b.lang === l));
     document.querySelector('nav')?.setAttribute('aria-label', l === 'en' ? 'Areas' : 'Bidang');
-    document.querySelectorAll('a.card').forEach(a => { a.href = a.dataset.p + (l === 'en' ? 'demo/' : ''); }); // the introductions are in Indonesian only, so English goes straight to the demo
+    const pic = u => u.replace('-en.webp', '.webp').replace('.webp', l === 'en' ? '-en.webp' : '.webp'); document.querySelectorAll('.card picture').forEach(p => { const a = p.children[0], b = p.children[1]; a.setAttribute('srcset', pic(a.getAttribute('srcset'))); b.setAttribute('src', pic(b.getAttribute('src'))); });
     dispatchEvent(new Event('bahasa'));
   };
   const asked = new URLSearchParams(location.search).get('lang'); let now = asked === 'en' || asked === 'id' ? asked : read(); if (asked === now) keep(now);
@@ -111,7 +111,7 @@ html[lang=id] span[lang=en],html[lang=en] span[lang=id]{display:none}
 </script>
 </head>
 <body>
-<header class="w top"><div id="lg" role="group" aria-label="Bahasa / Language"><button type="button" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" lang="en" aria-label="English">EN</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button>@@UP@@<h1>@@H1@@</h1>
+<header class="w top"><div id="lg" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button>@@UP@@<h1>@@H1@@</h1>
 <p>@@LEAD@@</p></header>
 <nav aria-label="Bidang"><div class="w">@@NAV@@</div></nav>
 <main>

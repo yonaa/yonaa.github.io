@@ -59,6 +59,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 .logo{white-space:nowrap}@media(max-width:480px){header .w{gap:8px}.btn.s{padding:0 12px}}
 #th:hover{border-color:var(--accent-g);color:var(--accent)}
 #th:focus-visible{outline:3px solid var(--accent-g);outline-offset:3px}
+.bhs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;margin-left:auto}.bhs button{min-width:40px;min-height:36px;padding:0 8px;border:0;border-radius:7px;background:none;color:var(--muted);font:700 14px 'Libre Franklin',sans-serif;cursor:pointer}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.bhs button:focus-visible{outline:3px solid var(--accent-g);outline-offset:2px}.bhs+#th{margin-left:0}@media(max-width:480px){.bhs button{min-width:34px;padding:0 4px}header .btn.s{display:none}}@media(max-width:360px){header .w{gap:6px;padding-left:16px;padding-right:16px}header .logo i{display:none}}
 </style>
 <script>
 (() => {
@@ -85,7 +86,7 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 </script>
 </head>
 <body>
-<header><div class="w"><span class="logo"><i></i>Vendor Portal</span><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
+<header><div class="w"><span class="logo"><i></i>Vendor Portal</span><div class="bhs" role="group" aria-label="Bahasa / Language"><button type="button" lang="en" aria-label="English" data-b="en">EN</button><button type="button" lang="id" aria-label="Bahasa Indonesia" data-b="id">ID</button></div><button id="th" type="button" aria-label="Ganti mode terang atau gelap"></button><a class="btn s" href="demo/">Buka demo</a></div></header>
 <main>
 <div class="w hero">
   <h1>Dokumen vendor lengkap dan berlaku, tanpa menagih lewat email</h1>
@@ -119,5 +120,54 @@ footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
   <div class="cta"><a class="btn" href="demo/">Buka demo</a></div></div></div>
 </main>
 <footer><div class="w">Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.</div></footer>
+<script>
+/* dua bahasa: pilihan yang sama dipakai demonya (tb-lang) */
+(() => { const EN = {
+ "Buka demo": "Open the demo",
+ "Coba ini di demo": "Try this in the demo",
+ "Perusahaan, orang, dan semua angka di halaman ini dan di demo adalah fiktif.": "The company, people and all numbers on this page and in the demo are fictional.",
+ "Langsung bisa dicoba, tanpa mendaftar. Demo berbahasa Indonesia dan Inggris.": "Try it right away, no sign-up. The demo is in English and Indonesian.",
+ "Dua sisi, satu data": "Two sides, one set of data",
+ "Ganti ke mode gelap": "Switch to dark mode",
+ "Ganti ke mode terang": "Switch to light mode",
+ "Vendor Portal · pendaftaran vendor yang lengkap dan aman": "Vendor Portal · complete and safe vendor registration",
+ "Dokumen vendor lengkap dan berlaku, tanpa menagih lewat email": "Vendor documents complete and valid, without chasing them by email",
+ "Untuk tim pengadaan. Calon vendor mendaftar sendiri, dokumennya diperiksa di satu tempat, dan yang hampir kedaluwarsa muncul lebih awal.": "For purchasing teams. New vendors register themselves, their documents are checked in one place, and the ones about to expire show up early.",
+ "Dashboard pengadaan: pendaftaran yang menunggu dan dokumen yang segera habis": "Purchasing dashboard: registrations that are waiting and documents that expire soon",
+ "Tiga risiko dari data vendor": "Three risks in vendor data",
+ "Perubahan rekening yang ternyata penipuan": "A bank account change that turns out to be fraud",
+ "Permintaan ganti rekening ditahan. Tim harus menelepon kontak yang sudah tersimpan sebelum menyetujuinya.": "A request to change the account is put on hold. The team must call the contact already on file before approving it.",
+ "Peringatan perubahan rekening bank vendor yang menunggu verifikasi": "Warning about a vendor's bank account change that is waiting for verification",
+ "Izin vendor habis tanpa ada yang sadar": "A vendor's permit expires and nobody notices",
+ "Status dokumen terlihat di daftar vendor, dari yang masih berlaku sampai yang sudah lewat.": "The vendor list shows the status of the documents, from still valid to already expired.",
+ "Daftar vendor dengan status dokumen": "Vendor list with document status",
+ "Pendaftaran bolak-balik karena kurang lengkap": "Registrations go back and forth because something is missing",
+ "Antrean menunjukkan status, peninjau, dan sudah berapa hari. Buka satu vendor untuk melihat apa yang kurang.": "The queue shows the status, the reviewer and how many days it has been. Open a vendor to see what is missing.",
+ "Antrean pendaftaran vendor dengan peninjau dan lama menunggu": "Vendor registration queue with reviewers and waiting time",
+ "Calon vendor": "New vendors",
+ "Mendaftar bertahap dan mengecek status sendiri.": "Register step by step and check the status themselves.",
+ "Tim pengadaan": "Purchasing team",
+ "Memeriksa dari satu antrean.": "Checks everything from one queue.",
+ "Keuangan": "Finance",
+ "Memastikan rekening benar sebelum membayar.": "Makes sure the bank account is right before paying.",
+ "Isi satu langkah pendaftaran": "Fill in one registration step",
+ "Tekan Isi dengan data contoh (Fill with sample data) supaya cepat.": "Press Fill with sample data to save time.",
+ "Pindah ke Procurement": "Switch to Procurement",
+ "Buka Antrian review (Review queue).": "Open Review queue.",
+ "Buka PT Kopi Gunung Halimun": "Open PT Kopi Gunung Halimun",
+ "Ada di Dasbor (Dashboard). Lihat perubahan rekening yang ditahan.": "It is on the Dashboard. See the account change that is on hold.",
+ "Cocok untuk vendor Anda?": "Right for your vendors?",
+ "Ini demo konsep. Dokumen wajib, tahap pemeriksaan, dan kategorinya bisa mengikuti kebijakan Anda. Kalau ada yang menarik atau kurang pas, balas pesan orang yang mengirim tautan ini.": "This is a concept demo. The required documents, review steps and categories can follow your policy. If something looks interesting or not quite right, reply to the person who sent you this link."
+};
+  const P = [], W = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (W.nextNode()) { const n = W.currentNode, t = n.data.trim(); if (Object.hasOwn(EN, t) && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) P.push([n, n.data, n.data.replace(t, () => EN[t])]); }
+  const G = [...document.querySelectorAll('main picture')].map(p => { const i = p.querySelector('img'); return [i, i.alt, p.querySelector('source')]; }), J = document.title;
+  const set = b => { const e = b === 'en'; document.documentElement.lang = b; P.forEach(([n, i, x]) => { n.data = e ? x : i; }); document.title = e ? EN[J] : J; G.forEach(([i, alt, s]) => { i.alt = e ? EN[alt] : alt; const f = u => u.replace('-en.webp', '.webp').replace('.webp', e ? '-en.webp' : '.webp'); s.setAttribute('srcset', f(s.getAttribute('srcset'))); i.setAttribute('src', f(i.getAttribute('src'))); });
+    document.querySelectorAll('.bhs button').forEach(x => x.setAttribute('aria-pressed', x.dataset.b === b)); tl(); };
+  const th = document.getElementById('th'), tl = () => { const id = Object.keys(EN).find(k => EN[k] === th.title) || th.title, t = document.documentElement.lang === 'en' ? EN[id] || id : id; if (t !== th.title) { th.title = t; th.setAttribute('aria-label', t); } }; new MutationObserver(tl).observe(th, { attributeFilter: ['title'] });
+  let b = 'id'; try { if (localStorage.getItem('tb-lang') === 'en') b = 'en'; } catch { } set(b);
+  document.querySelector('.bhs').onclick = v => { const x = v.target.dataset.b; if (!x) return; try { localStorage.setItem('tb-lang', x); } catch { } set(x); };
+  addEventListener('storage', v => { if (v.key === 'tb-lang') set(v.newValue === 'en' ? 'en' : 'id'); });
+})();
+</script>
 </body>
 </html>
