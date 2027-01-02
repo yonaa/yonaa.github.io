@@ -497,7 +497,7 @@ const ID = {
   'Your first approval is recorded. Head of Procurement signs next.': 'Persetujuan pertama tercatat. Berikutnya Head of Procurement.',
   'Approvals': 'Persetujuan', 'Officer review': 'Review officer', 'Head of Procurement sign-off': 'Tanda tangan Head of Procurement',
   'Assign to me': 'Tugaskan ke saya', 'Suspend vendor': 'Bekukan vendor', 'Vendor reactivated': 'Vendor diaktifkan lagi', 'Vendor suspended': 'Vendor dibekukan',
-  'every document marked': 'semua dokumen ditandai', 'All checks passed.': 'Semua pemeriksaan lolos.', 'Checks failed. Reject, or override with a note.': 'Ada pemeriksaan gagal. Tolak, atau lanjutkan dengan catatan.', 'Override note': 'Catatan override',
+  'every document marked': 'semua dokumen ditandai', 'All checks passed.': 'Semua pemeriksaan lolos.', 'Nothing failed, but there is a warning. Look at it before you decide.': 'Tidak ada yang gagal, tetapi ada peringatan. Periksa dulu sebelum memutuskan.', 'Bank account change rejected': 'Perubahan rekening ditolak', 'Approved, vendor ID': 'Disetujui, ID vendor', 'Reactivated': 'Diaktifkan lagi', 'Checks failed. Reject, or override with a note.': 'Ada pemeriksaan gagal. Tolak, atau lanjutkan dengan catatan.', 'Override note': 'Catatan override',
   'Legal name (as registered)': 'Nama legal (sesuai akta)', 'Account': 'Rekening', 'Proof': 'Bukti', 'Waiting for Finance verification': 'Menunggu verifikasi Finance',
 };
 let S;
@@ -574,6 +574,8 @@ const dlg = (html, onOk) => {
   f.querySelector('[data-x]')?.addEventListener('click', () => d.close());
   d.showModal(); f.querySelector('input,textarea,select')?.focus();
 };
+// log lines that end in a value: translate the fixed part and, when known, the value
+const tLog = s => { const m = t(s) === s && /^(Approved, vendor ID|Renewed|Suspended:|Rejected:|Due diligence passed) (.+)$/.exec(s); return m ? `${t(m[1].replace(':', ''))}${m[1].endsWith(':') ? ':' : ''} ${t(m[2])}` : t(s); };
 const log = (v, w, what) => v.audit.push({ t: iso(TODAY), who: w, what });
 
 /* ---------- wizard validation ---------- */
@@ -818,7 +820,7 @@ const pVendor = id => {
     const avg = k => (v.pos.reduce((a, p) => a + p[k], 0) / v.pos.length);
     body = `<div class="kpis">${[['Rating', v.rating], ['Quality', avg('q').toFixed(1)], ['On time', avg('t').toFixed(1)], ['Price', avg('p').toFixed(1)]].map(([l, n]) => `<div class="kpi" style="cursor:default"><span class="v ${n < 3.5 ? 'd-t' : ''}">${n}</span><span class="l">${t(l)}</span><span class="x">/ 5 · ${v.pos.length} PO</span></div>`).join('')}</div><section class="card">${poTable(v, 99)}</section>`;
   }
-  if (tab === 'Audit log') body = `<section class="card"><div class="scroll"><table class="tbl stk"><thead><tr><th>${t('When')}</th><th>${t('Who')}</th><th>${t('What')}</th></tr></thead><tbody>${[...v.audit].reverse().map(a => `<tr><td>${fD(a.t)}</td><td>${esc(who(a.who))}</td><td>${esc(t(a.what))}</td></tr>`).join('')}</tbody></table></div></section>`;
+  if (tab === 'Audit log') body = `<section class="card"><div class="scroll"><table class="tbl stk"><thead><tr><th>${t('When')}</th><th>${t('Who')}</th><th>${t('What')}</th></tr></thead><tbody>${[...v.audit].reverse().map(a => `<tr><td>${fD(a.t)}</td><td>${esc(who(a.who))}</td><td>${esc(tLog(a.what))}</td></tr>`).join('')}</tbody></table></div></section>`;
   const bc = v.bankChange?.st === 'pending' ? bankPanel(v) : '';
   const act = v.status === 'active' ? `<button class="btn dg sm" id="susp">${t('Suspend vendor')}</button>` : v.status === 'suspended' ? `<button class="btn sm" id="react">${t('Reactivate')}</button>` : '';
   return `<div class="title"><div class="col" style="gap:6px"><a class="link s" href="#${listOf(v)}">← ${t(listOf(v) === 'queue' ? 'Review queue' : 'Vendors')}</a><h1>${esc(v.name)}</h1><div class="row wrap">${stB(v.status)}<span class="num muted">${esc(v.vid || v.reg)}</span><span class="muted">·</span>${v.cats.map(c => `<button class="lk s" data-go="vendors-${c}">${esc(catN(c))}</button>`).join('<span class="muted">,</span>')}<span class="muted">· ${esc(v.city)}</span></div></div>${act}</div>
@@ -851,7 +853,7 @@ const reviewTab = v => {
   if (v.status === 'review') dec = `<p class="s muted">${t('Mark each document before you move on.')} <span class="num">${v.docs.filter(d => d.st !== 'pending').length}/${v.docs.length}</span></p>
     <button class="btn" id="a-rev" ${marked && anyRev && notesOk ? '' : 'disabled'}>${t('Request revision')}</button><button class="btn" id="a-ver" ${marked && !anyRev ? '' : 'disabled'}>${t('Documents verified')}</button>`;
   if (v.status === 'revision') dec = `<p class="s muted">${t('Waiting for the vendor to upload corrections.')}</p><button class="btn q" id="a-rem">${t('Send reminder')}</button>`;
-  if (v.status === 'dd') dec = `<p class="s ${fails ? 'd-t strong' : 'ok-t strong'}">${fails ? t('Checks failed. Reject, or override with a note.') : t('All checks passed.')}</p>${fails ? fld('ovr', t('Override note'), '', { area: 1 }) : ''}<button class="btn" id="a-dd">${t('Pass due diligence')}</button>`;
+  if (v.status === 'dd') dec = `<p class="s strong ${fails ? 'd-t' : warns ? 'w-t' : 'ok-t'}">${t(fails ? 'Checks failed. Reject, or override with a note.' : warns ? 'Nothing failed, but there is a warning. Look at it before you decide.' : 'All checks passed.')}</p>${fails ? fld('ovr', t('Override note'), '', { area: 1 }) : ''}<button class="btn" id="a-dd">${t('Pass due diligence')}</button>`;
   if (v.status === 'approval') {
     const crit = v.cats.some(c => CRIT[c]), ap = v.approvals || [];
     const meDone = ap.some(a => a.who === ME_STAFF);
