@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script defer src="../../back.js"></script>
 <title>Company radial map</title>
-<meta name="claude:search" content="A root-cause drill-down for a sample holding group and its six subsidiaries (food, sugar, packaging, logistics, retail, finance), drawn as a two-ring radial map. It starts at the group with each company's share of the profit gap; clicking moves an item to the centre, with causes left and effects right, until a trail ends in a Root cause found panel, sometimes in a different company or an outside shock such as drought or fuel prices. Three tabs beside the map: Metric (charts), Strategy (a chain of cards with sliders that estimate how fixing a cause moves the result) and Summary (a written brief). Time Blocking style, dark and light, with green, yellow and red status circles.">
+<meta name="claude:search" content="A root-cause drill-down drawn as a two-ring radial map, with three sample companies to choose from in the Data menu: a holding, an ad agency and a media group. It starts at the group with each company's share of the profit gap; clicking moves an item to the centre, with causes left and effects right, until a trail ends in a Root cause found panel, sometimes in a different company or an outside shock such as drought or fuel prices. Three tabs beside the map: Metric (charts), Strategy (a chain of cards with sliders that estimate how fixing a cause moves the result) and Summary (a written brief). Time Blocking style, dark and light, with green, yellow and red status circles.">
 <style>
 /* Time Blocking style: black/#1a1a1a or white/#f5f5f5, orange outline accent, Libre Franklin only */
 :root{color-scheme:dark;--canvas:#000;--surface:#1a1a1a;--raised:#292929;--track:#414141;--line:#292929;--line2:#414141;--text:#e5e5e5;--strong:#fff;--muted:#9a9a9a;--accent:#f58020;--accent-g:#f58020;--asoft:rgba(245,128,32,.2);--nsoft:rgba(255,255,255,.08);--up:#4cc061;--usoft:rgba(35,134,50,.25);--warn:#e6c832;--wsoft:rgba(214,190,20,.2);--danger:#f27084;--dsoft:rgba(214,40,80,.22);--orb:#8a8a8a;--link:#6b6b6b;--grey:#7d7d7d}
@@ -263,6 +263,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 @media(prefers-reduced-motion:reduce){.rb-n b{animation:none!important}}
 .bhs{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line2);border-radius:10px}.bhs button{min-width:40px;min-height:38px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}.bhs button:hover{color:var(--text)}.bhs button[aria-pressed=true]{background:var(--asoft);color:var(--accent)}.compact .bhs button{min-height:30px}
 .ctr b,.ctr span{text-wrap:balance}
+@media(min-width:1240px){header{flex-wrap:nowrap}header .brand{flex:0 1 auto;min-width:0}.brand svg{flex:none}.brand>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .ctl{flex:1 0 auto;flex-wrap:nowrap}header #q{flex:0 1 110px;width:110px}}
 .brand{flex:none}.ctl{flex:1 1 980px;justify-content:flex-end}#q{flex:1 1 110px;min-width:0;max-width:240px}@media(min-width:901px) and (max-width:1120px){#q{flex-basis:60px}.ctl{gap:8px}}
 @media(max-width:900px){.brand{flex:1 1 100%;box-sizing:border-box;padding-right:105px;min-height:44px}.brand small{display:inline-block;margin-left:5px}.ctl{flex:1 1 100%;justify-content:flex-start}#q{flex:1 1 150px;min-width:150px;max-width:none}.bhs{position:absolute;top:10px;right:15px}}
 @media(max-width:520px){#q{min-width:120px;flex-basis:120px}.brand small{display:block;margin-left:0}}
@@ -275,6 +276,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   <span>Urai <small id="coName">PT Sagara Group Tbk</small></span>
  </div>
  <div class="ctl">
+  <div class="ddw"><button class="dd" id="lib" type="button" aria-haspopup="listbox" aria-expanded="false"><small>Data</small><span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="pop" role="listbox" aria-label="Data" hidden></div></div>
   <div class="ddw"><button class="dd" id="as" type="button" aria-haspopup="listbox" aria-expanded="false"><small>View as</small><span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="pop" role="listbox" aria-label="View as" hidden></div></div>
   <div class="ddw"><button class="dd" id="per" type="button" aria-haspopup="listbox" aria-expanded="false"><small>Period</small><span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="pop" role="listbox" aria-label="Period" hidden></div></div>
   <div class="ddw"><button class="dd" id="cmp" type="button" aria-haspopup="listbox" aria-expanded="false"><small>Compare with</small><span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="pop" role="listbox" aria-label="Compare with" hidden></div></div>
@@ -1273,7 +1275,7 @@ const ID={
 "Part of {0}; sells to {1}.": "Bagian dari {0}; menjual ke {1}.",
 "Part of {0}.": "Bagian dari {0}.",
 "Pick the domain with the biggest share of the gap to start tracing.": "Pilih bidang dengan porsi selisih terbesar untuk mulai menelusuri.",
-"Lead {0}. Its six metrics are on the left, ranked by their share of the domain's gap.": "Dipimpin {0}. Enam metriknya ada di kiri, diurutkan menurut porsinya dalam selisih bidang ini.",
+"Lead {0}. Its metrics are on the left, ranked by their share of the domain's gap.": "Dipimpin {0}. Metriknya ada di kiri, diurutkan menurut porsinya dalam selisih bidang ini.",
 "done": "selesai",
 "Source: {0}": "Sumber: {0}",
 "{0}, to {1}": "{0}, sampai {1}",
@@ -1465,8 +1467,41 @@ const ID={
 "Medan Line 1": "Lini 1 Medan",
 "Medan Line 2": "Lini 2 Medan"
 };
+// data libraries: ?data=agensi opens the advertising agency, ?data=media the media group, anything else the holding. ALT = not the holding
+const LIBS={sagara:'Holding',agensi:'Ad agency',media:'Media group'},INART=!!window.claude,LQ=new URLSearchParams(location.search).get('data')||(INART?(()=>{try{return sessionStorage.getItem('urai-data')}catch{}})():null),LIB=Object.hasOwn(LIBS,LQ)?LQ:'sagara',ALT=LIB!=='sagara';
+const ME={sagara:'fnb',agensi:'crv',media:'tv'}[LIB],HEAD=ALT?'g_profit':'g_ebitda',BOSS={sagara:'arief',agensi:'laksmi',media:'surya'}[LIB];
+Object.assign(ID,{"Profit":"Laba","Holding":"Holding","Ad agency":"Agensi iklan","Media group":"Grup media","Data":"Data"});
+// the agency says some things differently: holding phrase > [English, Indonesian]
+const TX={agensi:{
+'Holding · {0} subsidiaries':['Agency · {0} units','Agensi · {0} unit'],
+'{0} subsidiary':['{0} unit','Unit {0}'],
+'Subsidiaries · share of the EBITDA gap':['Units · share of the profit gap','Unit · porsi selisih laba'],
+'External driver · hits {0} companies':['Outside factor · affects {0} units','Faktor luar · memengaruhi {0} unit'],
+'External driver · hits {0} company':['Outside factor · affects {0} unit','Faktor luar · memengaruhi {0} unit'],
+"An external driver outside the group's control; it hits {0} companies. The answer is hedging and mitigation, not a fix.":['This comes from outside the agency and affects {0} units. The agency can prepare for it, but cannot fix it.','Ini datang dari luar agensi dan memengaruhi {0} unit. Agensi bisa bersiap, tapi tidak bisa memperbaikinya.'],
+'A {0} is a physical source, so the trail ends here.':['The trail ends at this {0}: start the conversation here.','Jejaknya berakhir di {0} ini: mulai pembicaraan dari sini.'],
+"Headline is <em>consolidated EBITDA</em>; the ring shows each subsidiary's share of its gap to {0}.":["Headline is <em>agency profit</em>; the ring shows each unit's share of its gap to {0}.",'Angka utamanya <em>laba agensi</em>; lingkarannya menunjukkan porsi tiap unit dalam selisihnya terhadap {0}.'],
+'Shocks from mid-2026 (drought, rupiah, diesel, truck payload rules, rate rise) cross company lines, so a symptom in one company can start in another.':['Fees are close to plan, but profit is not: since mid-2026 the teams work more hours than clients pay for. A problem in one unit can start in another.','Fee hampir sesuai rencana, tapi laba tidak: sejak pertengahan 2026 tim bekerja lebih lama dari yang dibayar klien. Masalah di satu unit bisa berawal dari unit lain.'],
+'Shared external drivers · hit several companies at once':['Outside factors · affect several units at once','Faktor luar · memengaruhi beberapa unit sekaligus'],
+'Sample data: a fictional holding and six subsidiaries, invented and internally consistent. {0} metrics, {1} sites and segments, {2} people, {3} initiatives. Months {4} to {5}.':['Sample data: a fictional advertising agency with four units. Every name and number is invented. {0} metrics, {1} clients and segments, {2} people, {3} initiatives. Months {4} to {5}.','Data contoh: agensi iklan fiktif dengan empat unit. Semua nama dan angka adalah rekaan. {0} metrik, {1} klien dan segmen, {2} orang, {3} inisiatif. Bulan {4} sampai {5}.'],
+'Open the group plan':['Open the agency plan','Buka rencana agensi'],
+'Outside the group, offset it':['Outside the agency, offset it','Di luar agensi, imbangi dampaknya'],
+'This person works outside your company, so their page is closed to your role.':['This person works outside your unit, so their page is closed to your role.','Orang ini bekerja di luar unitmu, jadi halamannya tertutup untuk peranmu.'],
+'This is restricted data in your company. Your role sees its name and status, not its numbers.':['This is restricted data in your unit. Your role sees its name and status, not its numbers.','Ini data terbatas di unitmu. Peranmu hanya melihat nama dan statusnya, bukan angkanya.'],
+'Holding team':['Leadership','Pimpinan'],'Company director':['Unit head','Kepala unit'],'Finance head':['Unit finance','Keuangan unit'],'Company staff':['Unit staff','Staf unit']
+},media:{
+'Holding · {0} subsidiaries':['Media group · {0} companies','Grup media · {0} perusahaan'],
+'{0} subsidiary':['{0}','{0}'],
+'Subsidiaries · share of the EBITDA gap':['Companies · share of the profit gap','Perusahaan · porsi selisih laba'],
+'A {0} is a physical source, so the trail ends here.':['The trail ends at this {0}: start the conversation here.','Jejaknya berakhir di {0} ini: mulai pembicaraan dari sini.'],
+"Headline is <em>consolidated EBITDA</em>; the ring shows each subsidiary's share of its gap to {0}.":["Headline is <em>group profit</em>; the ring shows each company's share of its gap to {0}.",'Angka utamanya <em>laba grup</em>; lingkarannya menunjukkan porsi tiap perusahaan dalam selisihnya terhadap {0}.'],
+'Shocks from mid-2026 (drought, rupiah, diesel, truck payload rules, rate rise) cross company lines, so a symptom in one company can start in another.':['Since mid-2026 TV ad income is falling. Part of it comes from the market, but the larger part starts inside the group, in another company.','Sejak pertengahan 2026 pendapatan iklan TV turun. Sebagian karena pasar, tapi bagian yang lebih besar berawal dari dalam grup, di perusahaan lain.'],
+'Sample data: a fictional holding and six subsidiaries, invented and internally consistent. {0} metrics, {1} sites and segments, {2} people, {3} initiatives. Months {4} to {5}.':['Sample data: a fictional media group with seven companies. Every name and number is invented. {0} metrics, {1} titles and segments, {2} people, {3} initiatives. Months {4} to {5}.','Data contoh: grup media fiktif dengan tujuh perusahaan. Semua nama dan angka adalah rekaan. {0} metrik, {1} judul dan segmen, {2} orang, {3} inisiatif. Bulan {4} sampai {5}.'],
+'Holding team':['Group team','Tim grup']
+}}[LIB]||{};
+for(const k in TX)ID[TX[k][0]]=TX[k][1];
 const SAMA=new Set(["US$/t", "EBITDA", "Volume", "DSO", "OEE", "Capex", "NPL", "NIM", "ROIC", "USD/IDR", "Jabodetabek", "Jawa Barat", "Jawa Tengah & DIY", "Jawa Timur", "Sumatra", "Kalimantan", "Cikarang", "Pasuruan", "Medan", "E-commerce", "Format", "Minimarket", "Supermarket", "Online", "Zoom", "model {0}%", "kWh/t", "kt CO₂e", "m³/t", "kg/t", "ppm", "MWh", "/kg", "US¢/lb", "Salesforce Service Cloud", "Salesforce", "SAP Ariba", "SuccessFactors", "SuccessFactors LMS", "SAP Retail", "SAP FI (holding)", "Bank Indonesia", "Mar 2027", "Jun 2027", "Sep 2027", "Feb 2027", "Apr 2027", "Jan 2027", "Jun 2028", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Sep", "Nov", "SAP S/4HANA FI", "SAP S/4HANA CO-PA", "SAP S/4HANA SD", "TMS + SAP SD", "SAP S/4HANA FI-AR", "MES", "SAP S/4HANA CO-PC", "MES + SAP PM", "SAP S/4HANA MM", "SAP IBP", "TMS + SAP FI", "QMS", "SAP S/4HANA AA", "SAP S/4HANA CO", "GIS", "SAP PM", "SAP SD", "SAP MM", "SAP CO-PA", "TMS", "WMS", "SAP CO", "SAP FI", "POS", "SAP AA", "ICIS"]);
-const BELUM=window.BELUM=new Set(),say=(s,...v)=>{let t=s;if(BHS==='id'){if(Object.hasOwn(ID,s))t=ID[s];else if(/[a-z]{2}/i.test(s)&&!SAMA.has(s))BELUM.add(s)}return t.replace(/\{(\d)\}/g,(_,i)=>v[i])};
+const BELUM=window.BELUM=new Set(),say=(s,...v)=>{if(Object.hasOwn(TX,s))s=TX[s][0];let t=s;if(BHS==='id'){if(Object.hasOwn(ID,s))t=ID[s];else if(/[a-z]{2}/i.test(s)&&!SAMA.has(s))BELUM.add(s)}return t.replace(/\{(\d)\}/g,(_,i)=>v[i])};
 </script>
 <script>
 {
@@ -1752,10 +1787,266 @@ const toRaw=(pre,roles)=>r=>{const id=pre+r[0];if(r[12])NEWID.add(id);return[id,
 COS.slice(1).forEach(c=>RAW.push(...TPL(c.p,c.sh).concat(SECT[c.id]).map(toRaw(c.id+'_',c.roles))));
 RAW.push(...GROW.map(toRaw('',null)));
 COS.forEach(c=>c.eb=c.eb||c.id+'_ebitda');
+// ===== DATA LIBRARY 2: Biduk, a fictional advertising agency. Chosen with ?data=agensi; replaces the holding's data, the map logic stays the same =====
+const swap=(o,n)=>{if(Array.isArray(o)){o.length=0;o.push(...n)}else{for(const k in o)delete o[k];Object.assign(o,n)}};
+let ALTE='',ALTI=[],ALTENT=null;
+if(LIB==='agensi'){
+ const L=(en,id)=>{ID[en]=id;return en},T='Timesheets',F_='Finance system',J='Job tracker',H='HR system',C_='Client survey',K='Contract list';
+ L(T,'Lembar jam kerja');L(F_,'Sistem keuangan');L(J,'Daftar pekerjaan');L(H,'Sistem SDM');L(C_,'Survei klien');L(K,'Daftar kontrak');
+ swap(GRP,{id:'grp',name:'PT Biduk Kreasi Nusantara',short:'Biduk',what:L('Independent advertising agency in Jakarta · 4 units, about 260 people · paid mostly through monthly retainers','Agensi iklan independen di Jakarta · 4 unit, sekitar 260 orang · sebagian besar dibayar lewat retainer bulanan')});
+ const D=[['fin',L('Finance','Keuangan'),'fin'],['cli',L('Clients & contracts','Klien & kontrak'),'acc'],['wrk',L('Work & delivery','Pekerjaan'),'ops'],['ppl',L('Team','Tim'),'ops']];
+ // p: retainer, project, staff, freelance, overhead (Rp bn a month), people. sh: shocks [month, size]
+ swap(COS,[
+  {id:'crv',name:'Biduk Creative',short:'Biduk Creative',sector:L('Brand & campaign','Merek & kampanye'),ceo:'nala',ic:[],what:L('Ideas, design and campaigns for brands · the largest unit, with most of the retainers','Ide, desain, dan kampanye untuk merek · unit terbesar, memegang sebagian besar retainer'),roles:{fin:'wira',acc:'gita',ops:'raka'},dim:'client',
+   p:{RT:3.1,PJ:1.1,ST:2.2,FR:.25,OV:.75,HC:110,OVR:6,RV:2.4,SC:14,UT:74,OT:9,AT:16,w:0},
+   sh:{staffc:[29,.1],freec:[29,.22],over:[28,1.5],revr:[28,.75],scope:[27,1.6],extra:[28,-.1],util:[29,-.07],overtime:[29,.55],attrition:[31,.25],engage:[30,-.08],ontime:[29,-.06],sat:[31,-.04],headcount:[30,.05]}},
+  {id:'dig',name:'Biduk Digital',short:'Biduk Digital',sector:L('Social & content','Media sosial & konten'),ceo:'tama',ic:[],what:L('Social media, content and community work, mostly on retainers','Media sosial, konten, dan komunitas, sebagian besar lewat retainer'),roles:{fin:'wira',acc:'sekar',ops:'tama'},dim:'client',
+   p:{RT:2,PJ:.4,ST:1.35,FR:.2,OV:.4,HC:75,OVR:7,RV:1.9,SC:18,UT:77,OT:11,AT:21,w:0},
+   sh:{staffc:[30,.04],over:[29,.5],revr:[29,.25],scope:[28,.4],overtime:[30,.2],posts:[29,.45],attrition:[31,.1]}},
+  {id:'prd',name:'Biduk Production',short:'Biduk Production',sector:L('Film & photo','Film & foto'),ceo:'bagas',ic:[],what:L('Commercials, photo shoots and event films · runs on projects and freelance crews','Iklan TV, pemotretan, dan film acara · hidup dari proyek dan kru lepas'),roles:{fin:'wira',acc:'sekar',ops:'bagas'},dim:'ptype',
+   p:{RT:.3,PJ:1.5,ST:.75,FR:.45,OV:.3,HC:40,OVR:8,RV:2.1,SC:10,UT:69,OT:16,AT:14,w:0},
+   sh:{freec:[30,.17],reshoot:[29,.5],idle:[29,.35],overtime:[30,.12]}},
+  {id:'med',name:'Biduk Media',short:'Biduk Media',sector:L('Media planning & buying','Perencanaan & pembelian media'),ceo:'kirana',ic:[],what:L('Plans and buys advertising space · earns a fee on the media money it manages','Merencanakan dan membeli ruang iklan · mendapat imbalan dari dana media yang dikelola'),roles:{fin:'wira',acc:'gita',ops:'kirana'},dim:'mch',
+   p:{RT:.95,PJ:.25,ST:.68,FR:.03,OV:.22,HC:35,OVR:4,RV:1.3,SC:9,UT:75,OT:7,AT:12,w:1},
+   sh:{retain:[30,-.05],spend:[30,-.09],late:[30,.15]}}
+ ]);
+ COS.forEach((c,i)=>{c.i=i;c.eb=c.id+'_profit'});
+ const R=(en,id)=>L(en,id);
+ swap(PPL,{laksmi:['Laksmi Ayuningtyas',R('Chief Executive','Direktur Utama'),'grp'],wira:['Wira Adiputra',R('Finance Director','Direktur Keuangan'),'grp'],mira:['Mira Hapsari',R('Head of People','Kepala SDM'),'grp'],yudha:['Yudha Pranata',R('Head of New Business','Kepala Bisnis Baru'),'grp'],
+  nala:['Nala Wicaksana',R('Head of Creative','Kepala Kreatif'),'crv'],gita:['Gita Maheswari',R('Client Service Director','Direktur Layanan Klien'),'crv'],raka:['Raka Saputra',R('Traffic & Operations Manager','Manajer Traffic & Operasional'),'crv'],damar:['Damar Yulianto',R('Account Manager, Sembada Foods','Manajer Akun, Sembada Foods'),'crv'],
+  tama:['Tama Nugraha',R('Head of Digital','Kepala Digital'),'dig'],sekar:['Sekar Arum',R('Group Account Head','Kepala Grup Akun'),'dig'],bagas:['Bagas Wijanarko',R('Head of Production','Kepala Produksi'),'prd'],kirana:['Kirana Dewanti',R('Head of Media','Kepala Media'),'med']});
+ swap(DOM,[...COS.flatMap(c=>D.map(([s,n,r],i)=>({id:c.id+'_'+s,n,lead:'p-'+c.roles[r],i,co:c.id}))),
+  ...[['g_fin',L('Agency performance','Kinerja agensi'),'wira'],['g_new',L('New business','Bisnis baru'),'yudha'],['g_ppl',L('People','Karyawan'),'mira'],['ext',L('Outside factors','Faktor luar'),'laksmi']].map(([id,n,l],i)=>({id,n,lead:'p-'+l,i,co:'grp'}))]);
+ const tpl=(c)=>{const p=c.p,s=k=>c.sh[k]||0,d=c.dim,w=p.w,f=(...a)=>a;return[
+ f('retain',L('Retainer fees','Fee retainer'),L('Retainer fees','Fee retainer'),'cli','Rp bn',2,1,'s',p.RT,p.RT*.05,0,.006,s('retain'),'acc',d,w,L('Fixed monthly fees from long-term clients. They do not rise when the work does.','Fee bulanan tetap dari klien jangka panjang. Tidak ikut naik saat pekerjaan bertambah.'),L('Σ monthly retainer invoices','Σ tagihan retainer bulanan'),F_),
+ f('proj',L('Project fees','Fee proyek'),L('Project fees','Fee proyek'),'cli','Rp bn',2,1,'s',p.PJ,p.PJ*.05,.7,.02,s('proj'),'acc',d,-1,L('Fees for one-off jobs, billed per project.','Fee pekerjaan lepas, ditagih per proyek.'),L('Σ project invoices','Σ tagihan proyek'),F_),
+ f('scope',L('Outdated scopes','Kontrak usang'),L('Retainers with an outdated scope of work','Retainer dengan lingkup kerja usang'),'cli','%',1,-1,'a',p.SC,-.5,0,.03,s('scope'),'acc',d,w,L('Retainers where the work asked for no longer matches the signed scope, and nobody has renegotiated it.','Retainer yang pekerjaannya sudah tidak cocok dengan lingkup di kontrak, tapi belum dinegosiasi ulang.'),L('Retainer fees with a scope older than 12 months ÷ all retainer fees','Fee retainer dengan lingkup lebih dari 12 bulan ÷ semua fee retainer'),K),
+ f('sat',L('Client satisfaction','Kepuasan klien'),L('Client satisfaction score','Skor kepuasan klien'),'cli','pts',0,1,'a',78,1,0,.008,s('sat'),'acc',d,w,L('How clients rate the work and the service, out of 100.','Penilaian klien atas hasil kerja dan layanan, dari 100.'),L('Average survey score','Rata-rata skor survei'),C_),
+ f('churn',L('Client loss','Klien hilang'),L('Fees lost from departing clients','Fee hilang karena klien pergi'),'cli','%',1,-1,'a',9,-.3,0,.03,s('churn'),'acc','',-1,L('Yearly fees lost because a client left.','Fee setahun yang hilang karena klien pergi.'),L('Fees of lost clients ÷ fees 12 months ago','Fee klien yang pergi ÷ fee 12 bulan lalu'),K),
+ f('pitch',L('Pitch wins','Pitch menang'),L('Pitch win rate','Persentase pitch menang'),'cli','%',1,1,'a',34,.5,0,.02,s('pitch'),'acc','',-1,L('Pitches won out of all pitches entered, last 12 months.','Pitch yang menang dari semua pitch yang diikuti, 12 bulan terakhir.'),L('Pitches won ÷ pitches entered','Pitch menang ÷ pitch diikuti'),L('Pitch list','Daftar pitch')),
+ f('rev',L('Net fees','Fee bersih'),L('Net fees','Fee bersih'),'fin','Rp bn',2,1,'s',0,0,0,0,0,'fin','',-1,L('Income from fees, without media and production costs passed on to clients.','Pendapatan dari fee, tanpa biaya media dan produksi yang diteruskan ke klien.'),L('Retainer fees + project fees','Fee retainer + fee proyek'),F_),
+ f('staffc',L('Staff cost','Biaya tim'),L('Staff cost','Biaya tim'),'fin','Rp bn',2,-1,'s',p.ST,p.ST*.05,0,.006,s('staffc'),'fin','',-1,L('Salaries, paid overtime and benefits of the unit.','Gaji, lembur, dan tunjangan unit ini.'),L('Σ salaries, overtime and benefits','Σ gaji, lembur, dan tunjangan'),H),
+ f('freec',L('Freelance cost','Biaya freelancer'),L('Freelance cost','Biaya freelancer'),'fin','Rp bn',2,-1,'s',p.FR,p.FR*.04,0,.015,s('freec'),'fin','',-1,L('Freelancers hired when the team is full or a skill is missing.','Freelancer yang disewa saat tim penuh atau keahliannya tidak ada.'),L('Σ freelance invoices','Σ tagihan freelancer'),F_),
+ f('ovh',L('Overheads','Biaya umum'),L('Overheads','Biaya umum'),'fin','Rp bn',2,-1,'s',p.OV,p.OV*.04,0,.006,0,'fin','',-1,L('Office, software and other costs of the unit.','Kantor, perangkat lunak, dan biaya lain unit ini.'),L('Σ other unit costs','Σ biaya lain unit'),F_),
+ f('profit',L('Unit profit','Laba unit'),L('Unit profit','Laba unit'),'fin','Rp bn',2,1,'s',0,0,0,0,0,'fin','',-1,L('What the unit keeps after its own costs, before shared costs.','Sisa pendapatan setelah biaya unit sendiri, sebelum biaya bersama.'),L('Net fees − staff − freelance − overheads','Fee bersih − biaya tim − freelancer − biaya umum'),F_),
+ f('margin',L('Unit margin','Margin unit'),L('Unit profit margin','Margin laba unit'),'fin','%',1,1,'a',0,0,0,0,0,'fin','',-1,L('Unit profit as a share of net fees.','Laba unit dibanding fee bersih.'),L('Unit profit ÷ net fees','Laba unit ÷ fee bersih'),F_),
+ f('dso',L('Days to get paid','Lama dibayar'),L('Days to get paid','Lama dibayar klien'),'fin','days',0,-1,'a',58,-1,0,.01,s('dso'),'fin',d,-1,L('Average days between an invoice and the payment.','Rata-rata hari dari tagihan sampai dibayar.'),L('Unpaid invoices ÷ net fees × days','Tagihan belum dibayar ÷ fee bersih × hari'),F_),
+ f('over',L('Hours over contract','Jam di atas kontrak'),L('Hours worked over contract','Jam kerja di atas kontrak'),'wrk','%',1,-1,'a',p.OVR,-.3,0,.03,s('over'),'ops',d,w,L('Hours worked beyond what the client pays for. The agency carries the cost.','Jam kerja di luar yang dibayar klien. Biayanya ditanggung agensi.'),L('(Hours worked − hours in the contract) ÷ hours in the contract','(Jam terpakai − jam di kontrak) ÷ jam di kontrak'),T),
+ f('revr',L('Revision rounds','Putaran revisi'),L('Revision rounds per job','Putaran revisi per pekerjaan'),'wrk','rounds',1,-1,'a',p.RV,-.05,0,.015,s('revr'),'ops',d,w,L('How many times a job goes back for changes before it is approved.','Berapa kali pekerjaan dikembalikan untuk diubah sebelum disetujui.'),L('Revision rounds ÷ finished jobs','Putaran revisi ÷ pekerjaan selesai'),J),
+ f('brief',L('Complete briefs','Brief lengkap'),L('Jobs started with a complete brief','Pekerjaan dengan brief lengkap'),'wrk','%',0,1,'a',72,1,0,.01,s('brief'),'acc','',-1,L('Jobs that started with a goal, a budget and one person who approves.','Pekerjaan yang dimulai dengan tujuan, anggaran, dan satu orang pemberi persetujuan.'),L('Jobs with a complete brief ÷ all jobs','Pekerjaan dengan brief lengkap ÷ semua pekerjaan'),J),
+ f('extra',L('Extra work billed','Kerja tambahan ditagih'),L('Work outside the contract that is billed','Kerja di luar kontrak yang ditagih'),'wrk','%',0,1,'a',46,1,0,.015,s('extra'),'acc','',-1,L('Share of extra work that ends up on an invoice.','Bagian kerja tambahan yang akhirnya ditagih.'),L('Extra hours billed ÷ extra hours worked','Jam tambahan ditagih ÷ jam tambahan terpakai'),T),
+ f('ontime',L('On-time delivery','Tepat waktu'),L('Jobs delivered on time','Pekerjaan selesai tepat waktu'),'wrk','%',0,1,'a',88,.5,0,.006,s('ontime'),'ops','',-1,L('Jobs delivered by the date agreed with the client.','Pekerjaan yang selesai pada tanggal yang disepakati dengan klien.'),L('Jobs on time ÷ all jobs','Pekerjaan tepat waktu ÷ semua pekerjaan'),J),
+ f('util',L('Billable hours','Jam dibayar'),L('Billable share of working hours','Porsi jam kerja yang dibayar klien'),'ppl','%',0,1,'a',p.UT,.3,0,.006,s('util'),'ops',d==='client'?'team':'',-1,L('Share of the team\'s hours that a client pays for.','Bagian jam kerja tim yang dibayar klien.'),L('Hours paid by clients ÷ hours available','Jam dibayar klien ÷ jam tersedia'),T),
+ f('overtime',L('Overtime','Lembur'),L('Overtime share of hours','Porsi jam lembur'),'ppl','%',1,-1,'a',p.OT,-.2,0,.025,s('overtime'),'ops',d==='client'?'team':'',0,L('Hours worked outside normal office hours.','Jam kerja di luar jam kantor.'),L('Overtime hours ÷ all hours','Jam lembur ÷ semua jam'),T),
+ f('headcount',L('Headcount','Jumlah karyawan'),L('Headcount','Jumlah karyawan'),'ppl','people',0,-1,'s',p.HC,p.HC*.02,0,.003,s('headcount'),'ops','',-1,L('Permanent and contract staff at month end.','Karyawan tetap dan kontrak di akhir bulan.'),L('Count of active staff','Jumlah karyawan aktif'),H),
+ f('attrition',L('Resignations','Pengunduran diri'),L('Voluntary resignations','Karyawan mengundurkan diri'),'ppl','%',1,-1,'a',p.AT,-.3,0,.02,s('attrition'),'ops','',-1,L('Staff who chose to leave, as a yearly rate.','Karyawan yang memilih keluar, dihitung setahun.'),L('Resignations × 12 ÷ headcount','Pengunduran diri × 12 ÷ jumlah karyawan'),H),
+ f('engage',L('Team mood','Semangat tim'),L('Team survey score','Skor survei tim'),'ppl','pts',0,1,'a',72,.5,0,.008,s('engage'),'ops','',-1,L('Short monthly survey, out of 100.','Survei singkat bulanan, dari 100.'),L('Average survey score','Rata-rata skor survei'),H)]};
+ const sp={crv:[['pitchhrs',L('Pitch hours','Jam pitch'),L('Unpaid hours spent on pitches','Jam pitch yang tidak dibayar'),'wrk','hours',0,-1,'s',620,-10,0,.03,[30,.06],'ops','',-1,L('Hours spent trying to win new clients. Nobody pays for them.','Jam kerja untuk mengejar klien baru. Tidak ada yang membayar.'),L('Σ hours on pitch jobs','Σ jam pekerjaan pitch'),T]],
+  dig:[['posts',L('Extra posts','Konten tambahan'),L('Posts made beyond the contract','Konten yang dibuat di luar kontrak'),'wrk','%',1,-1,'a',8,-.3,0,.03,[29,.45],'ops','client',0,L('Content pieces delivered on top of the agreed monthly number.','Konten yang dikirim melebihi jumlah bulanan yang disepakati.'),L('Extra posts ÷ agreed posts','Konten tambahan ÷ konten disepakati'),J]],
+  prd:[['reshoot',L('Reshoots','Syuting ulang'),L('Shoot days repeated','Hari syuting yang diulang'),'wrk','%',1,-1,'a',5,-.2,0,.03,[29,.5],'ops','ptype',0,L('Shoot days done again because the idea changed after filming.','Hari syuting yang diulang karena idenya berubah setelah pengambilan gambar.'),L('Repeated shoot days ÷ all shoot days','Hari syuting ulang ÷ semua hari syuting'),J],
+   ['idle',L('Waiting crew','Kru menunggu'),L('Crew days lost to waiting','Hari kru terbuang karena menunggu'),'wrk','days',0,-1,'s',22,-1,0,.04,[29,.35],'ops','',-1,L('Booked crew who could not start because the approved idea came late.','Kru yang sudah dipesan tapi belum bisa mulai karena persetujuan ide terlambat.'),L('Σ crew days booked but not used','Σ hari kru dipesan tapi tidak terpakai'),J]],
+  med:[['spend',L('Media money managed','Dana media dikelola'),L('Client media money managed','Dana media klien yang dikelola'),'wrk','Rp bn',1,1,'s',24,1,.6,.012,[30,-.09],'ops','mch',0,L('Client money spent on advertising space through the agency. It is not agency income.','Uang klien untuk membeli ruang iklan lewat agensi. Bukan pendapatan agensi.'),L('Σ media bookings','Σ pemesanan media'),L('Media booking system','Sistem pemesanan media')],
+   ['late',L('Late bookings','Pemesanan telat'),L('Media booked late','Media dipesan terlambat'),'wrk','%',1,-1,'a',7,-.2,0,.03,[30,.15],'ops','mch',0,L('Bookings made after the best price had passed.','Pemesanan setelah harga terbaiknya lewat.'),L('Late bookings ÷ all bookings','Pemesanan telat ÷ semua pemesanan'),L('Media booking system','Sistem pemesanan media')]]};
+ const U=COS.map(c=>c.id),G=[
+  ['g_hold',L('Shared costs','Biaya bersama'),L('Shared agency costs','Biaya bersama agensi'),'g_fin','Rp bn',2,-1,'s',.9,.03,0,.008,[30,.03],'wira','',-1,L('Management, finance, HR, new business and the office lease.','Manajemen, keuangan, SDM, bisnis baru, dan sewa kantor.'),L('Σ shared cost centres','Σ pusat biaya bersama'),F_],
+  ['g_rev',L('Agency net fees','Fee bersih agensi'),L('Agency net fees','Fee bersih agensi'),'g_fin','Rp bn',2,1,'s',0,0,0,0,0,'wira','',-1,L('Fee income of the four units.','Pendapatan fee keempat unit.'),L('Σ unit net fees','Σ fee bersih unit'),F_],
+  ['g_profit',L('Agency profit','Laba agensi'),L('Agency operating profit','Laba operasi agensi'),'g_fin','Rp bn',2,1,'s',0,0,0,0,0,'laksmi','',-1,L('What is left after all units and shared costs. The number the owners look at first.','Sisa setelah semua unit dan biaya bersama. Angka yang pertama dilihat pemilik.'),L('Σ unit profit − shared costs','Σ laba unit − biaya bersama'),F_],
+  ['g_margin',L('Agency margin','Margin agensi'),L('Agency operating margin','Margin operasi agensi'),'g_fin','%',1,1,'a',0,0,0,0,0,'wira','',-1,L('Agency profit as a share of net fees.','Laba agensi dibanding fee bersih.'),L('Agency profit ÷ net fees','Laba agensi ÷ fee bersih'),F_],
+  ['g_cash',L('Cash reserve','Cadangan kas'),L('Months of costs covered by cash','Berapa bulan biaya tertutup kas'),'g_fin','x',1,1,'a',3.2,.1,0,.015,[31,-.15],'wira','',-1,L('How long the agency could pay its bills without new income.','Berapa lama agensi bisa membayar biaya tanpa pemasukan baru.'),L('Cash ÷ monthly costs','Kas ÷ biaya bulanan'),F_],
+  ['g_top',L('Largest client share','Porsi klien terbesar'),L('Share of fees from the largest client','Porsi fee dari klien terbesar'),'g_new','%',0,-1,'a',27,-.5,0,.008,[30,.04],'yudha','',-1,L('The higher it is, the harder it is to say no to that client.','Makin tinggi, makin sulit menolak permintaan klien itu.'),L('Fees of the largest client ÷ net fees','Fee klien terbesar ÷ fee bersih'),F_],
+  ['g_pipe',L('New business value','Nilai calon bisnis'),L('Value of open pitches','Nilai pitch yang berjalan'),'g_new','Rp bn',1,1,'s',11,.5,0,.03,[30,-.08],'yudha','',-1,L('Yearly fees of the pitches still open.','Fee setahun dari pitch yang masih berjalan.'),L('Σ yearly fees of open pitches','Σ fee setahun pitch berjalan'),L('Pitch list','Daftar pitch')],
+  ['g_attr',L('Agency resignations','Pengunduran diri agensi'),L('Resignations, whole agency','Pengunduran diri, seluruh agensi'),'g_ppl','%',1,-1,'a',17,-.3,0,.015,[31,.15],'mira','',-1,L('Staff who chose to leave, all units, as a yearly rate.','Karyawan yang memilih keluar, semua unit, dihitung setahun.'),L('Resignations × 12 ÷ headcount','Pengunduran diri × 12 ÷ jumlah karyawan'),H],
+  ['g_hc',L('Agency headcount','Karyawan agensi'),L('Agency headcount','Jumlah karyawan agensi'),'g_ppl','people',0,-1,'s',0,0,0,0,0,'mira','',-1,L('Staff of the four units.','Karyawan keempat unit.'),L('Σ unit headcount','Σ karyawan unit'),H],
+  ['x_adspend',L('Ad budgets','Anggaran iklan'),L('Brand advertising budgets, index','Anggaran iklan merek, indeks'),'ext','index',0,1,'a',100,1,0,.008,[30,-.06],'laksmi','',-1,L('How much brands plan to spend on advertising, January 2024 = 100. Invented figure.','Rencana belanja iklan merek, Januari 2024 = 100. Angka rekaan.'),L('Index, January 2024 = 100','Indeks, Januari 2024 = 100'),L('Market estimate','Perkiraan pasar')],
+  ['x_frate',L('Freelance day rate','Tarif harian freelancer'),L('Average freelance day rate','Rata-rata tarif harian freelancer'),'ext','Rp k',0,-1,'a',1450,40,0,.01,[30,.14],'laksmi','',-1,L('What a freelance designer or crew member asks per day. Invented figure.','Tarif per hari yang diminta desainer atau kru lepas. Angka rekaan.'),L('Average of recent quotes','Rata-rata penawaran terakhir'),L('Market estimate','Perkiraan pasar')],
+  ['x_pay',L('Client payment terms','Tempo bayar klien'),L('Payment terms asked by clients','Tempo pembayaran yang diminta klien'),'ext','days',0,-1,'a',45,0,0,.005,[29,.08],'laksmi','',-1,L('How long large clients want before they pay. Invented figure.','Berapa lama klien besar minta waktu sebelum membayar. Angka rekaan.'),L('Average of new contracts','Rata-rata kontrak baru'),K]];
+ swap(PARTS,{g_rev:U.map(u=>u+'_rev'),g_profit:[...U.map(u=>u+'_profit'),'-g_hold'],g_hc:U.map(u=>u+'_headcount')});
+ U.forEach(u=>{PARTS[u+'_rev']=[u+'_retain',u+'_proj'];PARTS[u+'_profit']=[u+'_rev','-'+u+'_staffc','-'+u+'_freec','-'+u+'_ovh']});
+ NEWID.clear();swap(RAW,[...COS.flatMap(c=>tpl(c).concat(sp[c.id]).map(toRaw(c.id+'_',c.roles))),...G.map(toRaw('',null))]);
+ ALTE=U.map(u=>'$staffc>$profit3 $freec>$profit2 $ovh>$profit1 $profit>$margin3 $over>$staffc3 $overtime>$staffc1 $headcount>$staffc1 $over>$freec2 x_frate>$freec2 $attrition>$freec1 $revr>$over3 $extra>$over1 $scope>$revr3 $brief>$revr2 $scope>$extra2 $over>$overtime2 $over>$util2 $overtime>$engage2 $engage>$attrition2 $revr>$ontime2 $ontime>$sat2 $sat>$churn2 $churn>$retain2 $pitch>$proj1 x_adspend>$proj2 x_pay>$dso2 $attrition>g_attr2'.replace(/\$/g,u+'_')).join(' ')
+  +' crv_pitchhrs>crv_staffc1 dig_posts>dig_over3 dig_scope>dig_posts2 crv_revr>prd_reshoot3 crv_ontime>prd_idle2 prd_reshoot>prd_freec3 prd_idle>prd_freec1 x_adspend>med_spend3 med_spend>med_retain3 med_late>med_ontime1 g_hold>g_profit1 g_profit>g_margin3 g_profit>g_cash3 crv_dso>g_cash1 x_adspend>g_pipe2 crv_pitch>g_pipe1';
+ ALTI=[
+  ['rescope',L('New scope of work for Sembada Foods','Lingkup kerja baru untuk Sembada Foods'),'crv_cli','gita','At risk',20,'Feb 2027','crv_scope crv_over crv_revr'],
+  ['rounds',L('Two revision rounds, then extra is billed','Dua putaran revisi, sisanya ditagih'),'crv_wrk','raka','Late',35,'Jan 2027','crv_revr crv_extra crv_over'],
+  ['yearly',L('Yearly check of every retainer','Pemeriksaan tahunan semua retainer'),'g_fin','wira','On plan',45,'Mar 2027','crv_scope dig_scope g_profit'],
+  ['briefs',L('One-page brief before work starts','Brief satu halaman sebelum mulai kerja'),'crv_wrk','damar','On plan',60,'Feb 2027','crv_brief dig_brief crv_revr'],
+  ['postcap',L('Monthly post limit per client','Batas konten bulanan per klien'),'dig_wrk','tama','On plan',50,'Feb 2027','dig_posts dig_over'],
+  ['signoff',L('Written approval before any shoot','Persetujuan tertulis sebelum syuting'),'prd_wrk','bagas','On plan',70,'Jan 2027','prd_reshoot prd_idle prd_freec'],
+  ['pool',L('Fixed-rate freelance pool','Kelompok freelancer bertarif tetap'),'prd_fin','bagas','At risk',30,'Apr 2027','prd_freec crv_freec x_frate'],
+  ['load',L('Weekly workload check','Pemeriksaan beban kerja mingguan'),'g_ppl','mira','On plan',55,'Mar 2027','crv_overtime dig_overtime g_attr crv_engage'],
+  ['pitchrule',L('Choose pitches more carefully','Lebih selektif memilih pitch'),'g_new','yudha','On plan',40,'Mar 2027','crv_pitchhrs crv_pitch g_pipe']];
+ const cl=L('Client','Klien'),other=L('Other clients','Klien lain');
+ ALTENT={SEG:{client:[cl,['Sembada Foods','Tirta Beauty','Laras Insurance','Motoria',other],[.27,.2,.18,.13,.22]],ptype:[L('Production type','Jenis produksi'),[L('TV commercials','Iklan TV'),L('Photo shoots','Pemotretan'),L('Event films','Film acara')],[.55,.28,.17]],mch:[L('Media channel','Saluran media'),[L('Television','Televisi'),L('Online ads','Iklan online'),L('Outdoor','Luar ruang')],[.38,.44,.18]],team:['Team',[L('Design team','Tim desain'),L('Copy team','Tim penulis'),L('Account team','Tim akun'),L('Strategy team','Tim strategi')],[.42,.2,.26,.12]]},
+  SL:{client:['cl',['sembada','tirta','laras','motoria','other']],ptype:['pt',['tvc','photo','event']],mch:['mc',['tv','online','ooh']],team:['tm',['design','copy','account','strategy']]},
+  PHYS:{ptype:1,mch:1},KIND:{client:cl,ptype:L('Production type','Jenis produksi'),mch:L('Media channel','Saluran media'),team:'Team'},PMD:{client:'crv_over',ptype:'prd_reshoot',mch:'med_spend',team:'crv_overtime'},
+  OWN:{client:i=>['damar','gita','sekar','sekar','gita'][i],ptype:()=>'bagas',mch:()=>'kirana',team:()=>'raka'},EINI:{'e-cl-sembada':['rescope','rounds'],'e-pt-tvc':['signoff','pool']},XC:{'e-pt-tvc':[['crv_revr',2]],'e-mc-tv':[['x_adspend',2]]}};
+ ['Biduk Creative','Biduk Digital','Biduk Production','Biduk Media','Sembada Foods','Tirta Beauty','Laras Insurance','Motoria'].forEach(x=>SAMA.add(x));L('rounds','putaran');
+}
+// ===== DATA LIBRARY 3: Pancar, a fictional media group. Chosen with ?data=media. Text is written 'English|Indonesian' =====
+if(LIB==='media'){
+ const X=s=>{const[e,i]=s.split('|');if(i)ID[e]=i;else if(/[a-z]{2}/i.test(e))SAMA.add(e);return e};
+ const F_=X('Finance system|Sistem keuangan'),H=X('HR system|Sistem SDM'),RT=X('Audience ratings|Data rating penonton'),PD=X('Production schedule|Jadwal produksi'),AD=X('Ad sales system|Sistem penjualan iklan'),AP=X('App data|Data aplikasi'),WB=X('Website data|Data situs'),KT=X('Contract list|Daftar kontrak'),MK=X('Market estimate|Perkiraan pasar');
+ swap(GRP,{id:'grp',name:'PT Pancar Media Nusantara Tbk',short:'Pancar',what:X('Fictional listed media group · 7 companies in television, streaming, production, news, outdoor ads, events and consumer brands · about 6,700 people|Grup media fiktif yang tercatat di bursa · 7 perusahaan di bidang televisi, streaming, produksi, berita, iklan luar ruang, acara, dan merek konsumen · sekitar 6.700 orang')});
+ const people={surya:['Surya Atmadja','Group CEO|CEO Grup','grp'],ratih:['Ratih Kusumaningrum','Group Finance Director|Direktur Keuangan Grup','grp'],bram:['Bram Hutomo','Group Head of Strategy|Kepala Strategi Grup','grp'],dian:['Dian Paramita','Group Head of People|Kepala SDM Grup','grp'],
+  anton:['Anton Wiryawan','Head of Pancar TV|Direktur Utama, Pancar TV','tv'],mega:['Mega Larasati','Finance Director, Pancar TV|Direktur Keuangan, Pancar TV','tv'],rendy:['Rendy Kusnadi','Ad Sales Director|Direktur Penjualan Iklan','tv'],tari:['Tari Wulandari','Programming Director|Direktur Program','tv'],
+  kemal:['Kemal Adriansyah','Head of Pancar Play|Direktur Utama, Pancar Play','str'],vina:['Vina Oktaviani','Head of Subscribers|Kepala Pelanggan','str'],galih:['Galih Pramono','Head of Content & App|Kepala Konten & Aplikasi','str'],
+  laksana:['Laksana Putra','Head of Pancar Studio|Direktur Utama, Pancar Studio','pro'],yuli:['Yuli Setyowati','Head of Production|Kepala Produksi','pro'],aditya:['Aditya Permadi','Lead Writer, Gang Kenanga 12|Penulis Utama, Gang Kenanga 12','pro'],
+  nadine:['Nadine Soraya','Editor in Chief|Pemimpin Redaksi','nws'],fikri:['Fikri Alamsyah','Head of Readers & Ads|Kepala Pembaca & Iklan','nws'],
+  joni:['Joni Halim','Head of Pancar Reklame|Direktur Utama, Pancar Reklame','ooh'],erna:['Erna Susilowati','Sites & Permits Manager|Manajer Titik & Izin','ooh'],
+  selvi:['Selvi Maharani','Head of Pancar Talenta|Direktur Utama, Pancar Talenta','tal'],rio:['Rio Mahardika','Events Manager|Manajer Acara','tal'],
+  clara:['Clara Widjaja','Head of Pancar Niaga|Direktur Utama, Pancar Niaga','nia'],hanif:['Hanif Ramadhan','Brand & Sales Manager|Manajer Merek & Penjualan','nia']};
+ for(const k in people)people[k][1]=X(people[k][1]);swap(PPL,people);
+ const fin='Finance|Keuangan',ppl='People|Karyawan',rsk='Rules & rights|Aturan & hak tayang';
+ // p: content or direct cost, staff, overhead (Rp bn a month), people, overtime, resignations, regulator warnings, high risks
+ const C=[
+  ['tv','TV','Free television|Televisi gratis','anton',{fin:'mega',aud:'rendy',ops:'tari'},'3 national channels paid for by advertising · the largest company in the group · buys most of its drama from Pancar Studio|3 saluran nasional yang hidup dari iklan · perusahaan terbesar di grup · sebagian besar dramanya dari Pancar Studio',['Audience & ads|Penonton & iklan','Programmes|Program'],[215,58,72,2300,12,9,3,9],'Programme cost|Biaya program',{content:[29,.03],risks:[30,.2]}],
+  ['str','Play','Streaming|Streaming','kemal',{fin:'mega',aud:'vina',ops:'galih'},'Streaming app with football, original series and the TV channels · subscriptions first, ads second|Aplikasi streaming berisi sepak bola, serial orisinal, dan saluran TV · utamanya dari langganan, lalu iklan',['Subscribers|Pelanggan','Content & app|Konten & aplikasi'],[88,18,29,620,14,15,1,7],'Content and rights cost|Biaya konten dan hak siar',{content:[30,.045],attrition:[31,.1]}],
+  ['pro','Studio','Production house|Rumah produksi','laksana',{fin:'mega',aud:'laksana',ops:'yuli'},'Makes daily dramas, series and shows · about three quarters of its work goes to Pancar TV and Pancar Play|Membuat drama harian, serial, dan acara · sekitar tiga perempat pekerjaannya untuk Pancar TV dan Pancar Play',['Orders|Pesanan','Production|Produksi'],[72,18,9,980,19,12,1,8],'Filming cost|Biaya syuting',{content:[28,.035],overtime:[27,.45],attrition:[30,.2],engage:[29,-.07]}],
+  ['nws','Kabar','Online news|Berita online','nadine',{fin:'mega',aud:'fikri',ops:'nadine'},'News sites and apps with about 200 million visits a month|Situs dan aplikasi berita dengan sekitar 200 juta kunjungan per bulan',['Readers & ads|Pembaca & iklan','Newsroom|Redaksi'],[14,19,9,760,10,13,4,5],'Direct cost|Biaya langsung',{attrition:[31,.08]}],
+  ['ooh','Reklame','Outdoor advertising|Iklan luar ruang','joni',{fin:'mega',aud:'joni',ops:'erna'},'Billboards and digital screens in large cities|Papan reklame dan layar digital di kota besar',['Sites & clients|Titik & klien','Operations|Operasi'],[13,6,7,310,8,8,1,6],'Site rent and power|Sewa titik dan listrik',{content:[30,.02]}],
+  ['tal','Talenta','Talent & events|Talenta & acara','selvi',{fin:'mega',aud:'selvi',ops:'rio'},'Manages artists, and runs concerts and fan events|Mengelola artis, serta membuat konser dan acara penggemar',['Artists & sponsors|Artis & sponsor','Events|Acara'],[17,5,4,240,17,11,1,4],'Event cost|Biaya acara',{}],
+  ['nia','Niaga','Own consumer brands|Merek konsumen sendiri','clara',{fin:'mega',aud:'hanif',ops:'hanif'},'Skincare, drinks and home care brands, promoted in unsold ad slots of the group|Merek perawatan kulit, minuman, dan kebersihan rumah, dipromosikan di slot iklan grup yang tidak terjual',['Customers|Pembeli','Stock & promotion|Stok & promosi'],[24,7,8,350,7,10,1,4],'Goods cost|Harga pokok barang',{}]];
+ swap(COS,C.map(([id,n,sec,ceo,roles,what,doms,p,cost,sh],i)=>({id,i,name:'Pancar '+n,short:'Pancar '+n,sector:X(sec),ceo,eb:id+'_profit',ic:id==='pro'?['tv','str']:[],what:X(what),roles:{...roles,ppl:'dian'},doms,p,cost,sh})));COS.forEach(c=>SAMA.add(c.name));
+ swap(DOM,[...COS.flatMap(c=>[['fin',fin],['aud',c.doms[0]],['ops',c.doms[1]],['ppl',ppl],['rsk',rsk]].map(([s,n],i)=>({id:c.id+'_'+s,n:X(n),lead:'p-'+({ppl:'dian',rsk:c.ceo}[s]||c.roles[s]),i,co:c.id}))),
+  ...[['g_fin','Group performance|Kinerja grup','ratih'],['g_cap','Capital & content|Modal & konten','ratih'],['g_ppl','People & rules|Karyawan & aturan','dian'],['ext','Outside factors|Faktor luar','bram']].map(([id,n,l],i)=>({id,n:X(n),lead:'p-'+l,i,co:'grp'}))]);
+ // row: id, short, name ('' = same), domain, unit, decimals, direction, sum/average, base, drift a year, season, noise, shock, owner, breakdown, worst segment, meaning, formula, source
+ const r=(id,s,n,dom,unit,dec,dir,agg,base,drift,amp,noise,shock,own,dim,worst,def,formula,src)=>[id,X(s),X(n||s),dom,unit,dec,dir,agg,base,drift,amp,noise,shock,own,dim,worst,X(def),X(formula),src];
+ const tpl=c=>{const[ct,st,ov,hc,ot,at,wn,hr]=c.p,s=k=>c.sh[k]||0;return[
+  r('rev','Revenue|Pendapatan','','fin','Rp bn',1,1,'s',0,0,0,0,0,'fin','',-1,'All income of the company, including sales to other Pancar companies.|Semua pendapatan perusahaan, termasuk penjualan ke perusahaan Pancar lain.','Sum of its two income lines|Jumlah dua sumber pendapatannya',F_),
+  r('content',c.cost,'','fin','Rp bn',1,-1,'s',ct,ct*.04,.3,.008,s('content'),'fin','',-1,'The direct cost of what the company makes, buys or shows.|Biaya langsung untuk yang dibuat, dibeli, atau ditayangkan perusahaan.','Σ direct cost|Σ biaya langsung',F_),
+  r('staffc','Staff cost|Biaya karyawan','','fin','Rp bn',1,-1,'s',st,st*.05,0,.005,s('staffc'),'fin','',-1,'Salaries, overtime and benefits.|Gaji, lembur, dan tunjangan.','Σ salaries, overtime and benefits|Σ gaji, lembur, dan tunjangan',H),
+  r('ovh','Overheads|Biaya umum','','fin','Rp bn',1,-1,'s',ov,ov*.03,0,.005,0,'fin','',-1,'Transmission, technology, marketing and offices.|Transmisi, teknologi, pemasaran, dan kantor.','Σ other costs|Σ biaya lain',F_),
+  r('profit','Operating profit|Laba operasi','','fin','Rp bn',1,1,'s',0,0,0,0,0,'fin','',-1,'What the company keeps after its own costs.|Sisa pendapatan setelah biaya perusahaan sendiri.','Revenue − direct cost − staff − overheads|Pendapatan − biaya langsung − karyawan − biaya umum',F_),
+  r('margin','Operating margin|Margin operasi','','fin','%',1,1,'a',0,0,0,0,0,'fin','',-1,'Operating profit as a share of revenue.|Laba operasi dibanding pendapatan.','Operating profit ÷ revenue|Laba operasi ÷ pendapatan',F_),
+  r('dso','Days to get paid|Lama dibayar','','fin','days',0,-1,'a',72,-1,0,.01,s('dso'),'fin','',-1,'Average days between an invoice and the payment.|Rata-rata hari dari tagihan sampai dibayar.','Unpaid invoices ÷ revenue × days|Tagihan belum dibayar ÷ pendapatan × hari',F_),
+  r('headcount','Headcount|Jumlah karyawan','','ppl','people',0,-1,'s',hc,-hc*.01,0,.003,0,'ppl','',-1,'Permanent and contract staff at month end.|Karyawan tetap dan kontrak di akhir bulan.','Count of active staff|Jumlah karyawan aktif',H),
+  r('overtime','Overtime|Lembur','Overtime share of hours|Porsi jam lembur','ppl','%',1,-1,'a',ot,-.2,0,.02,s('overtime'),'ops','',-1,'Hours worked outside the normal schedule.|Jam kerja di luar jadwal normal.','Overtime hours ÷ all hours|Jam lembur ÷ semua jam',H),
+  r('attrition','Resignations|Pengunduran diri','','ppl','%',1,-1,'a',at,-.2,0,.02,s('attrition'),'ppl','',-1,'Staff who chose to leave, as a yearly rate.|Karyawan yang memilih keluar, dihitung setahun.','Resignations × 12 ÷ headcount|Pengunduran diri × 12 ÷ jumlah karyawan',H),
+  r('engage','Team mood|Semangat tim','Team survey score|Skor survei tim','ppl','pts',0,1,'a',71,.5,0,.007,s('engage'),'ppl','',-1,'Short monthly survey, out of 100.|Survei singkat bulanan, dari 100.','Average survey score|Rata-rata skor survei',H),
+  r('warn','Regulator warnings|Teguran regulator','','rsk','count',0,-1,'s',wn,0,0,.02,s('warn'),'ops','',-1,'Written warnings about content or permits.|Teguran tertulis soal isi siaran atau izin.','Count of warnings|Jumlah teguran',KT),
+  r('risks','Open high risks|Risiko tinggi terbuka','','rsk','count',0,-1,'s',hr,0,0,.03,s('risks'),'ceo','',-1,'Serious risks that are not solved yet.|Risiko serius yang belum selesai.','Count of open high risks|Jumlah risiko tinggi terbuka',X('Risk register|Daftar risiko')),
+  r('cleared','Rights cleared|Hak sudah beres','Rights and permits cleared in time|Hak dan izin beres tepat waktu','rsk','%',0,1,'a',95,.3,0,.004,s('cleared'),'ops','',-1,'Music, footage, talent and site permits signed before use.|Izin musik, gambar, pemeran, dan titik yang ditandatangani sebelum dipakai.','Cleared in time ÷ all needed|Beres tepat waktu ÷ semua yang diperlukan',KT)]};
+ const B='Rp bn',sp={
+ tv:[
+  r('adrev','Ad income|Pendapatan iklan','TV ad income|Pendapatan iklan TV','aud',B,1,1,'s',370,4,.5,.006,[28,-.052],'aud','adv',-1,'Income from advertising on the three channels.|Pendapatan iklan dari tiga saluran.','Slots sold × price per slot|Slot terjual × harga per slot',AD),
+  r('othrev','Other income|Pendapatan lain','Other TV income|Pendapatan TV lain','aud',B,1,1,'s',50,1,0,.008,0,'aud','',-1,'Sponsored segments, rebroadcast rights and airtime rent.|Segmen sponsor, hak siar ulang, dan sewa jam tayang.','Σ other invoices|Σ tagihan lain',F_),
+  r('share','Audience share|Pangsa penonton','','aud','%',1,1,'a',28.5,.2,0,.006,[28,-.13],'ops','chan',0,'Share of everyone watching TV who is watching a Pancar channel.|Bagian dari semua penonton TV yang sedang menonton saluran Pancar.','Pancar viewers ÷ all TV viewers|Penonton Pancar ÷ semua penonton TV',RT),
+  r('price','Price per slot|Harga per slot','Average price per ad slot|Harga rata-rata per slot iklan','aud','Rp m',1,1,'a',38,.5,0,.006,[29,-.06],'aud','',-1,'Average net price of a 30-second slot.|Harga bersih rata-rata satu slot 30 detik.','Ad income ÷ slots sold|Pendapatan iklan ÷ slot terjual',AD),
+  r('fill','Slots sold|Slot terjual','Ad slots sold|Slot iklan terjual','aud','%',0,1,'a',82,.5,0,.006,[29,-.045],'aud','',-1,'Share of ad slots sold to outside clients.|Porsi slot iklan yang terjual ke klien luar.','Slots sold ÷ slots available|Slot terjual ÷ slot tersedia',AD),
+  r('prime','Prime-time share|Pangsa jam utama','Audience share from 6 to 10 pm|Pangsa penonton pukul 18–22','ops','%',1,1,'a',31,.2,0,.006,[28,-.19],'ops','prog',-1,'The hours that bring in most of the ad money.|Jam tayang yang paling banyak menghasilkan iklan.','Pancar viewers ÷ all TV viewers, 6 to 10 pm|Penonton Pancar ÷ semua penonton TV, pukul 18–22',RT),
+  r('rerun','Prime-time reruns|Siaran ulang jam utama','Reruns in prime time|Siaran ulang di jam utama','ops','%',1,-1,'a',8,-.2,0,.025,[28,1.1],'ops','',-1,'Prime-time hours filled with a repeat because the new episode was not ready.|Jam utama yang diisi siaran ulang karena episode barunya belum siap.','Repeat hours ÷ prime-time hours|Jam siaran ulang ÷ jam utama',PD),
+  r('hit','New shows that work|Acara baru berhasil','','ops','%',0,1,'a',36,.5,0,.01,[29,-.03],'ops','',-1,'New shows that reach their audience target within three months.|Acara baru yang mencapai target penonton dalam tiga bulan.','Shows on target ÷ new shows|Acara capai target ÷ acara baru',RT),
+  r('uptime','On air|Siaran lancar','Hours on air without interruption|Jam siaran tanpa gangguan','ops','%',2,1,'a',99.9,0,0,.0002,0,'ops','',-1,'Broadcast hours without a technical break.|Jam siaran tanpa gangguan teknis.','Hours without a break ÷ all hours|Jam tanpa gangguan ÷ semua jam',X('Transmission log|Catatan transmisi'))],
+ str:[
+  r('subrev','Subscription income|Pendapatan langganan','','aud',B,1,1,'s',105,12,0,.006,[30,-.045],'aud','plan',-1,'Monthly and yearly subscription fees.|Biaya langganan bulanan dan tahunan.','Paying subscribers × fee per subscriber|Pelanggan berbayar × biaya per pelanggan',F_),
+  r('adrev','App ad income|Iklan aplikasi','','aud',B,1,1,'s',40,5,.3,.01,0,'aud','',-1,'Ads shown to people who watch for free.|Iklan untuk penonton gratis.','Σ ad invoices|Σ tagihan iklan',AD),
+  r('subs','Paying subscribers|Pelanggan berbayar','','aud','k people',0,1,'a',3400,350,0,.005,[30,-.055],'aud','plan',-1,'People with an active paid plan at month end.|Orang dengan paket berbayar aktif di akhir bulan.','Count of active paid plans|Jumlah paket berbayar aktif',AP),
+  r('churn','Subscribers leaving|Pelanggan berhenti','Subscribers who leave each month|Pelanggan yang berhenti tiap bulan','aud','%',1,-1,'a',6.4,-.3,0,.02,[29,.34],'aud','plan',0,'Share of subscribers who do not renew.|Porsi pelanggan yang tidak memperpanjang.','Ended plans ÷ active plans|Paket berakhir ÷ paket aktif',AP),
+  r('newsubs','New subscribers|Pelanggan baru','','aud','k people',0,1,'s',310,20,0,.015,[30,-.04],'aud','',-1,'New paid plans this month.|Paket berbayar baru bulan ini.','Count of new paid plans|Jumlah paket berbayar baru',AP),
+  r('arpu','Fee per subscriber|Biaya per pelanggan','','aud','Rp k',1,1,'a',31,.3,0,.004,0,'aud','',-1,'Average monthly fee for each paying subscriber.|Rata-rata biaya bulanan tiap pelanggan berbayar.','Subscription income ÷ paying subscribers|Pendapatan langganan ÷ pelanggan berbayar',AP),
+  r('rights','Football rights cost|Biaya hak siar bola','','ops',B,1,-1,'s',34,1,0,.005,[30,.09],'ops','',-1,'Paid in US dollars, so it rises when the rupiah weakens.|Dibayar dalam dolar AS, jadi naik saat rupiah melemah.','Contract value in dollars × exchange rate|Nilai kontrak dalam dolar × kurs',KT),
+  r('origin','Originals on time|Orisinal tepat waktu','Original series released on time|Serial orisinal rilis tepat waktu','ops','%',0,1,'a',90,.5,0,.008,[28,-.24],'ops','',-1,'Original series released in the promised month.|Serial orisinal yang rilis di bulan yang dijanjikan.','Released on time ÷ planned releases|Rilis tepat waktu ÷ rencana rilis',PD),
+  r('fail','Playback failures|Gagal putar','','ops','%',2,-1,'a',.9,-.08,0,.02,[30,.06],'ops','',-1,'Plays that stop or never start.|Tayangan yang berhenti atau tidak mulai.','Failed plays ÷ all plays|Tayangan gagal ÷ semua tayangan',AP),
+  r('pirate','Illegal copies|Salinan ilegal','Illegal links found|Tautan ilegal ditemukan','ops','count',0,-1,'s',1250,-40,0,.03,[30,.12],'ops','',-1,'Links to stolen matches and series.|Tautan ke pertandingan dan serial curian.','Count of links found|Jumlah tautan ditemukan',X('Piracy check|Pemeriksaan pembajakan')),
+  r('watch','Hours watched|Jam menonton','Hours watched per user|Jam menonton per pengguna','ops','hours',1,1,'a',13.5,.6,0,.008,[29,-.05],'ops','',-1,'Average hours each active user watches in a month.|Rata-rata jam menonton tiap pengguna aktif sebulan.','Hours watched ÷ active users|Jam menonton ÷ pengguna aktif',AP)],
+ pro:[
+  r('intrev','Sales inside the group|Penjualan dalam grup','Sales to other Pancar companies|Penjualan ke perusahaan Pancar lain','aud',B,1,1,'s',85,2,0,.006,[28,-.02],'aud','ser',-1,'Episodes sold to Pancar TV and Pancar Play. Removed from group revenue so it is not counted twice.|Episode yang dijual ke Pancar TV dan Pancar Play. Dihapus dari pendapatan grup supaya tidak dihitung dua kali.','Episodes delivered × price|Episode dikirim × harga',F_),
+  r('extrev','Sales outside the group|Penjualan ke luar grup','','aud',B,1,1,'s',25,1,0,.01,0,'aud','',-1,'Series and shows made for other channels and brands.|Serial dan acara untuk saluran dan merek lain.','Σ outside invoices|Σ tagihan pihak luar',F_),
+  r('ideas','Ideas accepted|Ide diterima','Show ideas accepted|Ide acara yang diterima','aud','%',0,1,'a',24,.5,0,.015,0,'aud','',-1,'Show ideas that a channel agrees to fund.|Ide acara yang disetujui dan didanai saluran.','Ideas accepted ÷ ideas offered|Ide diterima ÷ ide ditawarkan',PD),
+  r('ontime','Episodes on time|Episode tepat waktu','Episodes delivered on time|Episode dikirim tepat waktu','ops','%',0,1,'a',94,.3,0,.005,[27,-.24],'ops','ser',0,'Episodes handed over at least three days before broadcast.|Episode yang diserahkan paling lambat tiga hari sebelum tayang.','Episodes on time ÷ all episodes|Episode tepat waktu ÷ semua episode',PD),
+  r('lost','Shooting days lost|Hari syuting hilang','','ops','days',0,-1,'s',15,-.5,0,.03,[27,.95],'ops','ser',0,'Days a crew was ready but could not film.|Hari saat kru siap tapi tidak bisa syuting.','Σ booked days without filming|Σ hari dipesan tanpa syuting',PD),
+  r('script','Scripts ready on time|Naskah siap tepat waktu','Scripts final three days before filming|Naskah final tiga hari sebelum syuting','ops','%',0,1,'a',90,.3,0,.005,[26,-.34],'ops','ser',0,'Scripts that no longer change three days before filming.|Naskah yang tidak berubah lagi tiga hari sebelum syuting.','Scripts final on time ÷ all scripts|Naskah final tepat waktu ÷ semua naskah',PD),
+  r('cast','Late cast changes|Ganti pemeran mendadak','','ops','count',0,-1,'s',11,0,0,.04,[28,.12],'ops','',-1,'Actors replaced or moved in the last week before filming.|Pemeran yang diganti atau digeser di minggu terakhir sebelum syuting.','Count of late changes|Jumlah perubahan mendadak',PD),
+  r('epcost','Cost per episode|Biaya per episode','','ops','Rp m',0,-1,'a',430,12,0,.006,[28,.07],'ops','ser',0,'Average filming cost of one episode.|Rata-rata biaya syuting satu episode.','Filming cost ÷ episodes|Biaya syuting ÷ episode',F_)],
+ nws:[
+  r('adrev','Site ad income|Iklan situs','','aud',B,1,1,'s',38,1,.2,.008,[29,-.065],'aud','',-1,'Ads on the news sites and apps.|Iklan di situs dan aplikasi berita.','Visits × income per 1,000 visits|Kunjungan × pendapatan per 1.000 kunjungan',AD),
+  r('memrev','Members & partners|Anggota & mitra','Membership and partnership income|Pendapatan keanggotaan dan kemitraan','aud',B,1,1,'s',9,1,0,.01,0,'aud','',-1,'Paid members, events and partner content.|Anggota berbayar, acara, dan konten mitra.','Σ member and partner invoices|Σ tagihan anggota dan mitra',F_),
+  r('visits','Visits|Kunjungan','Monthly visits|Kunjungan per bulan','aud','m visits',0,1,'s',210,4,0,.008,[29,-.15],'aud','src',0,'Visits to all news sites and apps.|Kunjungan ke semua situs dan aplikasi berita.','Count of visits|Jumlah kunjungan',WB),
+  r('rpm','Income per 1,000 visits|Pendapatan per 1.000 kunjungan','','aud','Rp k',0,1,'a',181,2,0,.006,0,'aud','',-1,'Ad income earned from every 1,000 visits.|Pendapatan iklan dari tiap 1.000 kunjungan.','Ad income ÷ visits × 1,000|Pendapatan iklan ÷ kunjungan × 1.000',WB),
+  r('loyal','Returning readers|Pembaca yang kembali','','ops','%',0,1,'a',31,.8,0,.008,0,'ops','',-1,'Readers who come back at least once a week.|Pembaca yang kembali paling sedikit seminggu sekali.','Weekly readers ÷ all readers|Pembaca mingguan ÷ semua pembaca',WB),
+  r('fix','Corrections|Koreksi','Stories corrected|Berita yang dikoreksi','ops','count',0,-1,'s',26,-1,0,.04,0,'ops','',-1,'Published stories that needed a correction.|Berita terbit yang perlu dikoreksi.','Count of corrected stories|Jumlah berita dikoreksi',X('Newsroom log|Catatan redaksi')),
+  r('load','Page speed|Kecepatan halaman','Time until a page opens|Waktu sampai halaman terbuka','ops','seconds',1,-1,'a',2.4,-.1,0,.01,0,'ops','',-1,'Average time on a mobile phone.|Rata-rata waktu di ponsel.','Average opening time|Rata-rata waktu terbuka',WB)],
+ ooh:[
+  r('boardrev','Billboard income|Pendapatan papan reklame','','aud',B,1,1,'s',24,.3,0,.008,[30,-.04],'aud','city',0,'Rent paid for printed billboards.|Sewa papan reklame cetak.','Sites rented × rent|Titik disewa × harga sewa',F_),
+  r('screenrev','Digital screen income|Pendapatan layar digital','','aud',B,1,1,'s',10,1.5,0,.01,0,'aud','',-1,'Ads sold on digital screens.|Iklan di layar digital.','Slots sold × price|Slot terjual × harga',F_),
+  r('occ','Sites rented|Titik tersewa','','aud','%',0,1,'a',71,.5,0,.006,[30,-.05],'aud','city',0,'Share of sites with a paying client.|Porsi titik yang ada penyewanya.','Sites rented ÷ all sites|Titik tersewa ÷ semua titik',KT),
+  r('permit','Valid permits|Izin berlaku','Sites with a valid permit|Titik dengan izin berlaku','ops','%',0,1,'a',95,.2,0,.003,[29,-.07],'ops','city',0,'Sites allowed to show ads. A site without a permit must stay empty.|Titik yang boleh memasang iklan. Titik tanpa izin harus dikosongkan.','Sites with a permit ÷ all sites|Titik berizin ÷ semua titik',KT),
+  r('broken','Broken screens|Layar rusak','','ops','%',1,-1,'a',3.1,-.2,0,.03,0,'ops','',-1,'Digital screens that were off during the day.|Layar digital yang mati di siang hari.','Hours off ÷ all hours|Jam mati ÷ semua jam',X('Screen monitor|Pemantau layar'))],
+ tal:[
+  r('eventrev','Event income|Pendapatan acara','','aud',B,1,1,'s',18,.8,0,.01,0,'aud','evt',-1,'Tickets and sponsors of concerts and fan events.|Tiket dan sponsor konser dan acara penggemar.','Tickets + sponsors|Tiket + sponsor',F_),
+  r('agentrev','Artist income|Pendapatan artis','Income from managing artists|Pendapatan manajemen artis','aud',B,1,1,'s',12,.5,0,.008,[29,-.03],'aud','',-1,'The share the company keeps from artist contracts.|Bagian perusahaan dari kontrak artis.','Contract value × share|Nilai kontrak × bagian',F_),
+  r('sponsor','Sponsor deals|Kontrak sponsor','','aud','count',0,1,'s',42,2,0,.02,0,'aud','',-1,'Brands that signed for an event this month.|Merek yang menandatangani kontrak acara bulan ini.','Count of signed deals|Jumlah kontrak ditandatangani',KT),
+  r('ticket','Tickets sold|Tiket terjual','','ops','%',0,1,'a',83,.5,0,.01,0,'ops','evt',-1,'Seats sold out of all seats.|Kursi terjual dari semua kursi.','Seats sold ÷ seats|Kursi terjual ÷ semua kursi',X('Ticket system|Sistem tiket')),
+  r('clash','Schedule clashes|Jadwal bentrok','Artist schedule clashes|Jadwal artis yang bentrok','ops','count',0,-1,'s',10,0,0,.03,[28,.4],'ops','',-1,'Artists booked elsewhere while filming runs over.|Artis sudah dipesan di tempat lain saat syuting molor.','Count of clashes|Jumlah jadwal bentrok',PD)],
+ nia:[
+  r('onrev','Online sales|Penjualan online','','aud',B,1,1,'s',30,2,0,.01,[30,-.05],'aud','brd',0,'Sales through online shops.|Penjualan lewat toko online.','Orders × average order value|Pesanan × nilai rata-rata pesanan',F_),
+  r('shoprev','Store sales|Penjualan toko','','aud',B,1,1,'s',14,.6,0,.01,0,'aud','brd',-1,'Sales through pharmacies and supermarkets.|Penjualan lewat apotek dan supermarket.','Σ store invoices|Σ tagihan toko',F_),
+  r('repeat','Repeat buyers|Pembeli berulang','','aud','%',0,1,'a',34,.8,0,.01,0,'aud','brd',-1,'Buyers who order again within 90 days.|Pembeli yang memesan lagi dalam 90 hari.','Repeat buyers ÷ all buyers|Pembeli berulang ÷ semua pembeli',X('Online shops|Toko online')),
+  r('reach','People reached by ads|Orang terjangkau iklan','People who saw a brand ad on TV|Orang yang melihat iklan merek di TV','ops','m people',0,1,'a',46,1,0,.006,[28,-.12],'ops','',-1,'People who saw a Pancar Niaga ad on the group\'s channels.|Orang yang melihat iklan Pancar Niaga di saluran grup.','Count of different viewers|Jumlah penonton yang berbeda',RT),
+  r('stock','Stock days|Hari stok','','ops','days',0,-1,'a',58,-1,0,.015,[30,.06],'ops','brd',0,'How many days the stock would last.|Berapa hari stok akan bertahan.','Stock ÷ daily sales|Stok ÷ penjualan harian',F_)]};
+ const U=COS.map(c=>c.id),g=(...a)=>r(...a),G=[
+  g('g_elim','Sales inside the group|Penjualan dalam grup','','g_fin',B,1,1,'s',0,0,0,0,0,'ratih','',-1,'Sales between Pancar companies, removed so they are not counted twice.|Penjualan antarperusahaan Pancar, dihapus supaya tidak dihitung dua kali.','Σ sales inside the group|Σ penjualan dalam grup',F_),
+  g('g_rev','Group revenue|Pendapatan grup','','g_fin',B,1,1,'s',0,0,0,0,0,'ratih','',-1,'Income of the seven companies, without sales inside the group.|Pendapatan tujuh perusahaan, tanpa penjualan dalam grup.','Σ company revenue − sales inside the group|Σ pendapatan perusahaan − penjualan dalam grup',F_),
+  g('g_hold','Head office cost|Biaya kantor pusat','','g_fin',B,1,-1,'s',14,.4,0,.006,0,'ratih','',-1,'Board, group teams and shared systems.|Direksi, tim grup, dan sistem bersama.','Σ head office costs|Σ biaya kantor pusat',F_),
+  g('g_profit','Group profit|Laba grup','Group operating profit|Laba operasi grup','g_fin',B,1,1,'s',0,0,0,0,0,'surya','',-1,'What the whole group keeps after all costs. The number the board looks at first.|Sisa seluruh grup setelah semua biaya. Angka yang pertama dilihat direksi.','Σ company profit − head office cost|Σ laba perusahaan − biaya kantor pusat',F_),
+  g('g_margin','Group margin|Margin grup','Group operating margin|Margin operasi grup','g_fin','%',1,1,'a',0,0,0,0,0,'ratih','',-1,'Group profit as a share of group revenue.|Laba grup dibanding pendapatan grup.','Group profit ÷ group revenue|Laba grup ÷ pendapatan grup',F_),
+  g('g_digital','Digital ad index|Indeks iklan digital','Digital ad income, index|Pendapatan iklan digital, indeks','g_cap','index',0,1,'a',100,10,0,.01,[30,-.03],'bram','',-1,'Ad income of streaming and news together, January 2024 = 100.|Pendapatan iklan streaming dan berita digabung, Januari 2024 = 100.','Index, January 2024 = 100|Indeks, Januari 2024 = 100',AD),
+  g('g_unaired','Content not aired yet|Konten belum tayang','Money tied up in content not aired yet|Uang tertahan di konten yang belum tayang','g_cap',B,0,-1,'a',640,-10,0,.006,[28,.12],'ratih','',-1,'Paid for, but not earning yet. It grows when episodes are late.|Sudah dibayar, tapi belum menghasilkan. Bertambah saat episode terlambat.','Σ cost of content not aired|Σ biaya konten belum tayang',F_),
+  g('g_hedge','Dollar cost protected|Biaya dolar terlindungi','Dollar contracts protected from the exchange rate|Kontrak dolar yang terlindung dari kurs','g_cap','%',0,1,'a',55,3,0,.008,[29,-.2],'ratih','',-1,'Dollar payments for the next 12 months with a fixed exchange rate.|Pembayaran dolar 12 bulan ke depan yang kursnya sudah dikunci.','Protected payments ÷ all dollar payments|Pembayaran terlindung ÷ semua pembayaran dolar',KT),
+  g('g_cash','Cash reserve|Cadangan kas','Months of costs covered by cash|Berapa bulan biaya tertutup kas','g_cap','x',1,1,'a',5.2,.1,0,.008,[31,-.08],'ratih','',-1,'How long the group could pay its bills without new income.|Berapa lama grup bisa membayar biaya tanpa pemasukan baru.','Cash ÷ monthly costs|Kas ÷ biaya bulanan',F_),
+  g('g_hc','Group headcount|Karyawan grup','','g_ppl','people',0,-1,'s',0,0,0,0,0,'dian','',-1,'Staff of the seven companies.|Karyawan tujuh perusahaan.','Σ company headcount|Σ karyawan perusahaan',H),
+  g('g_warn','Group regulator warnings|Teguran regulator grup','','g_ppl','count',0,-1,'s',0,0,0,0,0,'bram','',-1,'Written warnings for all companies.|Teguran tertulis untuk semua perusahaan.','Σ company warnings|Σ teguran perusahaan',KT),
+  g('g_risks','Group high risks|Risiko tinggi grup','','g_ppl','count',0,-1,'s',0,0,0,0,0,'bram','',-1,'Serious risks not solved yet, all companies.|Risiko serius yang belum selesai, semua perusahaan.','Σ company high risks|Σ risiko tinggi perusahaan',X('Risk register|Daftar risiko')),
+  g('x_tvad','TV ad market|Pasar iklan TV','Brand spending on TV ads, index|Belanja iklan TV, indeks','ext','index',0,1,'a',100,-2,0,.006,[29,-.05],'bram','',-1,'Brands move part of their budget from TV to digital, January 2024 = 100. Invented figure.|Merek memindahkan sebagian anggaran dari TV ke digital, Januari 2024 = 100. Angka rekaan.','Index, January 2024 = 100|Indeks, Januari 2024 = 100',MK),
+  g('x_idr','Rupiah per dollar|Rupiah per dolar','','ext','Rp',0,-1,'a',15600,300,0,.006,[30,.08],'bram','',-1,'Football and film rights are paid in dollars. Invented figure.|Hak siar bola dan film dibayar dalam dolar. Angka rekaan.','Monthly average|Rata-rata bulanan',MK),
+  g('x_search','Readers sent by search|Pembaca dari mesin pencari','Visits sent by search engines, index|Kunjungan dari mesin pencari, indeks','ext','index',0,1,'a',100,0,0,.008,[28,-.26],'bram','',-1,'Search engines answer more questions themselves, so fewer people click through. Invented figure.|Mesin pencari makin sering langsung menjawab, jadi lebih sedikit orang membuka situs berita. Angka rekaan.','Index, January 2024 = 100|Indeks, Januari 2024 = 100',MK),
+  g('x_rain','Rainy filming days|Hari syuting hujan','','ext','days',0,-1,'a',6,0,0,.03,[32,.1],'bram','',-1,'Days with heavy rain at the outdoor locations. Invented figure.|Hari hujan deras di lokasi luar ruang. Angka rekaan.','Count of days|Jumlah hari',MK)];
+ const IN2={tv:['adrev','othrev'],str:['subrev','adrev'],pro:['intrev','extrev'],nws:['adrev','memrev'],ooh:['boardrev','screenrev'],tal:['eventrev','agentrev'],nia:['onrev','shoprev']};
+ swap(PARTS,{g_elim:['pro_intrev'],g_rev:[...U.map(u=>u+'_rev'),'-g_elim'],g_profit:[...U.map(u=>u+'_profit'),'-g_hold'],g_hc:U.map(u=>u+'_headcount'),g_warn:U.map(u=>u+'_warn'),g_risks:U.map(u=>u+'_risks')});
+ U.forEach(u=>{PARTS[u+'_rev']=IN2[u].map(x=>u+'_'+x);PARTS[u+'_profit']=[u+'_rev','-'+u+'_content','-'+u+'_staffc','-'+u+'_ovh']});
+ NEWID.clear();swap(RAW,[...COS.flatMap(c=>tpl(c).concat(sp[c.id]).map(toRaw(c.id+'_',{...c.roles,ceo:c.ceo}))),...G.map(toRaw('',null))]);
+ ALTE=U.map(u=>'$content>$profit3 $staffc>$profit2 $ovh>$profit1 $profit>$margin3 $headcount>$staffc2 $overtime>$staffc1 $overtime>$engage2 $engage>$attrition2 $cleared>$warn2 $warn>$risks1'.replace(/\$/g,u+'_')).join(' ')
+  +' tv_share>tv_adrev3 tv_price>tv_adrev1 tv_fill>tv_adrev1 x_tvad>tv_adrev1 x_tvad>tv_price2 tv_share>tv_price2 x_tvad>tv_fill2 tv_share>tv_fill2 tv_prime>tv_share3 tv_uptime>tv_share1 tv_rerun>tv_prime3 tv_hit>tv_prime1 pro_ontime>tv_rerun3 tv_rerun>tv_content1 x_idr>tv_content1'
+  +' str_subs>str_subrev3 str_arpu>str_subrev2 str_watch>str_adrev2 str_churn>str_subs2 str_newsubs>str_subs2 str_origin>str_churn3 str_fail>str_churn1 str_pirate>str_newsubs2 str_origin>str_newsubs1 str_origin>str_watch2 pro_ontime>str_origin3 str_rights>str_content3 x_idr>str_rights3 g_hedge>str_rights2'
+  +' pro_ontime>pro_intrev3 pro_ideas>pro_extrev2 pro_lost>pro_ontime3 pro_script>pro_lost3 pro_cast>pro_lost1 x_rain>pro_lost1 tal_clash>pro_cast2 pro_lost>pro_epcost3 pro_epcost>pro_content3 pro_script>pro_overtime3 pro_lost>tal_clash2 tal_clash>tal_agentrev2 pro_ontime>g_unaired3'
+  +' nws_visits>nws_adrev3 nws_rpm>nws_adrev2 x_search>nws_visits3 nws_loyal>nws_visits1 nws_load>nws_visits1 nws_fix>nws_loyal1 nws_loyal>nws_memrev2 nws_adrev>g_digital2 str_adrev>g_digital2'
+  +' ooh_occ>ooh_boardrev3 ooh_permit>ooh_occ3 ooh_broken>ooh_screenrev2 ooh_permit>ooh_warn2 tal_ticket>tal_eventrev3 tal_sponsor>tal_eventrev2'
+  +' nia_reach>nia_onrev3 tv_share>nia_reach3 nia_repeat>nia_onrev2 nia_repeat>nia_shoprev1 nia_onrev>nia_stock2 g_hold>g_profit1 g_profit>g_margin3 g_profit>g_cash3 g_unaired>g_cash2';
+ const PT='Programme type|Jenis program',sg=(l,names)=>[X(l),names.map(([n])=>X(n)),names.map(x=>x[1])];
+ ALTENT={SEG:{
+   adv:sg('Advertiser|Pengiklan',[['Food & drinks|Makanan & minuman',.34],['Personal care|Perawatan tubuh',.27],['Online shops & apps|Toko online & aplikasi',.17],['Medicine|Obat',.13],['Other advertisers|Pengiklan lain',.09]]),
+   chan:sg('Channel|Saluran',[['Pancar Satu',.48],['Pancar Kita',.36],['Pancar Aktual',.16]]),
+   prog:sg(PT,[['Daily dramas|Drama harian',.42],['Talent shows|Ajang bakat',.22],['Football|Sepak bola',.18],['News & talk|Berita & bincang',.1],['Films|Film',.08]]),
+   plan:sg('Plan|Paket',[['Monthly plan|Paket bulanan',.46],['Yearly plan|Paket tahunan',.24],['Phone bundle|Paket operator seluler',.3]]),
+   ser:sg('Series|Serial',[['Gang Kenanga 12',.34],['Kantor Seberang',.24],['Berkas Tengah Malam',.18],['Other titles|Judul lain',.24]]),
+   src:sg('Where readers come from|Asal pembaca',[['Search engines|Mesin pencari',.46],['Social media|Media sosial',.24],['Direct & app|Langsung & aplikasi',.3]]),
+   city:sg('City|Kota',[['Jakarta',.44],['Surabaya',.2],['Bandung',.14],['Medan',.1],['Other cities|Kota lain',.12]]),
+   evt:sg('Event type|Jenis acara',[['Concerts|Konser',.52],['Fan events|Acara penggemar',.2],['Brand events|Acara merek',.28]]),
+   brd:sg('Brand|Merek',[['Ronasari (skincare)|Ronasari (perawatan kulit)',.5],['Segarra (drinks)|Segarra (minuman)',.28],['Kinclongin (home care)|Kinclongin (kebersihan rumah)',.22]])},
+  SL:{adv:['av',['food','care','shop','med','other']],chan:['cn',['satu','kita','aktual']],prog:['pg',['drama','talent','ball','news','film']],plan:['pl',['month','year','phone']],ser:['sr',['kenanga','kantor','berkas','other']],src:['sc',['search','social','direct']],city:['ct',['jkt','sby','bdg','mdn','other']],evt:['ev',['concert','fan','brand']],brd:['bd',['rona','segar','kinclong']]},
+  PHYS:{},KIND:{adv:X('Advertiser|Pengiklan'),chan:X('Channel|Saluran'),prog:X(PT),plan:X('Plan|Paket'),ser:X('Series|Serial'),src:X('Reader source|Asal pembaca'),city:X('City|Kota'),evt:X('Event type|Jenis acara'),brd:X('Brand|Merek')},
+  PMD:{adv:'tv_adrev',chan:'tv_share',prog:'tv_prime',plan:'str_churn',ser:'pro_script',src:'nws_visits',city:'ooh_permit',evt:'tal_ticket',brd:'nia_onrev'},
+  OWN:{adv:()=>'rendy',chan:()=>'tari',prog:()=>'tari',plan:()=>'vina',ser:i=>i?'yuli':'aditya',src:()=>'fikri',city:()=>'erna',evt:()=>'rio',brd:()=>'hanif'},
+  EINI:{'e-sr-kenanga':['bank','writers'],'e-ct-jkt':['permits']},XC:{'e-pg-drama':[['pro_ontime',3]],'e-sc-search':[['x_search',3]],'e-pg-ball':[['x_idr',1]]}};
+ ALTI=[
+  ['bank','Ten finished episodes always in reserve|Selalu punya cadangan sepuluh episode','pro_ops','yuli','At risk',25,'Mar 2027','pro_ontime pro_lost tv_rerun'],
+  ['writers','Second writing team for Gang Kenanga 12|Tim penulis kedua untuk Gang Kenanga 12','pro_ops','aditya','Late',30,'Feb 2027','pro_script pro_overtime pro_lost'],
+  ['lineup','Backup shows for prime time|Acara cadangan untuk jam utama','tv_ops','tari','On plan',50,'Feb 2027','tv_rerun tv_prime tv_share'],
+  ['bundle','TV and streaming ads sold together|Iklan TV dan streaming dijual bersama','tv_aud','rendy','On plan',45,'Jun 2027','tv_adrev tv_fill str_adrev x_tvad'],
+  ['hedge','Fix the exchange rate for football rights|Kunci kurs untuk hak siar bola','g_cap','ratih','At risk',35,'Mar 2027','g_hedge str_rights str_content x_idr'],
+  ['keep','Offer for subscribers about to leave|Penawaran untuk pelanggan yang hampir berhenti','str_aud','vina','On plan',60,'Feb 2027','str_churn str_subs'],
+  ['antipirate','Faster removal of illegal links|Penghapusan tautan ilegal lebih cepat','str_ops','galih','On plan',55,'Mar 2027','str_pirate str_newsubs'],
+  ['direct','More readers through the app|Lebih banyak pembaca lewat aplikasi','nws_aud','fikri','On plan',40,'Jun 2027','nws_visits nws_loyal x_search'],
+  ['permits','Renew the Jakarta site permits|Perpanjang izin titik di Jakarta','ooh_ops','erna','Late',45,'Jan 2027','ooh_permit ooh_occ ooh_boardrev'],
+  ['calendar','One calendar for artists and filming|Satu kalender untuk artis dan syuting','tal_ops','rio','On plan',65,'Feb 2027','tal_clash pro_cast'],
+  ['slots','Better ad slots for own brands|Slot iklan lebih baik untuk merek sendiri','nia_ops','hanif','On plan',50,'Apr 2027','nia_reach nia_onrev'],
+  ['rhythm','Filming schedule without night shifts in a row|Jadwal syuting tanpa malam berturut-turut','pro_ppl','dian','On plan',35,'Apr 2027','pro_overtime pro_engage pro_attrition']].map(x=>{x[1]=X(x[1]);return x});
+ X('k people|ribu orang');X('m people|juta orang');X('m visits|juta kunjungan');X('seconds|detik');
+}
 const M=RAW.map(r=>{const[id,s,n,dom,unit,dec,dir,agg,base,drift,amp,noise,bdrift,shock,owner,dim,worst,lk,def,formula,src]=r;return{id,s,n,dom,co:DOM.find(d=>d.id===dom).co,parts:PARTS[id],unit,dec,dir,agg,base,drift,amp,noise,bdrift,shock,owner:'p-'+owner,dim,worst,def,formula,src}});
 const MI=Object.fromEntries(M.map(m=>[m.id,m]));
 
-const INI=[
+const INI=(ALT?ALTI:[
 ['line4','Pasuruan Line 4 ramp-up','ops','yoga','At risk',62,'Mar 2027','oee util scrap downtime ltifr landfill'],
 ['hedge','Sugar and USD hedging programme','fin','teguh','On plan',70,'Jun 2027','rmi gm fx netdebt'],
 ['d2s','E-commerce direct-to-shop app','com','putri','On plan',48,'Sep 2027','reach npd revenue'],
@@ -1794,7 +2085,7 @@ const INI=[
 ['fundmix','Funding diversification and bond issue','mfn_fnd','sinta','At risk',40,'Mar 2027','mfn_cof mfn_gear mfn_liq'],
 ['collect','Digital collections','mfn_cus','oki','On plan',62,'Feb 2027','mfn_coll mfn_npl mfn_fieldprod'],
 ['scoring','Warung and farmer credit scoring','mfn_prt','gilang','On plan',48,'Jun 2027','mfn_npl mfn_tat mfn_warung']
-].map(([id,n,dom,owner,st,pg,due,ms])=>({id,n,dom,co:DOM.find(d=>d.id===dom).co,owner:'p-'+owner,st,pg,due,ms:ms.split(' ')}));
+]).map(([id,n,dom,owner,st,pg,due,ms])=>({id,n,dom,co:DOM.find(d=>d.id===dom).co,owner:'p-'+owner,st,pg,due,ms:ms.split(' ')}));
 
 // seeded random
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -1809,8 +2100,11 @@ const DER={
  netmargin:(g,t)=>g('gm')[t]-28.4,
  revemp:(g,t)=>g('revenue')[t]*12/g('headcount')[t]*1000
 };
+// worked out after the sums
+const LATE=ALT?Object.fromEntries([...COS.map(c=>c.id+'_'),'g_'].map(p=>[p+'margin',(g,t)=>g(p+'profit')[t]/g(p+'rev')[t]*100])):{g_margin:(g,t)=>g('g_ebitda')[t]/g('g_rev')[t]*100};
+if(ALT)swap(DER,{});
 for(const m of M){
- if(DER[m.id]||m.parts||m.id==='g_margin')continue;
+ if(DER[m.id]||m.parts||LATE[m.id])continue;
  const r=mul(hash(m.id)),a=[],b=[],u=[];
  for(let t=0;t<N;t++){
   const s=1+m.amp*(S[t%12]-1),g=(r()+r()+r()-1.5)*1.15;
@@ -1821,18 +2115,17 @@ for(const m of M){
  }
  SER[m.id]={a,b,u};
 }
-DER.g_margin=(g,t)=>g('g_ebitda')[t]/g('g_rev')[t]*100;
 const TT=[...Array(N).keys()],der=(id,f)=>SER[id]={a:TT.map(t=>f(k=>SER[k].a,t)),b:TT.map(t=>f(k=>SER[k].b,t)),u:TT.map(t=>f(k=>SER[k].u,t))};
-for(const id in DER)if(id!=='g_margin')der(id,DER[id]);
+for(const id in DER)der(id,DER[id]);
 // consolidation: parts summed (a leading '-' subtracts), in definition order
 for(const m of M)if(m.parts)der(m.id,(g,t)=>m.parts.reduce((s,p)=>s+(p[0]==='-'?-g(p.slice(1))[t]:g(p)[t]),0));
-der('g_margin',DER.g_margin);
+for(const id in LATE)der(id,LATE[id]);
 
 // causal graph: cause>effect + weight 1..3
 const ED='rmi>gm3 unitcost>gm2 price>gm2 trade>gm1 gm>ebitda3 revenue>ebitda2 logcost>ebitda1 headcount>ebitda1 gm>netmargin3 ebitda>netdebt3 fx>netdebt1 ebitda>ocf2 invdays>ocf2 dso>ocf2 oee>unitcost3 util>unitcost2 energy>unitcost1 oee>util3 oee>otif2 oee>stockout2 downtime>oee3 scrap>oee2 attrition>oee1 training>oee1 ltifr>downtime1 engagement>attrition2 stockout>otif3 forecast>stockout2 supotif>stockout1 forecast>invdays2 otif>nps3 otif>retention2 otif>complaints1 fsinc>complaints2 certs>fsinc1 volume>revenue3 price>revenue2 trade>revenue1 npd>revenue1 reach>volume2 share>volume2 stockout>volume1 retention>volume1 revenue>revemp2 headcount>revemp2 energy>emissions3 renew>emissions2 scrap>landfill2 overdue>highrisks1 cyber>highrisks1 fx>highrisks1 concentration>highrisks1';
 const IN={},OUT={};M.forEach(m=>{IN[m.id]=[];OUT[m.id]=[]});
 // cross-company links live in SECTE (sector chains) and GRPE (consolidation); TPLE is repeated for every subsidiary
-const ALLE=[ED,GRPE,...COS.slice(1).map(c=>TPLE.replace(/\$/g,c.id+'_')+' '+SECTE[c.id])].join(' ');
+const ALLE=ALT?ALTE:[ED,GRPE,...COS.slice(1).map(c=>TPLE.replace(/\$/g,c.id+'_')+' '+SECTE[c.id])].join(' ');
 ALLE.split(' ').forEach(s=>{const[,c,e,w]=s.match(/^([a-z_]+)>([a-z_]+)(\d)$/);if(!IN[e]||!OUT[c])throw Error('edge '+s);IN[e].push({c,w:+w});OUT[c].push({e,w:+w})});
 M.forEach(m=>m.parts&&m.parts.forEach(p=>{if(p[0]!=='-')OUT[p].push({e:m.id,w:3})}));
 
@@ -1867,6 +2160,7 @@ const EINI={'e-plant-pas':['line4','safe'],'e-line-pas4':['line4','safe'],'e-mat
 const XC={'e-mat-sugar':[['agr_icfill',3],['x_sugar',1]],'e-mat-pack':[['pak_icfill',2],['pak_resin',2],['x_idr',1]],'e-pm-pet':[['x_resin',3],['x_idr',2]],'e-pm-pe':[['x_idr',2]],
  'e-fp-cane':[['x_dry',3]],'e-ff-bank':[['x_rate',3]],'e-ff-bond':[['x_rate',2],['x_idr',1]],'e-fl-dry':[['x_odol',3],['x_fuel',2]],'e-fl-reefer':[['x_fuel',2]],'e-fl-tpl':[['x_fuel',2],['x_odol',1]],
  'e-rc-staple':[['agr_icfill',3]],'e-rc-fnb':[['otif',2],['log_otif',1]],'e-est-lum':[['x_dry',3]],'e-est-kdr':[['x_dry',2]],'e-est-jbr':[['x_dry',2]],'e-reg-kalimantan':[['log_otif',2]]};
+if(ALT){LN.length=0;for(const[o,k]of[[SEG,'SEG'],[SL,'SL'],[PHYS,'PHYS'],[KIND,'KIND'],[PMD,'PMD'],[OWN,'OWN'],[EINI,'EINI'],[XC,'XC']])swap(o,ALTENT[k])}
 const XE={};for(const k in XC)XC[k].forEach(([id])=>(XE[id]=XE[id]||[]).push(k));
 const ekey=(dim,i)=>'e-'+SL[dim][0]+'-'+SL[dim][1][i];
 const lkey=(p,j)=>'e-line-'+SL.plant[1][p]+(j+1);
@@ -1940,7 +2234,7 @@ function node(k){
  if(k==='x-hidden')return NC[k]={k,t:'x',name:say('A cause you cannot see'),short:say('Hidden cause')};
  let n=null;
  if(k==='co')return NC[k]=node('c-fnb');
- if(k==='g')n={k,t:'g',name:GRP.name,short:GRP.short,m:MI.g_ebitda,owner:'p-arief'};
+ if(k==='g')n={k,t:'g',name:GRP.name,short:GRP.short,m:MI[HEAD],owner:'p-'+BOSS};
  else{
   const p=k.split('-')[0],id=k.slice(p.length+1);
   if(p==='c'){const c=COS.find(x=>x.id===id);if(c)n={k,t:'c',c,name:c.name,short:c.short,owner:'p-'+c.ceo}}
@@ -1978,15 +2272,15 @@ function dparts(n,t=P){
 const cnt=n=>n.t==='c'||n.t==='d';
 const dl=n=>{const p=dparts(n);return p?`<span class="${p.cl}">${p.txt}</span>`:'<span class="empty">—</span>'};
 const valTxt=n=>{if(acc(n.k)<2)return say('Locked');const s=sr(n);return s?s.f(s.a(P)):n.t==='i'?say('{0}% done',n.i.pg):''};
-const coOf=n=>n.t==='g'?'grp':n.t==='c'?n.c.id:n.t==='d'?n.d.co:n.t==='m'||n.t==='e'?n.m.co:n.t==='p'?PPL[n.k.slice(2)][2]||'fnb':n.t==='i'?n.i.co:'grp';
+const coOf=n=>n.t==='g'?'grp':n.t==='c'?n.c.id:n.t==='d'?n.d.co:n.t==='m'||n.t==='e'?n.m.co:n.t==='p'?PPL[n.k.slice(2)][2]||ME:n.t==='i'?n.i.co:'grp';
 const CN=id=>id==='grp'?GRP:COS.find(c=>c.id===id);
 const hits=id=>new Set(OUT[id].map(e=>MI[e.e].co).concat((XE[id]||[]).map(k=>ENT[k].m.co))).size;
 const kindOf=n=>{if(n.t==='x')return say('No access');const c=CN(coOf(n)).short,h=n.t==='m'&&hits(n.m.id);return n.t==='g'?say('Holding · {0} subsidiaries',COS.length):n.t==='c'?say('{0} subsidiary',n.c.sector):n.t==='d'?say('Domain · {0}',c):n.t==='m'?(n.m.dom==='ext'?say(h>1?'External driver · hits {0} companies':'External driver · hits {0} company',h):say('{0} · {1} metric',c,dn(n.m.dom).n)):n.t==='e'?n.kind+' · '+c:n.t==='p'?n.role:say('Initiative · {0}',c)};
 
 // ===== view as: demo of the access rules (display only, all sample data stays in the page) =====
 // acc: 2 = full, 1 = name, status and share band only, 0 = not shown at all
-const ROLES={grp:{n:'Holding team'},lead:{n:'Company director',co:'fnb'},fin:{n:'Finance head',co:'fnb',dom:'fin'},staff:{n:'Company staff',co:'fnb'}};
-const LIMITED=new Set(['fin','ppl','rsk']),SECRET=new Set(['trade']),HID='x-hidden';
+const ROLES={grp:{n:'Holding team'},lead:{n:'Company director',co:ME},fin:{n:'Finance head',co:ME,dom:ALT?ME+'_fin':'fin'},staff:{n:'Company staff',co:ME}};
+const LIMITED=new Set(ALT?[ME+'_fin',ME+'_ppl',ME+'_rsk']:['fin','ppl','rsk']),SECRET=new Set([{sagara:'trade',agensi:'crv_pitchhrs',media:'tv_price'}[LIB]]),HID='x-hidden';
 let role='grp';
 const home=()=>ROLES[role].co?'c-'+ROLES[role].co:'g';
 function acc(k){
@@ -2017,13 +2311,13 @@ const shareOf=c=>c.band?say(`a ${c.band.toLowerCase()} share`):sh(c.pct);
 function causes(k){
  if(CC[k])return CC[k];
  const n=node(k);let L=[];
- const rp=(id,sg=1)=>{const m=MI[id],c=cv(m,P);return c==null?0:Math.max(0,-m.dir*sg*(val(m,P)-c))};
+ const rp=id=>{const m=MI[id],c=cv(m,P);return c==null?0:Math.max(0,-m.dir*(val(m,P)-c))};
  if(n.t==='g')L=COS.map(c=>({k:'c-'+c.id,raw:rp(c.eb)}));
  else if(n.t==='c')L=DOM.filter(d=>d.co===n.c.id).map(d=>({k:'d-'+d.id,raw:M.filter(m=>m.dom===d.id).reduce((s,m)=>s+Math.min(.3,bad(gap(m,P))),0)}));
  else if(n.t==='d')L=M.filter(m=>m.dom===n.d.id).map(m=>({k:'m-'+m.id,raw:Math.min(.5,bad(gap(m,P)))}));
  else if(n.t==='m'){
   const m=n.m;
-  if(m.parts)L=m.parts.map(p=>p[0]==='-'?{k:'m-'+p.slice(1),raw:rp(p.slice(1),-1)}:{k:'m-'+p,raw:rp(p)});else
+  if(m.parts)L=m.parts.map(p=>{const id=p.replace('-',''),c=cv(MI[id],P);return{k:'m-'+id,raw:c==null?0:Math.max(0,(p[0]==='-'?1:-1)*m.dir*(val(MI[id],P)-c))}});else
   L=IN[m.id].map(e=>({k:'m-'+e.c,w:e.w,raw:e.w*Math.min(1,bad(gap(MI[e.c],P)))}));
   if(SEG[m.dim]&&(PHYS[m.dim]||!IN[m.id].length))SEG[m.dim][1].forEach((_,i)=>L.push({k:ekey(m.dim,i),raw:2*bad(segCon(m,i))}));
  }
@@ -2041,7 +2335,7 @@ function effects(k){
   if(n.dim==='line')return[n.parent].concat(PLANTM.slice().sort((a,b)=>bad(lineCon(b,n.p,n.j))-bad(lineCon(a,n.p,n.j))).map(m=>'m-'+m.id));
   return M.filter(m=>m.dim===n.dim).sort((a,b)=>bad(segCon(b,n.ix))-bad(segCon(a,n.ix))).map(m=>'m-'+m.id);
  }
- if(n.t==='p')return(k==='p-arief'?['g']:[]).concat(COS.filter(c=>'p-'+c.ceo===k).map(c=>'c-'+c.id),DOM.filter(d=>d.lead===k).map(d=>'d-'+d.id),M.filter(m=>m.owner===k).map(m=>'m-'+m.id));
+ if(n.t==='p')return(k==='p-'+BOSS?['g']:[]).concat(COS.filter(c=>'p-'+c.ceo===k).map(c=>'c-'+c.id),DOM.filter(d=>d.lead===k).map(d=>'d-'+d.id),M.filter(m=>m.owner===k).map(m=>'m-'+m.id));
  if(n.t==='i')return n.i.ms.map(id=>'m-'+id);
  return [];
 }
@@ -2124,7 +2418,7 @@ function drawRadial(fresh){
   L.forEach((o,i)=>{const p=outer(o,A[i],o===top2);
    inn.filter(k=>next(k).includes(o)).forEach(k=>{const a=o===top2&&k===top,ef=c0===0;curve(ef?POS[k]:p,ef?p:POS[k],a?' top':' o',a?3:1,a?GV[statN(node(o))]:'var(--link)',` data-k="${o}" data-p="${k}"${ef?' data-e':''}`)})});
  };
- const xco=k=>{const c=coOf(node(k));return c!==coOf(n)&&c!=='grp'?' · '+(ph||BHS==='id'?CN(c).short.replace('Sagara ',''):CN(c).short):''};
+ const xco=k=>{const c=coOf(node(k));return c!==coOf(n)&&c!=='grp'?' · '+(ph||BHS==='id'?CN(c).short.replace(/^(Sagara|Biduk|Pancar) /,''):CN(c).short):''};
  const pull=d=>{const a=Math.cos(rad(d))<0?180:0;return a+(((d-a)%360+540)%360-180)*.4};
  // causes run towards the centre, effects away from it
  const toCore=(k,e,cls,sw,col)=>{const c=pt(CR+4,e),ef=cls===' ef';curve(ef?c:POS[k],ef?POS[k]:c,cls,sw,col,` data-k="${k}" data-p=""${ef?' data-e':''}`)};
@@ -2137,7 +2431,7 @@ function drawRadial(fresh){
   const DA=k=>ph?PA[k]:-90+ix(k)*stp+(hs(F+k)-.5)*16;
   ds.forEach(c=>{const t=node(c.k),deg=DA(c.k),isT=c.k===top;let sub;
    if(t.t==='d'){const ms=M.filter(m=>m.dom===t.d.id);sub=acc(c.k)<2?`${say('Locked')} · ${share(c)}`:`${ph?onCount(ms,P)+'/'+ms.length:say('{0} on track',onCount(ms,P)+'/'+ms.length)} · ${share(c)}`}
-   else{const p=dparts(node('m-'+t.c.eb));sub=`${ph?'':'EBITDA '}${p?p.txt:'—'} · ${nf(c.pct,0)}%`}
+   else{const p=dparts(node('m-'+t.c.eb));sub=`${ph?'':(ALT?say('Profit'):'EBITDA')+' '}${p?p.txt:'—'} · ${nf(c.pct,0)}%`}
    inner(c.k,deg,sub,'',isT);toCore(c.k,deg,isT?' top':'',isT?3.5:f1(1.2+c.pct*.012),GV[statN(node(c.k))])});
   if(!ph)ds.forEach(c=>{const deg=DA(c.k);nxtC(c.k).slice(0,2).forEach((o,j)=>{OP[o]=c.k;const p=outer(o,deg+(j?1:-1)*(5+hs(F+o)*10),o===top2),a=o===top2;
    curve(p,POS[c.k],a?' top':' o',a?3:1,a?GV[statN(node(o))]:'var(--link)',` data-k="${o}" data-p="${c.k}"`)})});
@@ -2474,9 +2768,9 @@ function rootBox(n){
 function defOf(n){
  if(n.t==='m')return `<p class="def">${n.m.def} <br><em>${n.m.formula}</em> · ${say(n.m.dir>0?'higher is better':'lower is better')}.</p>`;
  if(n.t==='e')return `<p class="def">${n.dim==='line'?say('{0} at {1}',n.kind,btn(n.parent,node(n.parent).name)):n.kind}. ${say('Headline value is {0} here; it feeds {1} items on the right.',`<em>${n.m.n}</em>`,vef(n.k).length)}</p>`;
- if(n.t==='g')return `<p class="def">${GRP.what}. ${say('Led by {0}.',btn('p-arief',PPL.arief[0]))} ${say("Headline is <em>consolidated EBITDA</em>; the ring shows each subsidiary's share of its gap to {0}.",cname())} ${say('Shocks from mid-2026 (drought, rupiah, diesel, truck payload rules, rate rise) cross company lines, so a symptom in one company can start in another.')}</p>`;
+ if(n.t==='g')return `<p class="def">${GRP.what}. ${say('Led by {0}.',btn('p-'+BOSS,PPL[BOSS][0]))} ${say("Headline is <em>consolidated EBITDA</em>; the ring shows each subsidiary's share of its gap to {0}.",cname())} ${say('Shocks from mid-2026 (drought, rupiah, diesel, truck payload rules, rate rise) cross company lines, so a symptom in one company can start in another.')}</p>`;
  if(n.t==='c')return `<p class="def">${n.c.what}. ${say('Led by {0}.',btn(n.owner,P_(n.owner).n))} ${say(n.c.ic.length?'Part of {0}; sells to {1}.':'Part of {0}.',acc('g')?btn('g',GRP.short):GRP.short,n.c.ic.map(x=>btn('c-'+x,CN(x).short)).join(', '))} ${say('Pick the domain with the biggest share of the gap to start tracing.')}</p>`;
- if(n.t==='d')return `<p class="def">${say("Lead {0}. Its six metrics are on the left, ranked by their share of the domain's gap.",btn(n.owner,P_(n.owner).n))}</p>`;
+ if(n.t==='d')return `<p class="def">${say("Lead {0}. Its metrics are on the left, ranked by their share of the domain's gap.",btn(n.owner,P_(n.owner).n))}</p>`;
  if(n.t==='i')return `<div class="big"><strong>${n.i.pg}%</strong><span>${say('done')} · ${say('due {0}',n.i.due)}</span><span class="pill ${n.i.st==='On plan'?'ok':n.i.st==='Late'?'bad':'warn'}">${say(n.i.st)}</span></div><div class="prog" style="height:10px"><b style="width:${n.i.pg}%"></b></div>`;
  return '';
 }
@@ -2489,7 +2783,7 @@ function vFocus(n){
  if(s){jobs.push(()=>vari('cv',s));h+=trend(s,say('{0}, to {1}',n.t==='e'?say('{0} at {1}',n.m.n,n.name):n.t==='g'?n.m.n:say(cnt(n)?'Metrics on track':'Last 24 months'),ml(P)))+chartBox('cv',s.c?say('Monthly gap to {0}',cname()):say('Metrics off track'))}
  h+=brk(n);
  if(n.t!=='p'&&n.t!=='i'&&vw==='m')h+=`<h2>${say(n.t==='g'?'Subsidiaries · share of the EBITDA gap':'Caused by · share of the gap')}</h2>${causeRows(n.k)}`;
- if(n.t==='g'){const gm=d=>rows(M.filter(m=>m.dom===d).map(m=>'m-'+m.id));h+=`<h2>${say('Shared external drivers · hit several companies at once')}</h2>${gm('ext')}<h2>${dn('g_fin').n}</h2>${gm('g_fin')}<h2>${dn('g_cap').n}</h2>${gm('g_cap')}<h2>${dn('g_esg').n}</h2>${gm('g_esg')}`}
+ if(n.t==='g'){const gm=d=>rows(M.filter(m=>m.dom===d).map(m=>'m-'+m.id));h+=`<h2>${say('Shared external drivers · hit several companies at once')}</h2>${gm('ext')}${DOM.filter(d=>d.co==='grp'&&d.id!=='ext').map(d=>`<h2>${d.n}</h2>${gm(d.id)}`).join('')}`}
  h+=`<h2>${say('Affects')}</h2>${rows(effects(n.k))}`;
  if(!root)h+=`<h2>${say('Initiatives')}</h2>${inits(iniOf(n))}`;
  return h;
@@ -2672,6 +2966,9 @@ function dd(id,list,get,set){
  draw();REDO.push(draw);
 }
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ddw'))shut()});
+dd('lib',()=>Object.entries(LIBS).map(([k,v])=>[k,say(v)]),()=>LIB,v=>{if(v===LIB)return;
+ if(INART){try{sessionStorage.setItem('urai-data',v)}catch{}location.hash='';location.reload()} // a claude.ai page has no query string
+ else location.href=location.pathname+(v==='sagara'?'':'?data='+v)});
 dd('per',()=>[...Array(N).keys()].slice(12).reverse().map(t=>[t,ml(t)]),()=>P,v=>{P=v});
 dd('cmp',()=>[['bud',say('Budget')],['ly',say('Last year')]],()=>cmp,v=>{cmp=v});
 // theme: dark first, remembered when storage is available
