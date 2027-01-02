@@ -1,1 +1,0 @@
-import{d as n,a as o,c as s,e as a,a9 as l,t as p,S as r}from"./index-BuRB4znE.js";const d=n({__name:"CompleteModeLink",props:{label:{}},setup(t){return(i,e)=>(o(),s("a",{href:"javascript:void 0",class:"sm",onClick:e[0]||(e[0]=m=>a(l)("complete"))},p(t.label||a(r)("Show everything (Complete mode)|Tampilkan detail lengkap (mode Lengkap)"))+" →",1))}});export{d as _};

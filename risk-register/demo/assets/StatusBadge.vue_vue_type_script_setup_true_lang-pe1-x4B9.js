@@ -1,1 +1,0 @@
-import{d as t,c as e,H as n,e as s,b1 as o,t as r,f as c,a as l}from"./index-BuRB4znE.js";const i=t({__name:"StatusBadge",props:{status:{}},setup(a){return(u,m)=>(l(),e("span",{class:"badge",style:n({color:s(o)[a.status]})},r(s(c)(a.status)),5))}});export{i as _};
